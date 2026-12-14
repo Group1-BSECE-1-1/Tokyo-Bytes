@@ -1,0 +1,122 @@
+[
+  {
+    "item_code": "M001-ORG",
+    "item_name": "Katsu Curry - Original",
+    "item_group": "Main Dishes",
+    "price": 479
+  },
+  {
+    "item_code": "M001-SP",
+    "item_name": "Katsu Curry - Spicy",
+    "item_group": "Main Dishes",
+    "price": 489
+  },
+  {
+    "item_code": "M002",
+    "item_name": "Shoyu Ramen",
+    "item_group": "Main Dishes",
+    "price": 549
+  },
+  {
+    "item_code": "M003",
+    "item_name": "Sushi Rolls",
+    "item_group": "Main Dishes",
+    "price": 249
+  },
+  {
+    "item_code": "M004",
+    "item_name": "Takoyaki (6 pcs)",
+    "item_group": "Main Dishes",
+    "price": 229
+  },
+  {
+    "item_code": "D001-S",
+    "item_name": "Matcha - Small",
+    "item_group": "Drinks",
+    "price": 50
+  },
+  {
+    "item_code": "D001-M",
+    "item_name": "Matcha - Medium",
+    "item_group": "Drinks",
+    "price": 100
+  },
+  {
+    "item_code": "D001-L",
+    "item_name": "Matcha - Large",
+    "item_group": "Drinks",
+    "price": 150
+  },
+  {
+    "item_code": "D002",
+    "item_name": "Soda",
+    "item_group": "Drinks",
+    "price": 50
+  },
+  {
+    "item_code": "D003",
+    "item_name": "Milk",
+    "item_group": "Drinks",
+    "price": 40
+  },
+  {
+    "item_code": "DS001",
+    "item_name": "Dango",
+    "item_group": "Desserts",
+    "price": 149
+  },
+  {
+    "item_code": "DS002",
+    "item_name": "Pudding",
+    "item_group": "Desserts",
+    "price": 149
+  },
+  {
+    "item_code": "DS003-PL-NF",
+    "item_name": "Plain Sando - Non-fried",
+    "item_group": "Desserts",
+    "price": 149
+  },
+  {
+    "item_code": "DS003-PL-F",
+    "item_name": "Plain Sando - Fried",
+    "item_group": "Desserts",
+    "price": 149
+  },
+  {
+    "item_code": "DS003-ST-NF",
+    "item_name": "Strawberry Sando - Non-fried",
+    "item_group": "Desserts",
+    "price": 159
+  },
+  {
+    "item_code": "DS003-ST-F",
+    "item_name": "Strawberry Sando - Fried",
+    "item_group": "Desserts",
+    "price": 159
+  },
+  {
+    "item_code": "DS003-DC-NF",
+    "item_name": "Dubai Chocolate Sando - Non-fried",
+    "item_group": "Desserts",
+    "price": 159
+  },
+  {
+    "item_code": "DS003-DC-F",
+    "item_name": "Dubai Chocolate Sando - Fried",
+    "item_group": "Desserts",
+    "price": 159
+  },
+  {
+    "item_code": "DS003-CB-NF",
+    "item_name": "Crème Brûlée Sando - Non-fried",
+    "item_group": "Desserts",
+    "price": 159
+  },
+  {
+    "item_code": "DS003-CB-F",
+    "item_name": "Crème Brûlée Sando - Fried",
+    "item_group": "Desserts",
+    "price": 159
+  }
+]
