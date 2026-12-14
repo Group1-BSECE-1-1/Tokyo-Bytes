@@ -1,5 +1,29 @@
-**/.env
-**/node_modules/
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials.json
+
+# Node.js dependencies
+node_modules/
+
+# Local order records
 backend/data/
+
+# Logs
 *.log
-frappe_docker/
+
+# ERPNext sensitive configuration and backups
+site_config.json
+common_site_config.json
+backups/
+
+# Private Insomnia exports
+insomnia-private/
