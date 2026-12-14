@@ -1,0 +1,13 @@
+{
+  "name": "tokyo-bytes-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "test": "node --test ../tests/api.test.js"
+  }
+}

@@ -1,0 +1,21 @@
+﻿item_code,item_name,item_group,price
+M001-ORG,Katsu Curry - Original,Main Dishes,479
+M001-SP,Katsu Curry - Spicy,Main Dishes,489
+M002,Shoyu Ramen,Main Dishes,549
+M003,Sushi Rolls,Main Dishes,249
+M004,Takoyaki (6 pcs),Main Dishes,229
+D001-S,Matcha - Small,Drinks,50
+D001-M,Matcha - Medium,Drinks,100
+D001-L,Matcha - Large,Drinks,150
+D002,Soda,Drinks,50
+D003,Milk,Drinks,40
+DS001,Dango,Desserts,149
+DS002,Pudding,Desserts,149
+DS003-PL-NF,Plain Sando - Non-fried,Desserts,149
+DS003-PL-F,Plain Sando - Fried,Desserts,149
+DS003-ST-NF,Strawberry Sando - Non-fried,Desserts,159
+DS003-ST-F,Strawberry Sando - Fried,Desserts,159
+DS003-DC-NF,Dubai Chocolate Sando - Non-fried,Desserts,159
+DS003-DC-F,Dubai Chocolate Sando - Fried,Desserts,159
+DS003-CB-NF,Crème Brûlée Sando - Non-fried,Desserts,159
+DS003-CB-F,Crème Brûlée Sando - Fried,Desserts,159

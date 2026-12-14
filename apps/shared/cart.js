@@ -1,0 +1,13 @@
+import {api,$,el,peso,button,notice} from './api.js';
+export function makeCart({source,key=()=>undefined,onOrder=()=>{}}){
+ let products=[],cart=new Map(),pending=null,busy=false;
+ const menu=$('menu'),cartNode=$('cart'),submit=$('submit'),retry=$('reload-menu');
+ // HTTP LAN sites may not provide crypto.randomUUID; getRandomValues works here.
+ function id(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');}
+ function render(){menu.replaceChildren();for(const group of ['Main Dishes','Drinks','Desserts']){const groupNode=el('section',undefined,'menu-group');groupNode.append(el('h3',group));const grid=el('div',undefined,'products');for(const item of products.filter(i=>i.item_group===group)){const card=el('div',undefined,'product');card.append(el('strong',item.item_name),el('span',peso(item.price)));const b=button('Add',()=>{const qty=cart.get(item.item_code)||0;if(qty<99){cart.set(item.item_code,qty+1);render();}});b.disabled=busy||!!pending;card.append(b);grid.append(card);}groupNode.append(grid);menu.append(groupNode);}
+ cartNode.replaceChildren();let total=0;for(const [code,qty] of cart){const i=products.find(x=>x.item_code===code);if(!i)continue;total+=i.price*qty;const row=el('div',undefined,'cart-line');row.append(el('span',`${i.item_name} × ${qty} — ${peso(i.price*qty)}`));for(const [label,change] of [['−',-1],['+',1],['Remove',-qty]]){const b=button(label,()=>{const n=qty+change;if(n<=0)cart.delete(code);else if(n<=99)cart.set(code,n);render();});b.disabled=busy||!!pending;row.append(b);}cartNode.append(row);}if(!cart.size)cartNode.append(el('p','Cart is empty.'));$('total').textContent=peso(total);submit.disabled=busy||!cart.size;submit.textContent=busy?'Sending…':pending?'Retry same order':'Submit order';retry.disabled=busy||!!pending;}
+ async function load(){try{products=(await api('/menu')).data;for(const code of cart.keys())if(!products.some(i=>i.item_code===code))cart.delete(code);render();notice(`${products.length} menu items loaded.`);}catch(e){notice(e.message,true);}}
+ retry.addEventListener('click',load);
+ submit.addEventListener('click',async()=>{if(busy||!cart.size)return;if(!pending)pending={request_id:id(),source,items:[...cart].map(([item_code,qty])=>({item_code,qty}))};busy=true;render();try{const order=await api('/orders',{method:'POST',data:pending,key:key()});cart.clear();pending=null;onOrder(order);notice(`Order ${order.order_no} accepted. Total ${peso(order.total)}. Proceed to cashier.`);}catch(e){notice(e.message+' — Retry same order to avoid duplicates. If it remains rejected, ask staff before reloading.',true);}finally{busy=false;render();}});
+ render();load();return {load};
+}
