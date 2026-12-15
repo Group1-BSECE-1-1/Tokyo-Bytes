@@ -1,0 +1,73 @@
+
+body {
+    background: #0B0B0B;
+    color: #F5F0E8;
+}
+
+header {
+    text-align: center;
+    background: #0B0B0B;
+}
+
+header h1 {
+    font-size: clamp(32px, 5vw, 60px);
+}
+
+main {
+    max-width: 95%;
+}
+
+.columns {
+    gap: 20px;
+}
+
+.tvcol {
+    background: #F5F0E8;
+    color: #0B0B0B;
+    min-height: 65vh;
+    border: none;
+}
+
+.tvcol h2 {
+    font-size: clamp(18px, 3vw, 40px);
+}
+
+.payment h2 {
+    background: #981D18;
+}
+
+.preparing h2 {
+    background: #B85C18;
+}
+
+.ready h2 {
+    background: #287447;
+}
+
+.tvnum {
+    font-size: clamp(30px, 5vw, 75px);
+    font-weight: 900;
+    padding: 15px;
+}
+
+.empty {
+    color: #686868;
+    font-size: 18px;
+}
+
+#notice {
+    background: #203B2B;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+#notice.error {
+    background: #981D18;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 20px;
+}
