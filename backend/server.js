@@ -77,9 +77,7 @@ async function handle(req,res){
    const available=new Map((await menu()).map(i=>[i.item_code,i]));const items=[];let cents=0;
    for(const [code,qty] of quantities){const m=available.get(code);if(!m)fail(400,'Unavailable item: '+code);const unit=Math.round(m.price*100);items.push({item_code:code,item_name:m.item_name,qty,unit_price:unit/100,subtotal:unit*qty/100});cents+=unit*qty;}
    const next=structuredClone(state);const o={order_no:'A'+next.next++,request_id:b.request_id,signature,source:actor,created_at:new Date().toISOString(),items,total:cents/100,payment_status:'PENDING',fulfillment_status:'RECEIVED',audit:[]};audit(o,'created',actor);next.orders.push(o);save(next);return output(res,201,{order_no:o.order_no,total:o.total,payment_status:o.payment_status});
-  });
- }
- if(method==='GET'&&pathname==='/api/v1/orders'){requireRole(req,'cashier');return output(res,200,{data:state.orders.filter(active)});}
+ {requireRole(req,'cashier');return output(res,200,{data:state.orders.filter(active)});}
  if(method==='GET'&&pathname==='/api/v1/kitchen/orders'){requireRole(req,'kitchen');return output(res,200,{data:state.orders.filter(o=>active(o)&&o.payment_status==='PAID').map(kitchenOrder)});}
  if(method==='GET'&&pathname==='/api/v1/display/orders')return output(res,200,{data:state.orders.filter(active).map(publicOrder)});
  const match=pathname.match(/^\/api\/v1\/orders\/(A\d+)(?:\/(payment|preparing|ready|complete|cancel))?$/);
