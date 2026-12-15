@@ -1,0 +1,47 @@
+header {
+    background: #0B0B0B;
+    border-bottom: 5px solid #981D18;
+}
+
+body {
+    background: #F5F0E8;
+}
+
+.panel {
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+button {
+    background: #981D18;
+    padding: 12px 20px;
+}
+
+button:not(:disabled):hover {
+    background: #C53327;
+}
+
+#order-no {
+    font-size: 20px;
+    padding: 12px;
+    text-transform: uppercase;
+}
+
+#details {
+    margin-top: 20px;
+    padding: 20px;
+    background: #F5F0E8;
+    border-radius: 10px;
+}
+
+#details strong {
+    font-size: 28px;
+    color: #981D18;
+}
+
+.payment-preview {
+    font-size: 24px;
+    font-weight: bold;
+    color: #287447;
+}
