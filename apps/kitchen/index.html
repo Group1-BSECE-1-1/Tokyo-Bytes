@@ -1,3 +1,61 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokyo Bytes | Kitchen</title><link rel="stylesheet" href="../shared/style.css"></head><body>
-<header><h1>TOKYO BYTES</h1><p>Paid orders only · oldest first</p></header><main><div id="notice" class="notice" role="status">Starting…</div><form id="login" class="panel"><h2>Kitchen login</h2><label>Staff key <input id="key" type="password" required autocomplete="off"></label><button>Sign in</button></form><div id="staff" hidden><button id="logout">Sign out</button><h2>Active kitchen queue</h2><div id="queue"></div></div></main><script src="../config.js"></script><script type="module" src="app.js"></script></body></html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Tokyo Bytes | Kitchen</title>
+
+    <link rel="stylesheet" href="../shared/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>TOKYO BYTES</h1>
+        <p>Paid orders only · oldest first</p>
+    </header>
+
+    <main>
+
+        <div id="notice" class="notice" role="status">
+            Starting…
+        </div>
+
+        <form id="login" class="panel">
+
+            <h2>Kitchen login</h2>
+
+            <label>
+                Staff key
+                <input id="key" type="password"
+                       required autocomplete="off">
+            </label>
+
+            <button>Sign in</button>
+
+        </form>
+
+        <div id="staff" hidden>
+
+            <button id="logout">Sign out</button>
+
+            <h2>Kitchen Order Queue</h2>
+
+            <p>Prepare paid orders from oldest to newest.</p>
+
+            <div id="queue"></div>
+
+        </div>
+
+    </main>
+
+    <script src="../config.js"></script>
+    <script type="module" src="app.js"></script>
+
+</body>
+
+</html>
