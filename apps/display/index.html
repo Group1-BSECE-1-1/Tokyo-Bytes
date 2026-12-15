@@ -1,3 +1,64 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokyo Bytes | Public display</title><link rel="stylesheet" href="../shared/style.css"></head><body>
-<header><h1>TOKYO BYTES</h1><p>Order status • Please wait for your number</p></header><main><div id="notice" class="notice" role="status">Starting…</div><div class="columns"><section class="tvcol"><h2>PAYMENT</h2><div id="PAYMENT"></div></section><section class="tvcol"><h2>PREPARING</h2><div id="PREPARING"></div></section><section class="tvcol"><h2>READY</h2><div id="READY"></div></section></div></main><script src="../config.js"></script><script type="module" src="app.js"></script></body></html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Tokyo Bytes | Public Display</title>
+
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>TOKYO BYTES</h1>
+  <p>ORDER STATUS • PLEASE WAIT FOR YOUR NUMBER</p>
+</header>
+
+<main>
+
+  <div id="notice" class="notice" role="status">
+    Connecting to order system...
+  </div>
+
+  <div class="columns">
+
+    <!-- PAYMENT COLUMN -->
+    <section class="tvcol payment">
+      <h2>PAYMENT</h2>
+      <p id="payment-count">0 orders</p>
+      <div id="PAYMENT"></div>
+    </section>
+
+    <!-- PREPARING COLUMN -->
+    <section class="tvcol preparing">
+      <h2>PREPARING</h2>
+      <p id="preparing-count">0 orders</p>
+      <div id="PREPARING"></div>
+    </section>
+
+    <!-- READY COLUMN -->
+    <section class="tvcol ready">
+      <h2>READY</h2>
+      <p id="ready-count">0 orders</p>
+      <div id="READY"></div>
+    </section>
+
+  </div>
+
+  <footer>
+    Please proceed to the counter when your order is ready.
+    Thank you for choosing Tokyo Bytes!
+  </footer>
+
+</main>
+
+<script src="../config.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
