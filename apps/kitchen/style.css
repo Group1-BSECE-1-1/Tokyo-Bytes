@@ -1,0 +1,86 @@
+header {
+    background: #0B0B0B;
+    border-bottom: 5px solid #981D18;
+}
+
+body {
+    background: #E8E1D6;
+}
+
+#queue {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.ticket {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border-top: 6px solid #981D18;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.ticket h2 {
+    font-size: 32px;
+}
+
+.ticket p {
+    font-size: 18px;
+}
+
+.ticket button {
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.ticket.received {
+    border-top-color: #981D18;
+}
+
+.ticket.preparing {
+    border-top-color: #EE6D1C;
+}
+
+.ticket.ready {
+    border-top-color: #287447;
+}
+
+.ticket.preparing button {
+    background: #B85C18;
+}
+
+.order-age {
+    color: #686868;
+    font-weight: bold;
+}
+
+.ready-message {
+    background: #E1F3E7;
+    color: #287447;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.order-age {
+    color: #686868;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ticket.received {
+    border-top: 6px solid #981D18;
+}
+
+.ticket.preparing {
+    border-top: 6px solid #EE6D1C;
+}
+
+.ticket.ready {
+    border-top: 6px solid #287447;
+}
