@@ -1,5 +1,406 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokyo Bytes | Kiosk</title><link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="kiosk.css"></head><body>
-<header><h1>TOKYO BYTES</h1><p>Customer self-service ordering</p></header><main><div id="notice" class="notice" role="status">Starting…</div><div class="layout"><section class="panel"><div class="actions"><h2>Menu</h2><button id="reload-menu">Reload menu</button></div><div id="menu"></div></section><aside class="panel"><h2>Review your cart</h2><div id="cart"></div><h3>Total: <span id="total">₱0</span></h3><button id="submit" disabled>Submit order</button><p id="receipt" class="big" aria-live="polite"></p></aside></div></main><script src="../config.js"></script><script type="module" src="app.js"></script></body></html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tokyo Bytes | Customer Kiosk</title>
+    <link rel="stylesheet" href="../shared/style.css">
+    <link rel="stylesheet" href="kiosk.css?v=3-fixed">
+</head>
+<body>
 
+    <a class="skip-link" href="#menu-section">Skip to ordering</a>
 
+    <!-- NAVIGATION BAR -->
+
+    <header class="site-header">
+        <a class="brand" href="#home">
+            Tokyo Bytes <span>東京</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#favorites">Favorites</a>
+            <a href="#menu-section">Menu</a>
+            <a href="#cart-panel" class="nav-cart">
+                Your cart <span id="cart-count">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- RESTAURANT LANDSCAPE BANNER -->
+
+    <section id="home" class="hero" aria-labelledby="hero-title">
+
+        <div class="hero-copy">
+
+            <p class="eyebrow">JAPANESE KITCHEN &amp; CAFÉ</p>
+
+            <h1 id="hero-title">
+                A little taste<br>of <em>Tokyo.</em>
+            </h1>
+
+            <p>
+                Comforting Japanese dishes, refreshing matcha
+                and sweet moments. Find your favorites
+                and make yourself at home.
+            </p>
+
+            <a class="cta" href="#menu-section">
+                Explore our menu ↓
+            </a>
+
+        </div>
+
+        <span class="hero-tag">
+            GOOD FOOD · WARM MOMENTS
+        </span>
+
+    </section>
+
+    <main>
+
+        <!-- CATEGORY NAVIGATION -->
+
+        <nav class="category-strip" aria-label="Menu categories">
+
+            <a href="#main-dishes">
+                <span>🍛</span>
+                <strong>Main dishes</strong>
+                <small>Japanese comfort food</small>
+            </a>
+
+            <a href="#drinks">
+                <span>🍵</span>
+                <strong>Drinks</strong>
+                <small>A refreshing sip</small>
+            </a>
+
+            <a href="#desserts">
+                <span>🍡</span>
+                <strong>Desserts</strong>
+                <small>A little sweetness</small>
+            </a>
+
+            <a href="#cart-panel">
+                <span>🛍</span>
+                <strong>Your order</strong>
+                <small>Review and submit</small>
+            </a>
+
+        </nav>
+
+        <!-- VISUAL ORDER PROCESS -->
+
+        <section class="order-process" aria-labelledby="process-title">
+
+            <p class="eyebrow">FROM ORDER TO PICKUP</p>
+
+            <h2 id="process-title">
+                Your Tokyo Bytes experience
+            </h2>
+
+            <ol class="process-steps">
+
+                <li>
+                    <span>🍛</span>
+                    <strong>01 · Order</strong>
+                    <small>Choose your favorites</small>
+                </li>
+
+                <li>
+                    <span>💵</span>
+                    <strong>02 · Pay</strong>
+                    <small>Proceed to the cashier</small>
+                </li>
+
+                <li>
+                    <span>🍳</span>
+                    <strong>03 · Prepare</strong>
+                    <small>Watch the order board</small>
+                </li>
+
+                <li>
+                    <span>🛍</span>
+                    <strong>04 · Collect</strong>
+                    <small>Pick up when ready</small>
+                </li>
+
+            </ol>
+
+        </section>
+
+        <!-- HOUSE FAVORITES -->
+
+        <section id="favorites" class="favorites">
+
+            <div class="favorites-copy">
+
+                <p class="eyebrow">FROM OUR MENU</p>
+
+                <h2>House <em>favorites</em></h2>
+
+                <p>
+                    Discover a few of our Japanese-inspired
+                    favorites, from savory curry to a sweet
+                    strawberry sando.
+                </p>
+
+                <a class="cta dark" href="#menu-section">
+                    See the full menu →
+                </a>
+
+            </div>
+
+            <div id="featured-items" class="featured-grid">
+                <p>Loading favorites…</p>
+            </div>
+
+        </section>
+
+        <!-- MAIN MENU -->
+
+        <section id="menu-section">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">MADE FOR YOUR MOMENT</p>
+
+                <h2>Explore the menu</h2>
+
+                <p>
+                    Choose your dishes and drinks,
+                    then review your cart.
+                </p>
+
+            </div>
+
+            <div id="notice"
+                 class="notice"
+                 role="status"
+                 aria-live="polite">
+                Starting…
+            </div>
+
+            <div class="layout">
+
+                <!-- MENU CARDS -->
+
+                <section class="panel menu-panel">
+
+                    <div class="actions">
+                        <h2>Menu</h2>
+
+                        <button id="reload-menu" type="button">
+                            ↻ Reload menu
+                        </button>
+                    </div>
+
+                    <div id="menu"></div>
+
+                </section>
+
+                <!-- ENHANCED SHOPPING CART -->
+
+                <aside id="cart-panel" class="panel">
+
+                    <p class="eyebrow">YOUR SELECTION</p>
+
+                    <h2>Review your cart</h2>
+
+                    <div class="cart-toolbar">
+
+                        <span id="cart-summary"
+                              aria-live="polite">
+                            0 items
+                        </span>
+
+                        <button id="clear-cart"
+                                type="button"
+                                class="text-button"
+                                disabled>
+                            Clear cart
+                        </button>
+
+                    </div>
+
+                    <div id="cart"></div>
+
+                    <h3 class="cart-total">
+                        Total <span id="total">₱0.00</span>
+                    </h3>
+
+                    <button id="submit" type="button" disabled>
+                        Review order
+                    </button>
+
+                    <div id="receipt"
+                         class="big"
+                         aria-live="polite">
+                    </div>
+
+                    <p id="receipt-hint"
+                       class="receipt-hint"
+                       hidden>
+                        Please proceed to the cashier
+                        with your order number.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- BOTTOM RESTAURANT BANNER -->
+
+        <section class="closing-banner">
+
+            <div>
+
+                <p class="eyebrow">SWEET MOMENTS</p>
+
+                <h2>Something <em>sweet.</em></h2>
+
+                <p>
+                    Finish your meal with a
+                    Japanese-inspired dessert.
+                </p>
+
+                <a class="cta" href="#desserts">
+                    Explore desserts →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <strong>Tokyo Bytes</strong>
+        <span>Japanese comfort food · Self-service ordering</span>
+    </footer>
+
+    <!-- FLOATING CART BUTTON -->
+
+    <a id="floating-cart"
+       class="floating-cart"
+       href="#cart-panel">
+
+        <span>🛍</span>
+        View cart
+        <span id="floating-count">0</span>
+        <strong id="floating-total">₱0.00</strong>
+
+    </a>
+
+    <!-- REVIEW ORDER WINDOW -->
+
+    <dialog id="review-dialog"
+            aria-labelledby="review-title">
+
+        <div class="dialog-top">
+
+            <p class="eyebrow">ONE LAST LOOK</p>
+
+            <button id="close-review"
+                    class="text-button"
+                    type="button"
+                    aria-label="Close review">
+                ✕
+            </button>
+
+        </div>
+
+        <h2 id="review-title">
+            Review your order
+        </h2>
+
+        <p>
+            Check your selections before sending
+            them to the cashier.
+        </p>
+
+        <div id="review-items" class="review-items"></div>
+
+        <div class="dialog-total">
+
+            Estimated total
+
+            <strong id="review-total"></strong>
+
+        </div>
+
+        <p class="muted">
+            The final amount is confirmed by the server.
+        </p>
+
+        <div class="dialog-actions">
+
+            <button id="edit-order"
+                    class="secondary-button"
+                    type="button">
+                Back to cart
+            </button>
+
+            <button id="confirm-order" type="button">
+                Confirm order
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- SUCCESS WINDOW -->
+
+    <dialog id="success-dialog"
+            aria-labelledby="success-title">
+
+        <div class="success-mark">✓</div>
+
+        <p class="eyebrow">ORDER ACCEPTED</p>
+
+        <h2 id="success-title">
+            Arigatō! ありがとう
+        </h2>
+
+        <p>Your order has been successfully placed.</p>
+
+        <div class="order-ticket">
+
+            <small>YOUR ORDER NUMBER</small>
+
+            <strong id="success-number"></strong>
+
+        </div>
+
+        <div class="dialog-total">
+
+            Total amount
+
+            <strong id="success-total"></strong>
+
+        </div>
+
+        <p class="payment-note">
+            Please proceed to the cashier with your order
+            number. This is not a payment receipt.
+        </p>
+
+        <button id="new-order" type="button">
+            Start new order
+        </button>
+
+    </dialog>
+
+    <!-- API CONNECTION -->
+
+    <script src="../config.js"></script>
+    <script type="module" src="app.js?v=3-fixed"></script>
+
+</body>
+</html>
