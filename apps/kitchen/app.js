@@ -387,6 +387,10 @@ function setConnection(ok) {
    ENABLE AND DISABLE CONTROLS
 ========================================= */
 
+function inventoryAllows(o,action){
+    // Legacy/untracked orders require staff reconciliation before preparing.
+    return action==='preparing' ? ['RESERVED','DEDUCTION_PENDING'].includes(o.inventory_status) : o.inventory_status==='DEDUCTED';
+}
 function updateButtons() {
 
     for (const b of
@@ -403,7 +407,7 @@ function updateButtons() {
             !online ||
 
             !o ||
-
+            !inventoryAllows(o,b.dataset.action) ||
             (
                 b.dataset.action === 'ready' &&
                 !allChecked(o)
@@ -1044,6 +1048,10 @@ function ticket(o) {
         )
     );
 
+    const state=o.inventory_status||'NOT_TRACKED';
+    const labels={RESERVED:'Reserved — deduct on Start Preparing',DEDUCTION_PENDING:'Deduction unresolved — retry this same order',DEDUCTED:'Inventory deduction confirmed',ERROR:'Inventory error — ask staff',RELEASED:'Reservation released — do not prepare',NOT_TRACKED:'Inventory not tracked — ask staff to reconcile'};
+    card.append(el('p',labels[state]||'Unknown inventory status — ask staff','stock-label '+(state==='DEDUCTED'?'stock-ok':state==='RESERVED'?'stock-low':'stock-out')));
+    if(o.stock_entry_reference)card.append(el('p','Stock Entry: '+o.stock_entry_reference,'ticket-meta'));
     /* FOOD ITEMS */
 
     for (const i of o.items) {
@@ -1235,7 +1243,7 @@ function ticket(o) {
 
             action === 'preparing'
 
-                ? 'Start preparing'
+                ? (o.inventory_status==='DEDUCTION_PENDING'?'Retry stock deduction':'Start preparing')
 
                 : 'Mark ready',
 
@@ -1481,7 +1489,7 @@ async function act(no, action) {
     if (
 
         !o ||
-
+        !inventoryAllows(o,action) ||
         o.fulfillment_status !==
 
             (
@@ -1531,7 +1539,7 @@ async function act(no, action) {
 
     try {
 
-        await api(
+        const result=await api(
 
             '/orders/' +
 
@@ -1550,6 +1558,7 @@ async function act(no, action) {
                 key
             }
         );
+        if(result.data?.order_no!==no || result.data?.inventory_status!=="DEDUCTED" || result.data?.fulfillment_status!==(action==="preparing"?"PREPARING":"READY"))throw Error("Inventory or order transition not confirmed");
 
     } catch (e) {
 

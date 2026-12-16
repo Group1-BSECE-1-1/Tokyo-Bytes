@@ -1,3 +1,4 @@
+import {limit,stockLabel,stockClass,isStockRejection} from '../shared/inventory.js';
 
 import {
     initCheckout,
@@ -155,6 +156,10 @@ function describe(name) {
 ========================================= */
 
 let products = [];
+let menuFresh = false;
+let stockPolling = false;
+const maxFor = code => limit(products.find(p => p.item_code === code));
+const cartInvalid = () => [...cart].some(([code,qty])=>qty>maxFor(code));
 
 const cart = new Map();
 
@@ -298,9 +303,9 @@ function newId() {
 
 function photo(item, cls = '') {
 
-    const filename = images.get(
-        norm(item.item_name)
-    );
+   const filename = item.item_code === 'M004'
+    ? 'takoyaki.jpg'
+    : images.get(norm(item.item_name));
 
     const fallback = () => el(
         'div',
@@ -385,7 +390,7 @@ function change(code, delta) {
 
         cart.delete(code);
 
-    } else if (next <= 99) {
+    } else if (delta < 0 || (menuFresh && next <= maxFor(code))) {
 
         cart.set(code, next);
     }
@@ -507,6 +512,7 @@ function groupedCard(config, variants, destinations) {
     );
 
     chooseButton.dataset.groupOpen = 'true';
+    chooseButton.dataset.codes = variants.map(v=>v.item.item_code).join(',');
 
     const summary = {
         katsu: 'Choose your preferred curry sauce.',
@@ -532,6 +538,7 @@ function groupedCard(config, variants, destinations) {
             'food-price'
         ),
 
+        el('p', variants.every(v=>limit(v.item)===0)?'Sold out':variants.some(v=>limit(v.item)===0)?'Some options sold out':'Choose an available variant', 'stock-label'),
         chooseButton
     );
 
@@ -541,9 +548,9 @@ function groupedCard(config, variants, destinations) {
 
     function openOptions(initial, trigger) {
 
-        if (locked()) return;
+        if (locked() || !menuFresh) return;
 
-        let current = initial;
+        let current = limit(initial.item)>0 ? initial : (variants.find(v=>limit(v.item)>0)||initial);
         let qty = 1;
 
         const dialog =
@@ -852,7 +859,7 @@ function groupedCard(config, variants, destinations) {
             () => {
 
                 if (
-                    locked() ||
+                    locked() || !menuFresh ||
                     qty > remaining()
                 ) {
                     return;
@@ -891,7 +898,7 @@ function groupedCard(config, variants, destinations) {
 
             return Math.max(
                 0,
-                99 - existing
+                maxFor(current.item.item_code) - existing
             );
         }
 
@@ -910,13 +917,13 @@ function groupedCard(config, variants, destinations) {
             plus.disabled = qty >= available;
 
             add.disabled =
-                locked() ||
+                locked() || !menuFresh ||
                 available === 0;
 
             add.textContent =
                 available === 0
 
-                    ? 'Maximum quantity reached'
+                    ? 'Sold out / stock limit reached'
 
                     : 'Add to cart · ' +
                       peso(
@@ -952,7 +959,7 @@ function groupedCard(config, variants, destinations) {
                 peso(current.item.price);
 
             selection.textContent =
-                current.item.item_name;
+                current.item.item_name + " · " + stockLabel(current.item);
 
             /* UPDATE SAUCE, SIZE OR FLAVOR */
 
@@ -968,7 +975,7 @@ function groupedCard(config, variants, destinations) {
 
                 b.textContent =
                     option + ' · ' +
-                    peso(variant.item.price);
+                    peso(variant.item.price) + (limit(variant.item)===0 ? " · Sold out" : variant.item.low_stock ? " · "+stockLabel(variant.item) : "");
 
                 b.setAttribute(
                     'aria-pressed',
@@ -991,7 +998,7 @@ function groupedCard(config, variants, destinations) {
                 b.disabled = !available;
 
                 b.textContent =
-                    prep +
+                    prep + (variants.some(v=>v.option===current.option && v.prep===prep && limit(v.item)===0)?' · Sold out':'') +
                     (
                         available
                             ? ''
@@ -1249,6 +1256,7 @@ function renderMenu() {
                     'food-price'
                 ),
 
+                el('p', stockLabel(item), stockClass(item)),
                 add
             );
 
@@ -1432,7 +1440,7 @@ function renderCart() {
 
             b.disabled =
                 locked() ||
-                (action === 'plus' && qty >= 99);
+                (action === 'plus' && (!menuFresh || qty >= maxFor(item.item_code)));
         }
 
         controls.append(
@@ -1460,6 +1468,7 @@ function renderCart() {
                 'line-price'
             ),
 
+            ...(qty>maxFor(item.item_code)?[el("p","Stock changed — reduce quantity before ordering.","stock-label stock-out")]:[]),
             controls
         );
 
@@ -1532,7 +1541,7 @@ function updateControls() {
         const b
         of menu.querySelectorAll('[data-group-open]')
     ) {
-        b.disabled = locked();
+        b.disabled = locked() || !menuFresh || b.dataset.codes.split(",").every(code=>maxFor(code)<=0);
     }
 
     /* LOCK VARIATION BUTTONS */
@@ -1558,7 +1567,7 @@ function updateControls() {
 
         b.disabled =
             locked() ||
-            (cart.get(b.dataset.addCode) || 0) >= 99;
+            !menuFresh || (cart.get(b.dataset.addCode) || 0) >= maxFor(b.dataset.addCode);
     }
 
     $('clear-cart').disabled =
@@ -1573,7 +1582,7 @@ function updateControls() {
         busy ||
         loading ||
         completed ||
-        !cart.size;
+        !cart.size || (!pending && (!menuFresh || cartInvalid()));
 
     submit.replaceChildren();
 
@@ -1676,7 +1685,7 @@ function showLoading() {
 
 async function load() {
 
-    if (locked()) return;
+    if (locked() || stockPolling) return;
 
     loading = true;
 
@@ -1709,7 +1718,8 @@ async function load() {
             );
         }
 
-        products = response.data;
+        products = [...response.data, ...products.filter(p=>cart.has(p.item_code)&&!response.data.some(n=>n.item_code===p.item_code)).map(p=>({...p,available_qty:0,in_stock:false}))];
+        menuFresh = true;
 
         /* CHECK ONLINE PAYMENT AVAILABILITY */
 
@@ -1741,7 +1751,7 @@ async function load() {
         );
 
     } catch (e) {
-
+        menuFresh = false;
         notice(
             e.message +
             ' — Select Reload menu to try again.',
@@ -1769,7 +1779,7 @@ async function load() {
 
 function openReview() {
 
-    if (locked() || !cart.size) return;
+    if (locked() || !cart.size || !menuFresh || cartInvalid()) return;
 
     const lines = $('review-items');
 
@@ -1840,8 +1850,9 @@ async function submitOrder() {
 
     /* CREATE REQUEST ONLY ONCE */
 
+    const retrying = !!pending;
     if (!pending) {
-
+        if (!menuFresh || cartInvalid()) { notice("Stock changed. Reload menu and adjust cart.",true); return; }
         let checkout;
 
         try {
@@ -1960,8 +1971,10 @@ async function submitOrder() {
         void playOrderSound();
 
     } catch (e) {
-
-        notice(
+        if (!retrying && isStockRejection(e)) {
+            pending = null; menuFresh = false;
+            notice(e.message + " — reload menu and reduce the cart quantity.", true);
+        } else notice(
 
             completed
 
@@ -2098,6 +2111,7 @@ $('new-order').addEventListener(
         notice(
             'Ready for your next order.'
         );
+        void load();
 
         $('menu-section').scrollIntoView();
 
@@ -2153,3 +2167,20 @@ try {
 
     console.error(e);
 }
+
+// Reuse the same authoritative menu; don't interrupt a modal or uncertain request.
+setInterval(async()=>{
+ if(locked() || stockPolling || document.querySelector('dialog[open]') || document.hidden) return;
+ stockPolling=true;
+ try {
+   const r=await api('/menu');
+   if(locked() || document.querySelector('dialog[open]')) return;
+   if(!Array.isArray(r.data)) throw Error('Invalid menu response');
+   const next=[...r.data,...products.filter(p=>cart.has(p.item_code)&&!r.data.some(n=>n.item_code===p.item_code)).map(p=>({...p,available_qty:0,in_stock:false}))];
+   const changed=JSON.stringify(next)!==JSON.stringify(products)||!menuFresh;
+   products=next; menuFresh=true;
+   setCheckoutMode(r.online_demo===true); setDiscountMode(r.discount_demo===true);
+   if(changed){renderMenu();renderCart();updateControls();if(cartInvalid())notice('Stock changed. Reduce unavailable quantities before ordering.',true);}
+ } catch(e){if(!locked()){menuFresh=false;renderCart();updateControls();notice('Menu refresh failed. Reload menu before ordering.',true);}}
+ finally {stockPolling=false;}
+},15000);

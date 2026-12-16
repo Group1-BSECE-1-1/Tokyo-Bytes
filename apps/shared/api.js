@@ -4,7 +4,7 @@ export async function api(path, options={}){
  const headers={}; if(data!==undefined)headers['Content-Type']='application/json';if(key)headers['X-Staff-Key']=key;
  let response;try{response=await fetch(window.API_BASE+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data),signal:AbortSignal.timeout(65000)});}catch{throw Error('Cannot reach API. Check Wi-Fi, Kong, and config.js.');}
  let json;try{json=await response.json();}catch{throw Error('Invalid response from server: '+response.status);}
- if(!response.ok)throw Error(json.error||json.message||'Request failed: '+response.status);
+ if(!response.ok){const error=Error(json.error||json.message||'Request failed: '+response.status);error.status=response.status;throw error;}
  return json;
 }
 export const $=id=>document.getElementById(id);
