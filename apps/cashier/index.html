@@ -1,3 +1,29 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokyo Bytes | Cashier</title><link rel="stylesheet" href="../shared/style.css"></head><body>
-<header><h1>TOKYO BYTES</h1><p>Cashier point of sale</p></header><main><div id="notice" class="notice" role="status">Starting…</div><form id="login" class="panel"><h2>Cashier login</h2><label>Staff key <input id="key" type="password" required autocomplete="off"></label><button>Sign in</button></form><div id="staff" hidden><button id="logout">Sign out</button><section class="panel"><h2>Find order</h2><form id="search"><label>Order number <input id="order-no" placeholder="A1001" required></label><button>Search</button></form><div id="details"></div><h3>Active orders</h3><button id="refresh">Refresh list</button><div id="orders"></div></section><h2>Cashier-assisted order</h2><div class="layout"><section class="panel"><div class="actions"><h2>Menu</h2><button id="reload-menu">Reload menu</button></div><div id="menu"></div></section><aside class="panel"><h2>Review your cart</h2><div id="cart"></div><h3>Total: <span id="total">₱0</span></h3><button id="submit" disabled>Submit order</button><p id="receipt" class="big" aria-live="polite"></p></aside></div></div></main><script src="../config.js"></script><script type="module" src="app.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokyo Bytes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div><p class="eyebrow">JAPANESE KITCHEN & CAFÉ</p><h1>Tokyo Bytes <span>東京</span></h1><p>Staff point of sale · Version 5</p></div><div class="connection"><strong id="clock"></strong><span id="health">Checking API…</span><span id="mode"></span></div></header>
+<main>
+<p id="notice" role="status" aria-live="polite">Welcome to Tokyo Bytes.</p>
+<form id="login" class="panel login"><p class="eyebrow">STAFF ACCESS</p><h2>Welcome back.</h2><label for="key">Cashier staff key</label><input id="key" type="password" autocomplete="off" required><button id="login-button">Sign in</button></form>
+<fieldset id="workspace" hidden>
+<nav aria-label="Cashier navigation"><button data-page="overview">Overview</button><button data-page="orders">Orders</button><button data-page="sale">New Sale</button><button data-page="history">History</button><button data-page="reports">Reports</button><button id="refresh" class="secondary">Refresh</button><button id="logout" class="danger">Sign out</button></nav>
+<section id="page-overview" class="page"><p class="eyebrow">RESTAURANT PERFORMANCE</p><h2>Today's overview</h2><p id="report-state"></p><div class="metrics" id="metrics"></div><div class="columns"><article class="panel"><h3>Hourly gross payments</h3><div id="chart"></div></article><article class="panel"><h3>Best-selling variants</h3><p class="muted">Paid today, excluding fully refunded orders as of the last refresh.</p><div id="sellers"></div></article></div></section>
+<section id="page-orders" class="page" hidden><p class="eyebrow">TRANSACTION MANAGEMENT</p><h2>Manage orders</h2><div class="columns"><article class="panel"><h3>Find an order</h3><form id="find" class="toolbar"><input id="order-no" aria-label="Order number" placeholder="A1001" required><button>Find</button></form><h3>Active orders</h3><div id="orders"></div></article><article class="panel"><h3>Order details & payment</h3><div id="details">Select an order.</div></article></div></section>
+<section id="page-sale" class="page" hidden><p class="eyebrow">CASHIER-ASSISTED ORDERING</p><h2>New sale</h2><div class="toolbar"><input id="menu-search" type="search" placeholder="Search food, drinks or desserts" aria-label="Search menu"><button id="reload-menu" class="secondary">Reload menu</button></div><div class="sale-layout"><article class="panel"><div id="menu"></div></article><aside class="panel cart-panel"><h3>Current cart</h3><div id="cart"></div><div class="total">Estimated total <strong id="total">₱0.00</strong></div><button id="clear-cart" class="secondary">Clear cart</button><button id="submit">Create order</button><p id="cart-note" class="muted"></p></aside></div></section>
+<section id="page-history" class="page" hidden><p class="eyebrow">SALES & TRANSACTION RECORDS</p><h2>Transaction history</h2><article class="panel"><div class="toolbar"><input id="history-search" type="search" placeholder="Order number or item" aria-label="Search history"><select id="history-status" aria-label="Payment status"><option value="ALL">All statuses</option><option>PENDING</option><option>PAID</option><option>REFUNDED</option><option>CANCELLED</option></select><label for="history-date">Activity date</label><input id="history-date" type="date"><button id="clear-filters" class="secondary">Clear filters</button></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Created (PH)</th><th>Original total</th><th>Payment</th><th>Fulfillment</th><th>Action</th></tr></thead><tbody id="history-body"></tbody></table></div></article></section>
+<section id="page-reports" class="page" hidden><p class="eyebrow">RESTAURANT ANALYTICS</p><h2>Daily sales reports</h2><article class="panel"><div class="toolbar"><label for="report-date">Report date</label><input id="report-date" type="date"><button id="export">Export CSV</button></div><div id="report-summary"></div></article></section>
+</fieldset>
+</main>
+<pre id="print-receipt" hidden></pre>
+<footer>Tokyo Bytes 東京 · Staff management system</footer>
+<!-- Required: shared API reads window.API_BASE from config.js. -->
+<script src="../config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+
+/* =========================================
+   TOKYO BYTES - SHARED DESIGN SYSTEM
+   Cashier, Kitchen and Customer Display
+========================================= */
+
+:root {
+    --tb-dark: #203524;
+    --tb-green: #304C32;
+    --tb-light-green: #DCE5D3;
+    --tb-pink: #E6D3D2;
+    --tb-rose: #934E5C;
+    --tb-cream: #F5EFE6;
+    --tb-paper: #FFFAF3;
+    --tb-olive: #B4B58A;
+    --tb-line: #D7CDBD;
+    --tb-text: #29392B;
+}
+
+/* GENERAL DESIGN */
+
+body.tb-theme {
+    margin: 0;
+    min-height: 100vh;
+    background: #F5EFE6;
+    color: #29392B;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.55;
+}
+
+.tb-theme * {
+    box-sizing: border-box;
+}
+
+.tb-theme [hidden] {
+    display: none !important;
+}
+
+.tb-theme h1,
+.tb-theme h2,
+.tb-theme h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #203524;
+}
+
+.tb-theme h2 {
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.tb-theme a {
+    color: #304C32;
+}
+
+/* =========================================
+   RESTAURANT HEADER
+========================================= */
+
+.tb-theme > header {
+    background:
+        linear-gradient(
+            115deg,
+            #203524,
+            #304C32
+        );
+
+    padding: 30px 5%;
+    color: #F5EFE6;
+    border-bottom: 5px solid #B76E79;
+}
+
+.tb-theme > header h1 {
+    margin: 0;
+    color: #F5EFE6;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+.tb-theme > header h1::before {
+    content: "桜 ";
+    color: #E6D3D2;
+}
+
+.tb-theme > header p {
+    color: #E6D3D2;
+    margin: 8px 0 0;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   MAIN WEBSITE CONTENT
+========================================= */
+
+.tb-theme main {
+    width: 100%;
+    max-width: 1600px;
+    margin: auto;
+    padding: 28px 4%;
+}
+
+.tb-theme .layout {
+    gap: 22px;
+}
+
+/* =========================================
+   PANELS AND CARDS
+========================================= */
+
+.tb-theme .panel,
+.tb-theme .card {
+    background: #FFFAF3;
+    border: 1px solid #D7CDBD;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow:
+        0 6px 20px rgba(32,53,36,.07);
+}
+
+.tb-theme .panel h2 {
+    margin-top: 0;
+}
+
+/* =========================================
+   BUTTON DESIGN
+========================================= */
+
+.tb-theme button {
+    background: #304C32;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background .2s,
+        transform .2s;
+}
+
+.tb-theme button:hover:not(:disabled) {
+    background: #203524;
+    transform: translateY(-1px);
+}
+
+.tb-theme button:disabled {
+    background: #969B8E;
+    color: #FFFFFF;
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+.tb-theme button:focus-visible,
+.tb-theme input:focus-visible,
+.tb-theme select:focus-visible {
+    outline: 3px solid #934E5C;
+    outline-offset: 3px;
+}
+
+/* CANCEL AND REFUND BUTTONS */
+
+.tb-theme button.danger,
+.tb-theme button.refund-button,
+.tb-theme button.cancel-button,
+.tb-theme button.remove-button {
+    background: #934E5C;
+    color: #FFFFFF;
+}
+
+.tb-theme button.danger:hover:not(:disabled),
+.tb-theme button.refund-button:hover:not(:disabled),
+.tb-theme button.cancel-button:hover:not(:disabled),
+.tb-theme button.remove-button:hover:not(:disabled) {
+    background: #713542;
+}
+
+/* =========================================
+   INPUTS AND FORMS
+========================================= */
+
+.tb-theme input:not([type="checkbox"]):not([type="radio"]),
+.tb-theme select,
+.tb-theme textarea {
+    background: #FFFAF3;
+    color: #203524;
+    border: 1px solid #B4B58A;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    max-width: 100%;
+}
+
+.tb-theme label {
+    color: #304C32;
+    font-weight: 600;
+}
+
+.tb-theme .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* =========================================
+   CONNECTION AND STATUS MESSAGES
+========================================= */
+
+.tb-theme .notice {
+    background: #DCE5D3;
+    color: #203524;
+    border-left: 5px solid #304C32;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 22px;
+}
+
+.tb-theme .notice.error,
+.tb-theme .notice.bad,
+.tb-theme .notice.err {
+    background: #F8DDE1;
+    color: #852D42;
+    border-left-color: #934E5C;
+}
+
+/* =========================================
+   MEMBER 4 - CASHIER POS
+========================================= */
+
+.tb-cashier #details {
+    background: #F5EFE6;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.tb-cashier #details h3 {
+    color: #934E5C;
+    font-size: 30px;
+}
+
+.tb-cashier #orders {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.tb-cashier #orders button {
+    background: #DCE5D3;
+    color: #203524;
+    border: 1px solid #B4B58A;
+}
+
+.tb-cashier #orders button:hover:not(:disabled) {
+    background: #304C32;
+    color: #FFFFFF;
+}
+
+/* CASHIER-ASSISTED MENU */
+
+.tb-cashier #menu h3 {
+    background: #304C32;
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 13px 16px;
+}
+
+.tb-cashier .product {
+    background: #F5EFE6;
+    border: 1px solid #D7CDBD;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.04);
+}
+
+.tb-cashier .product strong {
+    color: #203524;
+    font-size: 17px;
+}
+
+.tb-cashier .product img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 70px 70px 12px 12px;
+    margin-bottom: 12px;
+}
+
+.tb-cashier .product p,
+.tb-cashier .product .price,
+.tb-cashier .product .food-price {
+    color: #934E5C;
+    font-weight: 700;
+}
+
+.tb-cashier #cart {
+    background: #E6D3D2;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.tb-cashier #total {
+    color: #203524;
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.tb-cashier #submit {
+    background: #203524;
+    color: #FFFFFF;
+    border-radius: 30px;
+}
+
+/* =========================================
+   TRANSACTION HISTORY
+========================================= */
+
+.tb-cashier .transaction-history {
+    background: #FFFAF3;
+    margin: 24px 0;
+}
+
+.tb-cashier .history-label {
+    color: #934E5C;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.tb-cashier .sales-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.tb-cashier .sales-card {
+    background: #DCE5D3;
+    border: 1px solid #B4B58A;
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.tb-cashier .sales-card small {
+    display: block;
+    color: #304C32;
+}
+
+.tb-cashier .sales-card strong {
+    display: block;
+    color: #203524;
+    font-size: 25px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.tb-cashier .refund-card {
+    background: #E6D3D2;
+    border-color: #CDAEB1;
+}
+
+.tb-cashier .refund-card strong {
+    color: #934E5C;
+}
+
+.tb-cashier .history-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.tb-cashier .history-table-wrapper {
+    overflow-x: auto;
+}
+
+.tb-cashier table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFAF3;
+}
+
+.tb-cashier th {
+    background: #304C32;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 14px;
+}
+
+.tb-cashier td {
+    border-bottom: 1px solid #D7CDBD;
+    padding: 14px;
+}
+
+.tb-cashier tbody tr:hover {
+    background: #E8EDDF;
+}
+
+.tb-theme .transaction-status {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tb-theme .status-paid,
+.tb-theme .status-completed,
+.tb-theme .status-ready {
+    background: #DCE5D3;
+    color: #203524;
+}
+
+.tb-theme .status-pending {
+    background: #F4E4B9;
+    color: #75531E;
+}
+
+.tb-theme .status-cancelled,
+.tb-theme .status-refunded {
+    background: #E6D3D2;
+    color: #934E5C;
+}
+
+.tb-cashier .refund-details {
+    background: #E6D3D2;
+    color: #713542;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+/* =========================================
+   MEMBER 5 - KITCHEN DISPLAY
+========================================= */
+
+body.tb-kitchen {
+    background: #E7E9DD;
+}
+
+.tb-kitchen main {
+    max-width: 1800px;
+}
+
+.tb-kitchen .panel,
+.tb-kitchen .card {
+    border-radius: 18px;
+}
+
+.tb-kitchen .order-card,
+.tb-kitchen .ticket {
+    background: #FFFAF3;
+    border: 1px solid #D7CDBD;
+    border-top: 6px solid #934E5C;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 5px 15px rgba(32,53,36,.10);
+}
+
+.tb-kitchen .order-card h2,
+.tb-kitchen .order-card h3,
+.tb-kitchen .ticket h2,
+.tb-kitchen .ticket h3,
+.tb-kitchen #queue h3 {
+    color: #934E5C;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.tb-kitchen #queue {
+    gap: 20px;
+}
+
+.tb-kitchen #queue p,
+.tb-kitchen #queue li {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.tb-kitchen #queue button {
+    min-height: 50px;
+    padding: 15px 20px;
+    font-size: 16px;
+}
+
+.tb-kitchen .preparing {
+    border-color: #304C32;
+}
+
+.tb-kitchen .ready {
+    border-color: #71926B;
+}
+
+/* =========================================
+   MEMBER 6 - CUSTOMER ORDER DISPLAY
+========================================= */
+
+body.tb-display {
+    background: #203524;
+    color: #F5EFE6;
+}
+
+.tb-display > header {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.tb-display > header h1 {
+    font-size: clamp(38px, 5vw, 70px);
+    letter-spacing: 5px;
+}
+
+.tb-display > header p {
+    font-size: 20px;
+}
+
+.tb-display main {
+    max-width: 1800px;
+    padding: 30px 3%;
+}
+
+.tb-display .panel {
+    background: #F5EFE6;
+    color: #203524;
+    border: none;
+    border-radius: 22px;
+    padding: 24px;
+    min-height: 350px;
+}
+
+.tb-display .panel h2 {
+    color: #203524;
+    text-align: center;
+    font-size: clamp(22px, 3vw, 42px);
+    border-bottom: 2px solid #B4B58A;
+    padding-bottom: 18px;
+}
+
+.tb-display .columns,
+.tb-display .board {
+    gap: 22px;
+}
+
+.tb-display .big,
+.tb-display .order-number,
+.tb-display .ticket {
+    background: #FFFAF3;
+    color: #203524;
+    border-radius: 14px;
+    padding: 18px 10px;
+    margin: 10px 0;
+    text-align: center;
+    font-size: clamp(30px, 4vw, 60px);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+/* DISPLAY STATUS COLORS */
+
+.tb-display .tb-payment {
+    background: #E6D3D2;
+}
+
+.tb-display .tb-payment h2 {
+    color: #934E5C;
+}
+
+.tb-display .tb-preparing {
+    background: #F5EFE6;
+}
+
+.tb-display .tb-ready {
+    background: #DCE5D3;
+}
+
+.tb-display .tb-ready h2 {
+    color: #304C32;
+}
+
+/* =========================================
+   SHARED FOOTER
+========================================= */
+
+.tb-theme footer {
+    background: #203524;
+    color: #F5EFE6;
+    text-align: center;
+    padding: 28px 20px;
+    border-top: 3px solid #B76E79;
+}
+
+.tb-theme footer strong {
+    font-family: Georgia, serif;
+    font-size: 24px;
+}
+
+.tb-theme footer p {
+    color: #E6D3D2;
+    font-size: 14px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes tbFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tb-theme main {
+    animation: tbFadeIn .4s ease-out;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .tb-cashier .sales-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tb-theme main {
+        padding: 18px;
+    }
+
+    .tb-theme .panel {
+        padding: 16px;
+    }
+
+    .tb-display .panel {
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .tb-cashier .sales-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tb-theme > header {
+        padding: 22px 16px;
+    }
+
+    .tb-theme button {
+        padding: 10px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tb-theme *,
+    .tb-theme *::before,
+    .tb-theme *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
