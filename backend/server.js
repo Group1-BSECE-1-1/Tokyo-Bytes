@@ -50,7 +50,7 @@ const byNo=no=>{const o=state.orders.find(x=>x.order_no===no);if(!o)fail(404,'Or
 function audit(o,action,actor){o.audit.push({action,actor,time:new Date().toISOString()});}
 function publicOrder(o){return {order_no:o.order_no,column:o.payment_status==='PENDING'?'PAYMENT':o.fulfillment_status==='READY'?'READY':'PREPARING'};}
 function kitchenOrder(o){return {order_no:o.order_no,created_at:o.created_at,fulfillment_status:o.fulfillment_status,items:o.items.map(({item_code,item_name,qty})=>({item_code,item_name,qty}))};}
-// Approved educational mapping, not a posted general-ledger invoice. Only payment creates a record.
+// Educational transaction mappings, not posted general-ledger entries.
 async function recordPayment(o){
  if(mode==='mock')return 'MOCK-'+o.order_no;
  const resource='/api/resource/'+enc('Tokyo Bytes Order Record');
@@ -58,6 +58,19 @@ async function recordPayment(o){
  // DocType naming uses order_no, which makes a network retry safe against duplicate records.
  async function readExisting(){try{return (await erp(resource+'/'+enc(o.order_no))).data;}catch(e){if(e.erpStatus===404)return null;throw e;}}
  function verify(d){if(d.order_no!==o.order_no||Number(d.total)!==o.total||Number(d.amount_received)!==o.amount_received||d.payment_status!=='PAID'||d.items_json!==document.items_json)fail(409,'ERP record conflicts with this order; do not collect payment again');return d.name;}
+ const found=await readExisting();if(found)return verify(found);
+ try{return verify((await erp(resource,'POST',document)).data);}catch(e){const again=await readExisting();if(again)return verify(again);throw e;}
+}
+// One full refund record per order. Never overwrite the original payment record.
+async function recordRefund(o){
+ if(mode==='mock')return 'MOCK-REFUND-'+o.order_no;
+ const resource='/api/resource/'+enc('Tokyo Bytes Refund Record');
+ const document={order_no:o.order_no,refund_amount:o.total,refund_reason:o.refund_attempt.reason,refund_status:'REFUNDED',refunded_at:o.refund_attempt.time.replace('T',' ').slice(0,19),cashier:'cashier',original_erp_record:o.erp_record};
+ async function readExisting(){try{return (await erp(resource+'/'+enc(o.order_no))).data;}catch(e){if(e.erpStatus===404)return null;throw e;}}
+ function verify(d){
+  if(d.name!==o.order_no||d.order_no!==o.order_no||Number(d.refund_amount)!==o.total||d.refund_reason!==document.refund_reason||d.refund_status!=='REFUNDED'||d.original_erp_record!==o.erp_record)fail(409,'ERP refund record conflicts with this order; reconcile with staff');
+  return d.name;
+ }
  const found=await readExisting();if(found)return verify(found);
  try{return verify((await erp(resource,'POST',document)).data);}catch(e){const again=await readExisting();if(again)return verify(again);throw e;}
 }
@@ -80,14 +93,15 @@ async function handle(req,res){
   });
  }
  if(method==='GET'&&pathname==='/api/v1/orders'){requireRole(req,'cashier');return output(res,200,{data:state.orders.filter(active)});}
- if(method==='GET'&&pathname==='/api/v1/kitchen/orders'){requireRole(req,'kitchen');return output(res,200,{data:state.orders.filter(o=>active(o)&&o.payment_status==='PAID').map(kitchenOrder)});}
- if(method==='GET'&&pathname==='/api/v1/display/orders')return output(res,200,{data:state.orders.filter(active).map(publicOrder)});
- const match=pathname.match(/^\/api\/v1\/orders\/(A\d+)(?:\/(payment|preparing|ready|complete|cancel))?$/);
+ if(method==='GET'&&pathname==='/api/v1/kitchen/orders'){requireRole(req,'kitchen');return output(res,200,{data:state.orders.filter(o=>active(o)&&o.payment_status==='PAID'&&!o.refund_attempt).map(kitchenOrder)});}
+ if(method==='GET'&&pathname==='/api/v1/display/orders')return output(res,200,{data:state.orders.filter(o=>active(o)&&!o.refund_attempt).map(publicOrder)});
+ const match=pathname.match(/^\/api\/v1\/orders\/(A\d+)(?:\/(payment|preparing|ready|complete|cancel|refund))?$/);
  if(match){const [,no,action]=match;
   if(method==='GET'&&!action){requireRole(req,'cashier');return output(res,200,{data:byNo(no)});}
   if(['PATCH','POST'].includes(method)&&action){const actor=requireRole(req,...(['preparing','ready'].includes(action)?['kitchen']:['cashier']));const b=await body(req);
    return locked(async()=>{
     const current=byNo(no);const next=structuredClone(state);const o=next.orders.find(x=>x.order_no===no);
+    if(o.refund_attempt&&action!=='refund')fail(409,'Refund pending; reconcile the refund before any other action');
     if(action==='payment'){
      if(current.payment_status==='PAID')return output(res,200,{data:o});
      if(current.payment_status!=='PENDING'||!active(current))fail(409,'Order cannot be paid');
@@ -99,6 +113,31 @@ async function handle(req,res){
       save(structuredClone(next));
      }
      o.erp_record=await recordPayment(o);o.payment_status='PAID';o.payment_attempt=false;
+    }else if(action==='refund'){
+     // Full cash refund only, before kitchen preparation begins.
+     if(typeof b.reason!=='string'||!b.reason.trim()||b.reason.trim().length>500)fail(400,'Enter a refund reason (1-500 characters)');
+     const reason=b.reason.trim();
+     // An identical retry returns the existing result, without another refund record.
+     if(o.payment_status==='REFUNDED'){
+      if(o.refund_reason!==reason)fail(409,'Order already refunded with a different reason');
+      return output(res,200,{data:o});
+     }
+     if(o.payment_status!=='PAID'||o.fulfillment_status!=='RECEIVED'||o.payment_attempt)fail(409,'Only paid orders not yet in preparation may be refunded');
+     if(!Number.isFinite(o.total)||o.total<=0||!o.erp_record)fail(409,'Original payment record is invalid; reconcile with staff');
+     if(o.refund_attempt&&o.refund_attempt.reason!==reason)fail(409,'Retry with the original refund reason');
+     if(!o.refund_attempt){
+      o.refund_attempt={reason,time:new Date().toISOString()};
+      audit(o,'refund_attempt',actor);
+      // Persist intent before ERP calls. A failed or uncertain refund blocks preparation.
+      save(structuredClone(next));
+     }
+     o.refund_erp_record=await recordRefund(o);
+     o.refund_amount=o.total;
+     o.refund_reason=o.refund_attempt.reason;
+     o.refunded_at=o.refund_attempt.time;
+     o.payment_status='REFUNDED';
+     o.fulfillment_status='CANCELLED';
+     o.refund_attempt=false;
     }else if(action==='cancel'){
      if(o.payment_status==='CANCELLED')return output(res,200,{data:o});
      if(o.payment_status!=='PENDING'||o.payment_attempt)fail(409,'Only unpaid orders without a payment attempt may be cancelled; reconcile pending attempts with staff');o.payment_status='CANCELLED';o.fulfillment_status='CANCELLED';
