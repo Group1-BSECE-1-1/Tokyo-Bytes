@@ -1,73 +1,1030 @@
 
+
+/* =========================================
+   TOKYO BYTES - CUSTOMER DISPLAY V3
+   MATCHA AND SAKURA THEME
+========================================= */
+
+:root {
+    --forest: #304C32;
+    --moss: #203524;
+    --olive: #929653;
+    --rose: #B76E79;
+    --berry: #934E5C;
+    --blush: #E6D3D2;
+    --cream: #F5EFE6;
+    --paper: #FFFAF3;
+    --line: #D7CDBD;
+    --text: #29392B;
+    --matcha: #DCE5D3;
+
+    font-family:
+        "Segoe UI",
+        "Trebuchet MS",
+        Arial,
+        sans-serif;
+
+    color: var(--cream);
+    background: var(--moss);
+    line-height: 1.55;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background: #0B0B0B;
-    color: #F5F0E8;
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #304C32,
+            #203524 65%
+        );
+
+    color: var(--cream);
 }
 
-header {
-    text-align: center;
-    background: #0B0B0B;
+[hidden] {
+    display: none !important;
 }
 
-header h1 {
-    font-size: clamp(32px, 5vw, 60px);
+h1,
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
 }
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 3px solid #E5B6BE;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESTAURANT HEADER
+========================================= */
+
+.site-header {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 22px 5%;
+
+    background: var(--moss);
+
+    border-bottom: 4px solid var(--rose);
+}
+
+.brand-name {
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(28px, 4vw, 48px);
+
+    color: var(--cream);
+
+    letter-spacing: 1px;
+}
+
+.brand-name span {
+
+    color: #E5B6BE;
+
+    font-family: "Segoe UI", sans-serif;
+
+    font-size: .55em;
+
+    margin-left: 6px;
+}
+
+.brand-tagline {
+
+    margin: 5px 0 0;
+
+    color: #E5B6BE;
+
+    font-size: 11px;
+
+    font-weight: 650;
+
+    letter-spacing: .22em;
+}
+
+/* =========================================
+   LIVE CLOCK AND DATE
+========================================= */
+
+.display-clock {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 2px;
+}
+
+#clock-time {
+
+    font-size: clamp(26px, 4vw, 48px);
+
+    font-weight: 650;
+
+    line-height: 1.2;
+
+    color: var(--cream);
+
+    font-variant-numeric: tabular-nums;
+}
+
+#clock-date {
+
+    color: #E5B6BE;
+
+    font-size: 14px;
+}
+
+/* =========================================
+   MAIN WEBSITE
+========================================= */
 
 main {
-    max-width: 95%;
+
+    flex: 1;
+
+    width: 100%;
+
+    max-width: 2200px;
+
+    margin: auto;
+
+    padding: 0 4% 30px;
 }
 
+/* WELCOME SECTION */
+
+.welcome-section {
+
+    text-align: center;
+
+    padding: 28px 10px 24px;
+}
+
+.eyebrow {
+
+    margin: 0 0 10px;
+
+    color: #E5B6BE;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: .22em;
+}
+
+.welcome-section h1 {
+
+    margin: 0;
+
+    font-size: clamp(30px, 4.5vw, 64px);
+
+    line-height: 1.15;
+
+    color: var(--cream);
+}
+
+.welcome-section h1 em {
+
+    color: #E5B6BE;
+}
+
+.welcome-description {
+
+    color: var(--blush);
+
+    font-size: 15px;
+
+    letter-spacing: .06em;
+
+    margin: 12px 0 0;
+}
+
+/* =========================================
+   CONNECTION STATUS AND TOOLBAR
+========================================= */
+
+.display-toolbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    padding: 14px 18px;
+
+    margin-bottom: 20px;
+
+    background: #304C32;
+
+    border: 1px solid #929653;
+
+    border-radius: 16px;
+}
+
+.connection-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.notice {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #F5EFE6;
+
+    font-size: 14px;
+
+    font-weight: 650;
+}
+
+.connection-dot {
+
+    display: inline-block;
+
+    width: 11px;
+
+    height: 11px;
+
+    flex: 0 0 11px;
+
+    border-radius: 50%;
+
+    background: #E8CA7C;
+}
+
+.notice[data-state="live"]
+.connection-dot {
+
+    background: #A8D5A2;
+
+    box-shadow: 0 0 10px #A8D5A266;
+}
+
+.notice[data-state="offline"] {
+
+    color: #FFD4DC;
+}
+
+.notice[data-state="offline"]
+.connection-dot {
+
+    background: #F28B9A;
+}
+
+#last-updated {
+
+    color: #DCE5D3;
+
+    font-size: 12px;
+}
+
+/* TOOLBAR BUTTONS */
+
+.toolbar-buttons {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.toolbar-button {
+
+    background: var(--blush);
+
+    color: var(--moss);
+
+    border: 1px solid transparent;
+
+    border-radius: 30px;
+
+    padding: 11px 18px;
+
+    min-height: 44px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition:
+        background .2s,
+        transform .2s;
+}
+
+.toolbar-button:hover:not(:disabled) {
+
+    background: var(--cream);
+
+    transform: translateY(-2px);
+}
+
+#sound-toggle[aria-pressed="true"] {
+
+    background: var(--matcha);
+
+    border-color: #B4C4A7;
+}
+
+/* =========================================
+   ORDER STATUS COLUMNS
+========================================= */
+
 .columns {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
     gap: 20px;
 }
 
 .tvcol {
-    background: #F5F0E8;
-    color: #0B0B0B;
-    min-height: 65vh;
-    border: none;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    min-height: 420px;
+
+    border: 1px solid var(--line);
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    color: var(--moss);
+
+    box-shadow:
+        0 8px 22px #101C1540;
+}
+
+/* PAYMENT - SAKURA PINK */
+
+.tvcol.payment {
+
+    background: var(--blush);
+}
+
+/* PREPARING - WARM CREAM */
+
+.tvcol.preparing {
+
+    background: var(--cream);
+}
+
+/* READY - MATCHA GREEN */
+
+.tvcol.ready {
+
+    background: var(--matcha);
+}
+
+/* =========================================
+   COLUMN HEADERS
+========================================= */
+
+.column-header {
+
+    padding: 24px 12px 18px;
+
+    text-align: center;
+
+    border-bottom: 1px solid #20352422;
+}
+
+.column-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 56px;
+
+    height: 56px;
+
+    margin: 0 auto 12px;
+
+    background: #FFFFFF90;
+
+    border-radius: 50%;
+
+    font-size: 28px;
 }
 
 .tvcol h2 {
-    font-size: clamp(18px, 3vw, 40px);
+
+    font-size: clamp(22px, 3vw, 42px);
+
+    margin: 0 0 8px;
+
+    letter-spacing: .03em;
 }
 
 .payment h2 {
-    background: #981D18;
+
+    color: var(--berry);
 }
 
 .preparing h2 {
-    background: #B85C18;
+
+    color: var(--forest);
 }
 
 .ready h2 {
-    background: #287447;
+
+    color: var(--moss);
+}
+
+.column-header p {
+
+    margin: 0 0 12px;
+
+    font-size: 13px;
+
+    color: #465541;
+}
+
+.order-count {
+
+    display: inline-block;
+
+    background: #FFFFFF88;
+
+    border: 1px solid #20352418;
+
+    border-radius: 30px;
+
+    padding: 5px 15px;
+
+    font-size: 12px;
+
+    font-weight: 650;
+
+    color: var(--forest);
+}
+
+/* =========================================
+   PUBLIC ORDER NUMBERS
+========================================= */
+
+.order-list {
+
+    flex: 1;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(min(100%, 145px), 1fr)
+        );
+
+    align-content: start;
+
+    gap: 12px;
+
+    padding: 18px;
 }
 
 .tvnum {
-    font-size: clamp(30px, 5vw, 75px);
-    font-weight: 900;
-    padding: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    min-height: 86px;
+
+    padding: 18px 8px;
+
+    border: 1px solid #D7CDBD;
+
+    border-radius: 14px;
+
+    background: var(--paper);
+
+    color: var(--moss);
+
+    font-size: clamp(28px, 3.5vw, 55px);
+
+    font-weight: 750;
+
+    line-height: 1.15;
+
+    letter-spacing: 1px;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+
+    font-variant-numeric: tabular-nums;
+
+    box-shadow:
+        0 4px 10px #2035240C;
 }
+
+/* PAYMENT ORDER NUMBER */
+
+#PAYMENT .tvnum {
+
+    color: var(--berry);
+
+    border-color: #CDAEB1;
+}
+
+/* PREPARING ORDER NUMBER */
+
+#PREPARING .tvnum {
+
+    color: var(--forest);
+}
+
+/* READY ORDER NUMBER */
+
+#READY .tvnum {
+
+    background: var(--forest);
+
+    color: #FFFFFF;
+
+    border-color: var(--forest);
+}
+
+/* =========================================
+   EMPTY ORDER COLUMN
+========================================= */
 
 .empty {
-    color: #686868;
-    font-size: 18px;
-}
 
-#notice {
-    background: #203B2B;
-    color: #FFFFFF;
+    grid-column: 1 / -1;
+
+    margin: 25px 0;
+
+    color: #596452;
+
+    font-size: 15px;
+
     text-align: center;
+
+    padding: 20px 8px;
 }
 
-#notice.error {
-    background: #981D18;
-    color: white;
+/* =========================================
+   NEWLY READY ORDER ANIMATION
+========================================= */
+
+#READY .newly-ready {
+
+    animation:
+        readyPulse 1.2s ease-in-out 3;
 }
+
+@keyframes readyPulse {
+
+    0%, 100% {
+
+        background: var(--forest);
+
+        color: #FFFFFF;
+
+        transform: scale(1);
+
+        box-shadow: none;
+    }
+
+    50% {
+
+        background: var(--blush);
+
+        color: var(--moss);
+
+        transform: scale(1.04);
+
+        box-shadow:
+            0 0 18px #934E5C55;
+    }
+}
+
+/* =========================================
+   READY ORDER ANNOUNCEMENT
+========================================= */
+
+.ready-announcement {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 20px;
+
+    padding: 20px;
+
+    background: var(--matcha);
+
+    border: 2px solid #929653;
+
+    border-radius: 20px;
+
+    color: var(--moss);
+
+    text-align: center;
+
+    animation:
+        announcementAppear .4s ease-out;
+}
+
+.announcement-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 64px;
+
+    height: 64px;
+
+    flex: 0 0 64px;
+
+    background: var(--paper);
+
+    border-radius: 50%;
+
+    font-size: 32px;
+}
+
+.ready-announcement .eyebrow {
+
+    color: var(--berry);
+}
+
+.ready-announcement h2 {
+
+    font-size: clamp(24px, 3vw, 42px);
+
+    margin: 0 0 8px;
+
+    overflow-wrap: anywhere;
+}
+
+.ready-announcement p:last-child {
+
+    margin: 0;
+
+    color: var(--forest);
+}
+
+@keyframes announcementAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-10px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   CUSTOMER PICKUP PROCESS
+========================================= */
+
+.pickup-guide {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-top: 24px;
+
+    padding: 18px;
+
+    background: #304C32;
+
+    border: 1px solid #929653;
+
+    border-radius: 18px;
+}
+
+.guide-step {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.guide-step > span {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    flex: 0 0 42px;
+
+    border-radius: 50%;
+
+    background: var(--blush);
+
+    color: var(--moss);
+
+    font-weight: 700;
+}
+
+.guide-step strong {
+
+    display: block;
+
+    font-family: Georgia, serif;
+
+    font-size: 19px;
+
+    font-weight: 500;
+}
+
+.guide-step small {
+
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 11px;
+
+    color: var(--matcha);
+}
+
+/* =========================================
+   RESTAURANT FOOTER
+========================================= */
 
 footer {
-    text-align: center;
-    padding: 20px;
-    font-size: 20px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 20px 5%;
+
+    background: var(--moss);
+
+    border-top: 3px solid var(--rose);
+}
+
+footer strong {
+
+    display: block;
+
+    font-family: Georgia, serif;
+
+    font-size: 22px;
+
+    font-weight: 500;
+
+    color: var(--cream);
+}
+
+footer span {
+
+    display: block;
+
+    color: #E5B6BE;
+
+    font-size: 12px;
+
+    margin-top: 5px;
+}
+
+.footer-message {
+
+    text-align: right;
+}
+
+/* =========================================
+   FULLSCREEN PRESENTATION
+========================================= */
+
+:fullscreen {
+
+    background: var(--moss);
+}
+
+:fullscreen .tvcol {
+
+    min-height: 48vh;
+}
+
+/* =========================================
+   RESPONSIVE LAPTOP DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .columns {
+
+        gap: 12px;
+    }
+
+    .order-list {
+
+        padding: 12px;
+
+        grid-template-columns: 1fr;
+    }
+
+    .tvnum {
+
+        min-height: 72px;
+
+        padding: 14px 8px;
+    }
+
+    .pickup-guide {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .column-header {
+
+        padding: 18px 8px 14px;
+    }
+}
+
+/* =========================================
+   TABLET AND MOBILE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+
+    main {
+
+        padding: 0 14px 20px;
+    }
+
+    .site-header {
+
+        justify-content: center;
+
+        text-align: center;
+
+        padding: 18px;
+    }
+
+    .display-clock {
+
+        align-items: center;
+    }
+
+    .columns {
+
+        grid-template-columns: 1fr;
+    }
+
+    .tvcol {
+
+        min-height: 260px;
+    }
+
+    .order-list {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .display-toolbar {
+
+        justify-content: center;
+    }
+
+    .connection-info {
+
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .toolbar-buttons {
+
+        justify-content: center;
+    }
+
+    .pickup-guide {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 20px 8px;
+
+        padding: 14px;
+    }
+
+    .ready-announcement {
+
+        flex-direction: column;
+    }
+
+    footer {
+
+        justify-content: center;
+
+        text-align: center;
+    }
+
+    .footer-message {
+
+        text-align: center;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
 }

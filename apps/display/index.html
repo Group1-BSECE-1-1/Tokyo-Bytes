@@ -1,64 +1,392 @@
 
+
 <!doctype html>
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
 
-  <title>Tokyo Bytes | Public Display</title>
+    <meta charset="utf-8">
 
-  <link rel="stylesheet" href="../shared/style.css">
-  <link rel="stylesheet" href="style.css">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color"
+          content="#203524">
+
+    <title>Tokyo Bytes | Customer Order Display</title>
+
+    <link rel="stylesheet" href="style.css">
+
 </head>
 
-<body>
+<body class="display-page">
 
-<header>
-  <h1>TOKYO BYTES</h1>
-  <p>ORDER STATUS • PLEASE WAIT FOR YOUR NUMBER</p>
-</header>
+    <!-- =====================================
+         TOKYO BYTES HEADER
+    ====================================== -->
 
-<main>
+    <header class="site-header">
 
-  <div id="notice" class="notice" role="status">
-    Connecting to order system...
-  </div>
+        <div class="brand">
 
-  <div class="columns">
+            <div class="brand-name">
+                Tokyo Bytes <span>東京</span>
+            </div>
 
-    <!-- PAYMENT COLUMN -->
-    <section class="tvcol payment">
-      <h2>PAYMENT</h2>
-      <p id="payment-count">0 orders</p>
-      <div id="PAYMENT"></div>
-    </section>
+            <p class="brand-tagline">
+                JAPANESE KITCHEN &amp; CAFÉ
+            </p>
 
-    <!-- PREPARING COLUMN -->
-    <section class="tvcol preparing">
-      <h2>PREPARING</h2>
-      <p id="preparing-count">0 orders</p>
-      <div id="PREPARING"></div>
-    </section>
+        </div>
 
-    <!-- READY COLUMN -->
-    <section class="tvcol ready">
-      <h2>READY</h2>
-      <p id="ready-count">0 orders</p>
-      <div id="READY"></div>
-    </section>
+        <!-- LIVE DATE AND TIME -->
 
-  </div>
+        <div class="display-clock">
 
-  <footer>
-    Please proceed to the counter when your order is ready.
-    Thank you for choosing Tokyo Bytes!
-  </footer>
+            <strong id="clock-time">
+                --:--
+            </strong>
 
-</main>
+            <span id="clock-date">
+                Loading date...
+            </span>
 
-<script src="../config.js"></script>
-<script type="module" src="app.js"></script>
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- =================================
+             WELCOME SECTION
+        ================================== -->
+
+        <section class="welcome-section">
+
+            <p class="eyebrow">
+                FROM OUR KITCHEN TO YOUR TABLE
+            </p>
+
+            <h1>
+                Your order is <em>on its way.</em>
+            </h1>
+
+            <p class="welcome-description">
+                Good food · Warm moments
+            </p>
+
+        </section>
+
+        <!-- =================================
+             CONNECTION STATUS AND CONTROLS
+        ================================== -->
+
+        <div class="display-toolbar">
+
+            <div class="connection-info">
+
+                <div id="notice"
+                     class="notice"
+                     role="status"
+                     data-state="connecting">
+
+                    <span class="connection-dot"></span>
+
+                    <span id="connection-text">
+                        Connecting to order system...
+                    </span>
+
+                </div>
+
+                <small id="last-updated">
+                    Waiting for first update
+                </small>
+
+            </div>
+
+            <div class="toolbar-buttons">
+
+                <button id="sound-toggle"
+                        class="toolbar-button"
+                        type="button"
+                        aria-pressed="false">
+
+                    🔇 Enable sound
+
+                </button>
+
+                <button id="fullscreen-toggle"
+                        class="toolbar-button"
+                        type="button">
+
+                    ⛶ Fullscreen
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- =================================
+             READY ORDER ANNOUNCEMENT
+        ================================== -->
+
+        <section id="ready-announcement"
+                 class="ready-announcement"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+
+            <div class="announcement-icon">
+                🔔
+            </div>
+
+            <div>
+
+                <p class="eyebrow">
+                    YOUR ORDER IS READY
+                </p>
+
+                <h2 id="announcement-text"></h2>
+
+                <p>
+                    Please proceed to the pickup counter.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             ORDER STATUS BOARD
+        ================================== -->
+
+        <div class="columns">
+
+            <!-- PAYMENT COLUMN -->
+
+            <section class="tvcol payment"
+                     aria-labelledby="payment-title">
+
+                <div class="column-header">
+
+                    <div class="column-icon">
+                        💳
+                    </div>
+
+                    <h2 id="payment-title">
+                        PAYMENT
+                    </h2>
+
+                    <p>
+                        Please proceed to the cashier
+                    </p>
+
+                    <span id="payment-count"
+                          class="order-count">
+                        — orders
+                    </span>
+
+                </div>
+
+                <div id="PAYMENT"
+                     class="order-list">
+
+                    <p class="empty">
+                        Connecting...
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- PREPARING COLUMN -->
+
+            <section class="tvcol preparing"
+                     aria-labelledby="preparing-title">
+
+                <div class="column-header">
+
+                    <div class="column-icon">
+                        🍳
+                    </div>
+
+                    <h2 id="preparing-title">
+                        PREPARING
+                    </h2>
+
+                    <p>
+                        Your food is being prepared
+                    </p>
+
+                    <span id="preparing-count"
+                          class="order-count">
+                        — orders
+                    </span>
+
+                </div>
+
+                <div id="PREPARING"
+                     class="order-list">
+
+                    <p class="empty">
+                        Connecting...
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- READY COLUMN -->
+
+            <section class="tvcol ready"
+                     aria-labelledby="ready-title">
+
+                <div class="column-header">
+
+                    <div class="column-icon">
+                        🛍
+                    </div>
+
+                    <h2 id="ready-title">
+                        READY
+                    </h2>
+
+                    <p>
+                        Please collect your order
+                    </p>
+
+                    <span id="ready-count"
+                          class="order-count">
+                        — orders
+                    </span>
+
+                </div>
+
+                <div id="READY"
+                     class="order-list">
+
+                    <p class="empty">
+                        Connecting...
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- =================================
+             CUSTOMER INSTRUCTIONS
+        ================================== -->
+
+        <section class="pickup-guide">
+
+            <div class="guide-step">
+
+                <span>01</span>
+
+                <div>
+
+                    <strong>Order</strong>
+
+                    <small>
+                        Choose your favorites
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="guide-step">
+
+                <span>02</span>
+
+                <div>
+
+                    <strong>Pay</strong>
+
+                    <small>
+                        Confirm your payment
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="guide-step">
+
+                <span>03</span>
+
+                <div>
+
+                    <strong>Wait</strong>
+
+                    <small>
+                        Watch for your order number
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="guide-step">
+
+                <span>04</span>
+
+                <div>
+
+                    <strong>Collect</strong>
+
+                    <small>
+                        Pick up when ready
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         RESTAURANT FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <div class="footer-brand">
+
+            <strong>Tokyo Bytes 東京</strong>
+
+            <span>
+                Japanese comfort food · Sweet moments
+            </span>
+
+        </div>
+
+        <div class="footer-message">
+
+            <strong>
+                ありがとうございます
+            </strong>
+
+            <span>
+                Thank you for dining with us!
+            </span>
+
+        </div>
+
+    </footer>
+
+    <!-- EXISTING API CONNECTION -->
+
+    <script src="../config.js"></script>
+
+    <script type="module" src="app.js"></script>
 
 </body>
+
 </html>
+
