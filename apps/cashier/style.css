@@ -45,3 +45,40 @@ button:not(:disabled):hover {
     font-weight: bold;
     color: #287447;
 }
+
+/* REFUND PAYMENT BUTTON */
+
+button.refund-button {
+    background: #981D18;
+    color: #FFFFFF;
+    border: 2px solid #981D18;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button.refund-button:not(:disabled):hover {
+    background: #650F0C;
+    border-color: #650F0C;
+}
+
+button.refund-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* REFUNDED TRANSACTION STATUS */
+
+.refund-status {
+    background: #FBE4E2;
+    color: #981D18;
+    border: 1px solid #981D18;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}

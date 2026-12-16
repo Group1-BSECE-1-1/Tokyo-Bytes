@@ -1,4 +1,171 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokyo Bytes | Cashier</title><link rel="stylesheet" href="../shared/style.css">
-<link rel="stylesheet" href="style.css"></head><body>
-<header><h1>TOKYO BYTES</h1><p>Cashier Point of Sale | Tokyo Bytes</p></header><main><div id="notice" class="notice" role="status">Starting…</div><form id="login" class="panel"><h2>Cashier login</h2><label>Staff key <input id="key" type="password" required autocomplete="off"></label><button>Sign in</button></form><div id="staff" hidden><button id="logout">Sign out</button><section class="panel"><h2>Customer Order and Payment</h2><form id="search"><label>Order number <input id="order-no" placeholder="A1001" required></label><button>Search</button></form><div id="details"></div><h3>Active orders</h3><button id="refresh">Refresh list</button><div id="orders"></div></section><h2>Cashier-assisted order</h2><div class="layout"><section class="panel"><div class="actions"><h2>Menu</h2><button id="reload-menu">Reload menu</button></div><div id="menu"></div></section><aside class="panel"><h2>Review your cart</h2><div id="cart"></div><h3>Total: <span id="total">₱0</span></h3><button id="submit" disabled>Submit order</button><p id="receipt" class="big" aria-live="polite"></p></aside></div></div></main><script src="../config.js"></script><script type="module" src="app.js"></script></body></html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Tokyo Bytes | Cashier</title>
+
+    <!-- Original shared stylesheet -->
+    <link rel="stylesheet" href="../shared/style.css">
+
+    <!-- Cashier's own stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- NEW MATCHA AND SAKURA THEME -->
+    <link rel="stylesheet" href="../shared/tokyo-theme.css">
+
+</head>
+
+<body class="tb-theme tb-cashier">
+
+    <!-- RESTAURANT HEADER -->
+
+    <header>
+        <h1>TOKYO BYTES</h1>
+        <p>Cashier Point of Sale | Staff Management Portal</p>
+    </header>
+
+    <main>
+
+        <!-- CONNECTION STATUS -->
+
+        <div id="notice" class="notice" role="status">
+            Starting…
+        </div>
+
+        <!-- CASHIER LOGIN -->
+
+        <form id="login" class="panel">
+
+            <h2>Cashier Login</h2>
+
+            <label>
+                Staff key
+
+                <input id="key"
+                       type="password"
+                       required
+                       autocomplete="off">
+            </label>
+
+            <button>Sign in</button>
+
+        </form>
+
+        <!-- STAFF DASHBOARD -->
+
+        <div id="staff" hidden>
+
+            <button id="logout">Sign out</button>
+
+            <!-- CUSTOMER ORDER AND PAYMENT -->
+
+            <section class="panel">
+
+                <h2>Customer Order and Payment</h2>
+
+                <form id="search">
+
+                    <label>
+                        Order number
+
+                        <input id="order-no"
+                               placeholder="A1001"
+                               required>
+                    </label>
+
+                    <button>Search</button>
+
+                </form>
+
+                <div id="details"></div>
+
+                <h3>Active Orders</h3>
+
+                <button id="refresh">
+                    Refresh list
+                </button>
+
+                <div id="orders"></div>
+
+            </section>
+
+            <!-- CASHIER-ASSISTED ORDER -->
+
+            <h2>Cashier-assisted Order</h2>
+
+            <div class="layout">
+
+                <!-- RESTAURANT MENU -->
+
+                <section class="panel">
+
+                    <div class="actions">
+
+                        <h2>Menu</h2>
+
+                        <button id="reload-menu">
+                            Reload menu
+                        </button>
+
+                    </div>
+
+                    <div id="menu"></div>
+
+                </section>
+
+                <!-- SHOPPING CART -->
+
+                <aside class="panel" id="cart-panel">
+
+                    <h2>Review Your Cart</h2>
+
+                    <div id="cart"></div>
+
+                    <h3>
+                        Total:
+                        <span id="total">₱0</span>
+                    </h3>
+
+                    <button id="submit" disabled>
+                        Submit order
+                    </button>
+
+                    <p id="receipt"
+                       class="big"
+                       aria-live="polite">
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- RESTAURANT FOOTER -->
+
+    <footer>
+
+        <strong>Tokyo Bytes 東京</strong>
+
+        <p>Cashier Point of Sale System</p>
+
+        <p>Good food. Warm moments.</p>
+
+    </footer>
+
+    <!-- KEEP EXISTING JAVASCRIPT CONNECTIONS -->
+
+    <script src="../config.js"></script>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+
+</html>
