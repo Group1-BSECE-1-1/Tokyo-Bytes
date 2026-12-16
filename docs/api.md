@@ -1,59 +1,63 @@
-# Tokyo Bytes API contract (v1)
+## Integration Checkout Extensions
 
-Gateway base: `http://<member2-IP>:8000/api/v1`. JSON content type for POST/PATCH. `X-Staff-Key` contains cashier or kitchen secret when required; neither secret is in the repo. Public means no login on the trusted demo LAN. ERP integration tokens are backend-only. Use `GET /health` to check mode; it does not prove ERP is reachable. Use `GET /menu` for that.
+### Menu capabilities
 
-| Method | Path (relative to base) | Role | Response | Purpose |
-|---|---|---|---|---|
-| GET | /health | Public | `{ok,mode}` | Basic service health |
-| GET | /menu | Public | `{data:[menu item]}` | Menu and authoritative prices |
-| POST | /orders | Public kiosk / cashier if source cashier | `{order_no,total,payment_status}` | Create order |
-| GET | /orders | Cashier | `{data:[order]}` | Active orders |
-| GET | /orders/A1001 | Cashier | `{data:order}` | Search by public number, even completed |
-| PATCH or POST | /orders/A1001/payment | Cashier | `{data:order}` | Cash received, record ERP mapping, mark paid |
-| PATCH or POST | /orders/A1001/preparing | Kitchen | `{data:kitchen order}` | PAID RECEIVED → PREPARING |
-| PATCH or POST | /orders/A1001/ready | Kitchen | `{data:kitchen order}` | PREPARING → READY |
-| PATCH or POST | /orders/A1001/complete | Cashier | `{data:order}` | READY → COMPLETED |
-| PATCH or POST | /orders/A1001/cancel | Cashier | `{data:order}` | Unpaid, no payment attempt → CANCELLED |
-| GET | /kitchen/orders | Kitchen | `{data:[kitchen order]}` | Paid active orders only |
-| GET | /display/orders | Public | `{data:[public order]}` | Number and display column only |
+GET `/api/v1/menu` returns `online_demo` and `discount_demo`. Both are enabled only in mock mode.
 
-## Example request/response bodies
+### Payment methods
 
-GET /menu (shortened sample, actual array 20):
-```json
-{"data":[{"item_code":"M001-SP","item_name":"Katsu Curry - Spicy","item_group":"Main Dishes","price":489},{"item_code":"D001-M","item_name":"Matcha - Medium","item_group":"Drinks","price":100}]}
-```
+- `cash`: Regular cashier payment.
+- `online_demo`: Simulated online payment.
 
-POST /orders:
-```json
-{"request_id":"unique-request-1234","source":"kiosk","items":[{"item_code":"M001-SP","qty":1},{"item_code":"D001-M","qty":2}]}
-```
-Source defaults to kiosk unless `cashier` is supplied. Request ID unique per logical submission; reuse on retry only. Quantities integer 1–99 per code, 1–50 cart lines; duplicate codes merged. Prices supplied by a client are ignored. Example response HTTP 201 (retry HTTP 200):
-```json
-{"order_no":"A1001","total":689,"payment_status":"PENDING"}
-```
+Supported demonstration providers: GCash, Maya, GoTyme Bank, BDO, BPI, Metrobank, UnionBank, LANDBANK and QR Ph.
 
-GET /orders/A1001 (abbreviated representative data; internal request/signature fields and audit also returned to cashier):
-```json
-{"data":{"order_no":"A1001","source":"kiosk","created_at":"2026-12-07T10:00:00.000Z","items":[{"item_code":"M001-SP","item_name":"Katsu Curry - Spicy","qty":1,"unit_price":489,"subtotal":489},{"item_code":"D001-M","item_name":"Matcha - Medium","qty":2,"unit_price":100,"subtotal":200}],"total":689,"payment_status":"PENDING","fulfillment_status":"RECEIVED","audit":[{"action":"created","actor":"kiosk","time":"2026-12-07T10:00:00.000Z"}]}}
-```
+### Discounts
 
-PATCH /orders/A1001/payment:
-```json
-{"amount_received":700}
-```
-Result: order data now has `payment_status: PAID`, `amount_received: 700`, `change_amount: 11`, `paid_at`, `erp_record: A1001` (real mode) or `MOCK-A1001` (practice), `payment_attempt: false`, audit entry. If network/ERP rejects, order remains pending, with persisted original cash amount and an attempt flag; retry same amount, never collect again. No unpaid order enters kitchen. All other PATCH actions send `{}`. Repeat same successful state transition is harmless if still at that state; invalid jumps return 409.
+Supported discount types:
 
-GET /kitchen/orders example:
-```json
-{"data":[{"order_no":"A1001","created_at":"2026-12-07T10:00:00.000Z","fulfillment_status":"RECEIVED","items":[{"item_code":"M001-SP","item_name":"Katsu Curry - Spicy","qty":1},{"item_code":"D001-M","item_name":"Matcha - Medium","qty":2}]}]}
-```
-GET /display/orders example:
-```json
-{"data":[{"order_no":"A1001","column":"PREPARING"}]}
-```
-Errors: `{"error":"Staff key required or incorrect"}` from backend, or Kong's own `{"message":...}`. HTTP status 400 invalid data, 401 invalid key, 403 wrong role, 404 not found, 409 conflict, 429 rate limit, 502 ERP error, 503 ERP unreachable. API responses are no-store.
+- `none`
+- `senior`
+- `pwd`
 
-## ERP data mapping
+Senior Citizen and PWD demonstration discounts require `discount_eligible: true`.
 
-Item.item_code → menu item_code; Item.item_name → name; Item.item_group → category; Item Price.price_list_rate (Tokyo Bytes Selling, PHP) → price. Filter active sales items, reject duplicate prices, omit missing price items. Order line unit_price is captured at creation; total is calculated in integer centavos. ERP custom DocType `Tokyo Bytes Order Record` holds the same order_no as document name, total, tender, change, paid status, Cash method, cashier test identity, item JSON and paid timestamp (UTC). The backend keeps full fulfillment status locally. This is an educational sales/payment mapping, not GL posting; approval required. No inventory decrement. Optional manual standard invoice/payment procedure is in README.
+The backend calculates a single 20% discount from the order subtotal. The cashier must submit `discount_verified: true` before payment.
+
+These discounts are simplified classroom demonstrations and are not statutory VAT calculations.
+
+### Online payment confirmation
+
+The cashier must submit `demo_online_confirmed: true` and an `amount_received` equal to the exact order total. No actual money is processed.
+
+### Transaction history
+
+GET `/api/v1/orders/history`
+
+Authentication: Cashier key.
+
+Returns active, completed, cancelled and refunded orders.
+
+### Refund
+
+PATCH `/api/v1/orders/{order_no}/refund`
+
+Authentication: Cashier key.
+
+Required JSON field: `reason`.
+
+Only paid cash orders that have not started kitchen preparation may be refunded.
+
+The original payment is preserved. Refunds are recorded separately.
+
+Successful refund status:
+
+- Payment status: REFUNDED
+- Fulfillment status: CANCELLED
+
+In ERP mode, the backend creates a Tokyo Bytes Refund Record with the order number, refund amount, refund reason, refund status, refunded timestamp, cashier and original ERP record.
+
+### Operating mode restrictions
+
+Online payment and discount demonstrations are available in mock mode only. ERP mode supports regular cash payment and cash refunds.
+
+The system does not process real online payments or automatically post accounting reversals.
