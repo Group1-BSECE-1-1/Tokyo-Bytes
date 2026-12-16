@@ -1,3 +1,41 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokyo Bytes | Kitchen</title><link rel="stylesheet" href="../shared/style.css"></head><body>
-<header><h1>TOKYO BYTES</h1><p>Paid orders only · oldest first</p></header><main><div id="notice" class="notice" role="status">Starting…</div><form id="login" class="panel"><h2>Kitchen login</h2><label>Staff key <input id="key" type="password" required autocomplete="off"></label><button>Sign in</button></form><div id="staff" hidden><button id="logout">Sign out</button><h2>Active kitchen queue</h2><div id="queue"></div></div></main><script src="../config.js"></script><script type="module" src="app.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokyo Bytes | Kitchen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div><div class="eyebrow">TOKYO BYTES • BACK OF HOUSE</div><h1>Kitchen <span>厨房</span></h1><p>Preparation &amp; order management </p></div>
+  <div class="connection"><strong id="clock"></strong><span id="connection" role="status">Sign in to connect</span><small id="last-update">No queue loaded</small></div>
+</header>
+<div id="notice" role="status" class="notice">Enter your kitchen staff key to begin.</div>
+<section id="login-panel" class="login-panel">
+  <div class="eyebrow">STAFF ACCESS</div><h2>Kitchen sign in</h2>
+  <form id="login-form"><label for="staff-key">Kitchen staff key</label><input id="staff-key" type="password" required autocomplete="off"><button id="login-button" type="submit">Sign in</button></form>
+</section>
+<main id="workspace" hidden>
+  <section class="toolbar" aria-label="Kitchen controls">
+    <label class="search-label">Find order or item<input id="search" type="search" placeholder="A1001, Katsu, Matcha..."></label>
+    <label>Show orders<select id="filter"><option value="ALL">All orders</option><option value="RECEIVED">New orders</option><option value="PREPARING">Preparing</option><option value="READY">Ready</option></select></label>
+    <button id="refresh" type="button">Refresh</button><button id="sound" type="button" aria-pressed="false">Enable sound</button><button id="theme" type="button" aria-pressed="false">Dark mode</button><button id="fullscreen" type="button">Fullscreen</button><button id="logout" class="danger" type="button">Sign out</button>
+  </section>
+  <section class="metrics" aria-label="Current kitchen statistics">
+    <article><small>New orders</small><strong id="new-count">—</strong></article><article><small>Preparing</small><strong id="prep-count">—</strong></article><article><small>Ready for release</small><strong id="ready-count">—</strong></article><article class="attention"><small>Overdue (10+ min)</small><strong id="late-count">—</strong></article><article><small>Unchecked servings</small><strong id="remaining-count">—</strong></article>
+  </section>
+  <section class="workload"><div class="section-heading"><div><div class="eyebrow">PRODUCTION SUMMARY</div><h2>Outstanding workload</h2></div><span>New + preparing · local checklist</span></div><div id="workload" class="workload-grid"></div></section>
+  <div class="section-heading"><div><div class="eyebrow">LIVE ORDER QUEUE</div><h2>Kitchen tickets</h2></div><span>Oldest first · updates every 3 seconds</span></div>
+  <p class="hint">Timers show age since order creation (including time before payment). Yellow: 5+ minutes; red: 10+ minutes. Checklists are local to this open page and reset on reload or sign-out.</p>
+  <section class="board" aria-label="Kitchen order board">
+    <section class="lane new" data-lane="RECEIVED"><h3>New orders <span id="received-badge">0</span></h3><div id="received-list" class="tickets"></div></section>
+    <section class="lane preparing" data-lane="PREPARING"><h3>Preparing <span id="preparing-badge">0</span></h3><div id="preparing-list" class="tickets"></div></section>
+    <section class="lane ready" data-lane="READY"><h3>Ready <span id="ready-badge">0</span></h3><div id="ready-list" class="tickets"></div></section>
+  </section>
+</main>
+<footer>Tokyo Bytes 東京 · Kitchen Operations · Staff only</footer>
+<script src="../config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
