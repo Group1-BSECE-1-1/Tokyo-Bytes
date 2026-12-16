@@ -1,3 +1,4 @@
+import {limit,stockLabel,stockClass,isStockRejection} from '../shared/inventory.js';
 
 // Tokyo Bytes Cashier V5
 // Payment, Discount, Refund and Reports Upgrade
@@ -18,6 +19,8 @@ let activeOK = false,
     pending = null;
 
 const cart = new Map();
+const variantChoice = new Map();
+const invalidLine = l=>l.unavailable || l.qty>limit(l.item);
 const uncertain = new Map();
 
 const cents = n => Math.round(Number(n) * 100);
@@ -62,6 +65,8 @@ function show(page) {
             n.dataset.page === page ? 'page' : 'false'
         );
     });
+    if(page==='inventory' && key && !busy) void run(loadInventory);
+    if(page==='sale' && key && !busy && !pending) void run(refreshSale);
 }
 
 async function run(fn) {
@@ -375,6 +380,7 @@ async function refresh() {
     renderCart();
     renderReports();
     renderHistory();
+    await loadInventory();
 
     say(
         errors.length
@@ -577,6 +583,9 @@ function renderDetails() {
         )
     );
 
+    out.append(el("p", "Inventory: "+(o.inventory_status||"NOT_TRACKED"), "stock-label"));
+    if(o.stock_entry_reference)out.append(el("p","Stock Entry: "+o.stock_entry_reference));
+    if(o.inventory_status==="DEDUCTION_PENDING")out.append(el("p","Stock deduction unresolved. Ask kitchen to retry the same order; do not refund.","warning"));
     /* ORDER ITEMS */
 
     for (const i of o.items || []) {
@@ -740,7 +749,7 @@ function renderDetails() {
             o.payment_method !== 'online_demo' &&
 
             o.fulfillment_status === 'RECEIVED' &&
-
+            o.inventory_status !== 'DEDUCTION_PENDING' &&
             !o.payment_attempt &&
 
             (!u || u.action === 'refund')
@@ -1775,7 +1784,8 @@ function renderMenu() {
                 'product'
             );
 
-            let current = variants[0];
+            let current = variants.find(p=>p.item_code===variantChoice.get(name)) || variants.find(p=>limit(p)>0) || variants[0];
+            const stock = el("p",stockLabel(current),stockClass(current));
 
             let photo = image(current);
 
@@ -1807,7 +1817,7 @@ function renderMenu() {
 
                     const opt = el(
                         'option',
-                        p.item_name
+                        p.item_name + " · " + stockLabel(p)
                     );
 
                     opt.value = p.item_code;
@@ -1815,6 +1825,7 @@ function renderMenu() {
                     select.append(opt);
                 }
 
+                select.value=current.item_code;
                 select.onchange = () => {
 
                     current = variants.find(
@@ -1830,6 +1841,9 @@ function renderMenu() {
 
                     price.textContent =
                         money(current.price);
+                    variantChoice.set(name,current.item_code);
+                    stock.textContent=stockLabel(current);stock.className=stockClass(current);
+                    updateAdd();
                 };
 
                 card.append(select);
@@ -1867,10 +1881,10 @@ function renderMenu() {
                     const qty =
                         (existing?.qty || 0) + 1;
 
-                    if (qty > 99) {
+                    if (qty > limit(current)) {
 
                         say(
-                            'Maximum 99 per item.',
+                            'Stock limit reached.',
                             true
                         );
 
@@ -1888,12 +1902,12 @@ function renderMenu() {
                     );
 
                     renderCart();
+                    updateAdd();
                 }
             );
-
-            add.disabled = !!pending;
-
-            card.append(price, add);
+            function updateAdd(){add.disabled=!!pending || !menuOK || (cart.get(current.item_code)?.qty||0)>=limit(current);add.textContent=limit(current)===0?"Sold out":"Add to cart";}
+            updateAdd();
+            card.append(price, stock, add);
 
             grid.append(card);
         }
@@ -1965,10 +1979,8 @@ function qty(code, d) {
 
     if (!l) return;
 
-    l.qty = Math.min(
-        99,
-        l.qty + d
-    );
+    if(d>0 && (!menuOK || l.unavailable || l.qty+d>limit(l.item)))return;
+    l.qty += d;
 
     if (l.qty <= 0) {
 
@@ -1976,6 +1988,7 @@ function qty(code, d) {
     }
 
     renderCart();
+    renderMenu();
 }
 
 function renderCart() {
@@ -2015,13 +2028,13 @@ function renderCart() {
             )
         );
 
-        if (l.unavailable) {
+        if (invalidLine(l)) {
 
             row.append(
 
                 el(
                     'p',
-                    'Unavailable — remove before ordering.',
+                    'Stock changed — reduce or remove before ordering.',
                     'warning'
                 )
             );
@@ -2053,7 +2066,7 @@ function renderCart() {
 
                     cart.delete(code);
 
-                    renderCart();
+                    renderCart();renderMenu();
                 }
             },
 
@@ -2065,6 +2078,7 @@ function renderCart() {
             n.disabled = !!pending;
         }
 
+        plus.disabled=!!pending || !menuOK || l.unavailable || l.qty>=limit(l.item);
         buttons.append(
 
             minus,
@@ -2101,7 +2115,7 @@ function renderCart() {
             !cart.size ||
 
             [...cart.values()].some(
-                l => l.unavailable
+                invalidLine
             )
         );
 
@@ -2131,7 +2145,7 @@ $('clear-cart').onclick = () => {
 
         cart.clear();
 
-        renderCart();
+        renderCart();renderMenu();
     }
 };
 
@@ -2140,6 +2154,7 @@ $('clear-cart').onclick = () => {
 ========================================= */
 
 $('submit').onclick = () => run(async () => {
+    const retrying=!!pending;
 
     if (!pending) {
 
@@ -2150,7 +2165,7 @@ $('submit').onclick = () => run(async () => {
             !menuOK ||
 
             [...cart.values()].some(
-                l => l.unavailable
+                invalidLine
             )
 
         ) {
@@ -2219,7 +2234,7 @@ $('submit').onclick = () => run(async () => {
         }
 
     } catch (e) {
-
+        if(!retrying && isStockRejection(e)){pending=null;await refreshSale();throw Error(e.message+" — adjust cart and submit again.");}
         throw Error(
 
             e.message +
@@ -3018,6 +3033,7 @@ function renderHistory() {
                     o.fulfillment_status
                 ),
 
+                el("td",(o.inventory_status||"NOT_TRACKED")+(o.stock_entry_reference?" · "+o.stock_entry_reference:"")),
                 actions
             );
 
@@ -3041,7 +3057,7 @@ function renderHistory() {
                   historyError
         );
 
-        td.colSpan = 6;
+        td.colSpan = 7;
 
         tr.append(td);
 
@@ -3468,3 +3484,32 @@ $('export').onclick = () => {
 
     say('CSV report exported.');
 };
+
+// Staff-only inventory monitor; never modifies stock.
+let inventoryRows=[], inventoryFresh=false, inventoryLoaded=false;
+function renderInventory(){
+ const out=$('inventory-body');out.replaceChildren();
+ const q=norm($('inventory-search').value);
+ for(const r of inventoryRows.filter(r=>norm([r.item_code,r.item_name,r.item_group].join(' ')).includes(q))){
+  const row=el('tr');row.append(el('td',r.item_name+' · '+r.item_code),el('td',r.physical_qty),el('td',r.reserved_qty),el('td',r.available_qty),el('td',stockLabel(r),stockClass(r)));out.append(row);
+ }
+ if(!out.children.length){const row=el('tr'),cell=el('td','No inventory rows.');cell.colSpan=5;row.append(cell);out.append(row);}
+ const metrics=$('inventory-metrics');metrics.replaceChildren();
+ const low=inventoryRows.filter(r=>r.low_stock&&r.in_stock).length,sold=inventoryRows.filter(r=>!r.in_stock).length;
+ $('overview-stock').textContent=inventoryFresh?`Inventory: ${low} low-stock · ${sold} sold-out variants`:'Inventory unavailable — check Inventory tab for latest status.';
+ $('overview-stock').className='stock-label '+(!inventoryFresh||sold?'stock-out':low?'stock-low':'stock-ok');
+ for(const [name,n] of [['Variants',inventoryRows.length],['Low stock',inventoryRows.filter(r=>r.low_stock&&r.in_stock).length],['Sold out',inventoryRows.filter(r=>!r.in_stock).length]]){const card=el('div',undefined,'panel');card.append(el('span',name),el('h2',inventoryLoaded?n:'—'));metrics.append(card);}
+}
+async function loadInventory(){
+ if(!key)return;
+ try{const r=await api('/inventory',{key});if(!Array.isArray(r.data)||r.data.some(x=>!['physical_qty','reserved_qty','available_qty'].every(k=>Number.isFinite(x[k]))))throw Error('Invalid inventory response');inventoryRows=r.data;inventoryFresh=true;inventoryLoaded=true;$('inventory-state').textContent=`${r.mode==='mock'?'PRACTICE STOCK':r.warehouse} · Updated ${new Date().toLocaleTimeString()}`;}
+ catch(e){inventoryFresh=false;$('inventory-state').textContent='Inventory unavailable — last known values only. '+e.message;}
+ renderInventory();
+}
+async function refreshSale(){
+ if(pending)return;
+ try{await loadMenu();}catch(e){menuOK=false;say(e.message,true);}finally{renderMenu();renderCart();}
+}
+$('inventory-search').oninput=renderInventory;
+$('inventory-refresh').onclick=()=>run(loadInventory);
+setInterval(()=>{if(!key||busy||document.hidden)return;if(!$('page-inventory').hidden||!$('page-overview').hidden)void run(loadInventory);else if(!$('page-sale').hidden&&!pending)void run(refreshSale);},15000);

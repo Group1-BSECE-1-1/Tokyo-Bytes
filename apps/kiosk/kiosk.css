@@ -2574,3 +2574,6 @@ dialog.variant-dialog[open] {
         transform: none;
     }
 }
+
+/* Inventory status: text labels accompany color. */
+.stock-label{font-size:.83rem;font-weight:650;line-height:1.35;margin:.35rem 0;overflow-wrap:anywhere}.stock-ok{color:#35633d}.stock-low{color:#8a590f}.stock-out{color:#a42c36}button:disabled{cursor:not-allowed}
