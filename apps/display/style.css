@@ -1,0 +1,1197 @@
+
+
+
+/* =========================================
+   TOKYO BYTES - CUSTOMER DISPLAY V4
+   UNIFIED RESTAURANT DESIGN
+   MATCHING MEMBER 5 - KITCHEN INTERFACE
+========================================= */
+
+:root {
+
+    --forest: #304D33;
+    --moss: #1F3424;
+    --deep-green: #17291C;
+
+    --rose: #B1707B;
+    --berry: #934E5C;
+    --blush: #E6D3D2;
+    --pink: #E5B6BE;
+
+    --cream: #F5EFE6;
+    --paper: #FFF9F2;
+    --line: #D2CCC3;
+
+    --text: #29392B;
+    --muted: #626A5D;
+    --matcha: #DCE5D3;
+
+    font-family:
+        "Segoe UI",
+        "Trebuchet MS",
+        Arial,
+        sans-serif;
+
+    color: var(--text);
+
+    background: var(--cream);
+
+    line-height: 1.55;
+}
+
+/* =========================================
+   GENERAL WEBSITE DESIGN
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: var(--cream);
+
+    color: var(--text);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1,
+h2 {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-weight: 500;
+}
+
+button {
+
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+button:focus-visible {
+
+    outline: 3px solid var(--rose);
+
+    outline-offset: 4px;
+}
+
+button:disabled {
+
+    opacity: .5;
+
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESTAURANT HEADER
+========================================= */
+
+.site-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 25px 4%;
+
+    background: var(--moss);
+
+    color: var(--cream);
+
+    border-bottom: 4px solid var(--rose);
+}
+
+/* RESTAURANT BRANDING */
+
+.brand-name {
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(34px, 4.5vw, 64px);
+
+    font-weight: 500;
+
+    color: var(--cream);
+
+    line-height: 1.2;
+}
+
+.brand-name span {
+
+    font-family: "Segoe UI", sans-serif;
+
+    font-size: .55em;
+
+    color: var(--pink);
+
+    margin-left: 6px;
+}
+
+.brand-tagline {
+
+    margin: 8px 0 0;
+
+    color: var(--pink);
+
+    font-size: 12px;
+
+    font-weight: 650;
+
+    letter-spacing: .15em;
+}
+
+/* =========================================
+   CLOCK AND DATE PANEL
+========================================= */
+
+.display-clock {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 5px;
+
+    min-width: 210px;
+
+    padding: 16px 20px;
+
+    background: var(--deep-green);
+
+    border-radius: 16px;
+}
+
+#clock-time {
+
+    font-size: clamp(24px, 3vw, 36px);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    color: var(--cream);
+
+    font-variant-numeric: tabular-nums;
+}
+
+#clock-date {
+
+    color: var(--pink);
+
+    font-size: 13px;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+main {
+
+    flex: 1;
+
+    width: 100%;
+
+    max-width: 2200px;
+
+    margin: auto;
+
+    padding: 0 4% 28px;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+
+    text-align: center;
+
+    padding: 24px 10px;
+}
+
+.eyebrow {
+
+    margin: 0 0 8px;
+
+    color: var(--berry);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: .20em;
+}
+
+.welcome-section h1 {
+
+    margin: 0;
+
+    color: var(--moss);
+
+    font-size: clamp(30px, 4vw, 55px);
+
+    line-height: 1.2;
+}
+
+.welcome-section h1 em {
+
+    color: var(--berry);
+}
+
+.welcome-description {
+
+    margin: 10px 0 0;
+
+    color: var(--muted);
+
+    font-size: 15px;
+}
+
+/* =========================================
+   CONNECTION STATUS AND CONTROLS
+========================================= */
+
+.display-toolbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+
+    padding: 14px 18px;
+
+    background: var(--paper);
+
+    border: 1px solid var(--line);
+
+    border-left: 4px solid var(--forest);
+
+    border-radius: 10px;
+}
+
+.connection-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.notice {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--moss);
+
+    font-size: 15px;
+
+    font-weight: 500;
+}
+
+/* CONNECTION STATUS DOT */
+
+.connection-dot {
+
+    display: inline-block;
+
+    width: 10px;
+
+    height: 10px;
+
+    flex: 0 0 10px;
+
+    border-radius: 50%;
+
+    background: #C5A653;
+}
+
+.notice[data-state="live"]
+.connection-dot {
+
+    background: var(--forest);
+
+    box-shadow: 0 0 0 4px #304D3318;
+}
+
+.notice[data-state="offline"] {
+
+    color: var(--berry);
+}
+
+.notice[data-state="offline"]
+.connection-dot {
+
+    background: var(--berry);
+}
+
+/* OFFLINE CONNECTION PANEL */
+
+.display-toolbar:has(
+    .notice[data-state="offline"]
+) {
+
+    background: #F5E3E5;
+
+    border-left-color: var(--berry);
+}
+
+#last-updated {
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+/* =========================================
+   SOUND AND FULLSCREEN BUTTONS
+========================================= */
+
+.toolbar-buttons {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.toolbar-button {
+
+    background: var(--forest);
+
+    color: #FFFFFF;
+
+    border: 1px solid transparent;
+
+    border-radius: 9px;
+
+    min-height: 44px;
+
+    padding: 12px 18px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    transition:
+        background .2s,
+        transform .2s;
+}
+
+.toolbar-button:hover:not(:disabled) {
+
+    background: var(--moss);
+
+    transform: translateY(-1px);
+}
+
+#sound-toggle[aria-pressed="true"] {
+
+    background: var(--matcha);
+
+    color: var(--moss);
+
+    border-color: #B4C4A7;
+}
+
+/* =========================================
+   THREE ORDER STATUS COLUMNS
+========================================= */
+
+.columns {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 18px;
+}
+
+/* MATCHING KITCHEN PANELS */
+
+.tvcol {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    min-height: 380px;
+
+    background: var(--paper);
+
+    color: var(--moss);
+
+    border: 1px solid var(--line);
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 15px #20352408;
+}
+
+/* COLUMN STATUS ACCENTS */
+
+.tvcol.payment {
+
+    background: var(--paper);
+
+    border-top: 5px solid var(--berry);
+}
+
+.tvcol.preparing {
+
+    background: var(--paper);
+
+    border-top: 5px solid #929653;
+}
+
+.tvcol.ready {
+
+    background: var(--paper);
+
+    border-top: 5px solid var(--forest);
+}
+
+/* =========================================
+   COLUMN HEADERS
+========================================= */
+
+.column-header {
+
+    padding: 22px 12px 18px;
+
+    text-align: center;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.column-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 54px;
+
+    height: 54px;
+
+    margin: 0 auto 12px;
+
+    background: var(--matcha);
+
+    border-radius: 50%;
+
+    font-size: 27px;
+}
+
+.payment .column-icon {
+
+    background: var(--blush);
+}
+
+.preparing .column-icon {
+
+    background: #E8E6D5;
+}
+
+.ready .column-icon {
+
+    background: var(--matcha);
+}
+
+.tvcol h2 {
+
+    margin: 0 0 8px;
+
+    font-family: Georgia, serif;
+
+    font-weight: 500;
+
+    font-size: clamp(22px, 3vw, 40px);
+
+    letter-spacing: .025em;
+}
+
+.payment h2 {
+
+    color: var(--berry);
+}
+
+.preparing h2 {
+
+    color: var(--forest);
+}
+
+.ready h2 {
+
+    color: var(--forest);
+}
+
+.column-header p {
+
+    margin: 0 0 12px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+/* ORDER COUNT LABELS */
+
+.order-count {
+
+    display: inline-block;
+
+    background: var(--cream);
+
+    color: var(--forest);
+
+    border: 1px solid var(--line);
+
+    border-radius: 20px;
+
+    padding: 5px 14px;
+
+    font-size: 12px;
+
+    font-weight: 650;
+}
+
+.payment .order-count {
+
+    background: var(--blush);
+
+    color: var(--berry);
+
+    border-color: #CDAEB1;
+}
+
+.ready .order-count {
+
+    background: var(--matcha);
+
+    border-color: #B4C4A7;
+}
+
+/* =========================================
+   CUSTOMER QUEUE NUMBERS
+========================================= */
+
+.order-list {
+
+    flex: 1;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(min(100%, 145px), 1fr)
+        );
+
+    align-content: start;
+
+    gap: 12px;
+
+    padding: 16px;
+}
+
+.tvnum {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    min-height: 86px;
+
+    padding: 16px 8px;
+
+    border: 1px solid var(--line);
+
+    border-radius: 12px;
+
+    background: var(--cream);
+
+    color: var(--moss);
+
+    font-size: clamp(28px, 3.5vw, 55px);
+
+    font-weight: 750;
+
+    line-height: 1.2;
+
+    letter-spacing: 1px;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* PAYMENT QUEUE NUMBERS */
+
+#PAYMENT .tvnum {
+
+    background: var(--blush);
+
+    color: var(--berry);
+
+    border-color: #CDAEB1;
+}
+
+/* PREPARING QUEUE NUMBERS */
+
+#PREPARING .tvnum {
+
+    background: var(--cream);
+
+    color: var(--forest);
+
+    border-color: var(--line);
+}
+
+/* READY QUEUE NUMBERS */
+
+#READY .tvnum {
+
+    background: var(--forest);
+
+    color: #FFFFFF;
+
+    border-color: var(--forest);
+}
+
+/* =========================================
+   EMPTY ORDER COLUMN
+========================================= */
+
+.empty {
+
+    grid-column: 1 / -1;
+
+    margin: 24px 0;
+
+    padding: 20px 8px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    text-align: center;
+}
+
+/* =========================================
+   NEWLY READY ORDER ANIMATION
+========================================= */
+
+#READY .newly-ready {
+
+    animation:
+        readyPulse 1.2s ease-in-out 3;
+}
+
+@keyframes readyPulse {
+
+    0%, 100% {
+
+        background: var(--forest);
+
+        color: #FFFFFF;
+
+        transform: scale(1);
+
+        box-shadow: none;
+    }
+
+    50% {
+
+        background: var(--blush);
+
+        color: var(--moss);
+
+        transform: scale(1.035);
+
+        box-shadow:
+            0 0 18px #934E5C40;
+    }
+}
+
+/* =========================================
+   READY ORDER ANNOUNCEMENT
+========================================= */
+
+.ready-announcement {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-bottom: 22px;
+
+    padding: 20px;
+
+    background: var(--matcha);
+
+    color: var(--moss);
+
+    border: 1px solid #B4C4A7;
+
+    border-left: 5px solid var(--forest);
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    animation:
+        announcementAppear .4s ease-out;
+}
+
+.announcement-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 60px;
+
+    height: 60px;
+
+    flex: 0 0 60px;
+
+    border-radius: 50%;
+
+    background: var(--paper);
+
+    font-size: 30px;
+}
+
+.ready-announcement .eyebrow {
+
+    color: var(--berry);
+}
+
+.ready-announcement h2 {
+
+    margin: 0 0 6px;
+
+    color: var(--moss);
+
+    font-size: clamp(24px, 3vw, 40px);
+
+    overflow-wrap: anywhere;
+}
+
+.ready-announcement p:last-child {
+
+    margin: 0;
+
+    color: var(--forest);
+}
+
+@keyframes announcementAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-8px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   CUSTOMER PICKUP INSTRUCTIONS
+========================================= */
+
+.pickup-guide {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-top: 22px;
+
+    padding: 20px;
+
+    background: var(--paper);
+
+    border: 1px solid var(--line);
+
+    border-radius: 16px;
+}
+
+.guide-step {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.guide-step > span {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    flex: 0 0 42px;
+
+    background: var(--blush);
+
+    color: var(--berry);
+
+    border-radius: 50%;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+.guide-step strong {
+
+    display: block;
+
+    font-family: Georgia, serif;
+
+    font-size: 20px;
+
+    font-weight: 500;
+
+    color: var(--moss);
+}
+
+.guide-step small {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+/* =========================================
+   RESTAURANT FOOTER
+========================================= */
+
+footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 22px 4%;
+
+    background: var(--moss);
+
+    color: var(--cream);
+
+    border-top: 4px solid var(--rose);
+}
+
+footer strong {
+
+    display: block;
+
+    font-family: Georgia, serif;
+
+    font-size: 23px;
+
+    font-weight: 500;
+
+    color: var(--cream);
+}
+
+footer span {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--pink);
+
+    font-size: 12px;
+}
+
+.footer-message {
+
+    text-align: right;
+}
+
+/* =========================================
+   FULLSCREEN PRESENTATION
+========================================= */
+
+:fullscreen {
+
+    background: var(--cream);
+}
+
+:fullscreen .tvcol {
+
+    min-height: 48vh;
+}
+
+/* =========================================
+   LAPTOP SCREEN RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .columns {
+
+        gap: 12px;
+    }
+
+    .order-list {
+
+        padding: 12px;
+
+        grid-template-columns: 1fr;
+    }
+
+    .tvnum {
+
+        min-height: 72px;
+
+        padding: 14px 8px;
+    }
+
+    .column-header {
+
+        padding: 18px 8px 14px;
+    }
+
+    .pickup-guide {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   SMALLER SCREEN RESPONSIVENESS
+========================================= */
+
+@media (max-width: 700px) {
+
+    main {
+
+        padding: 0 14px 20px;
+    }
+
+    .site-header {
+
+        justify-content: center;
+
+        text-align: center;
+
+        padding: 18px;
+    }
+
+    .display-clock {
+
+        align-items: center;
+
+        width: 100%;
+    }
+
+    .columns {
+
+        grid-template-columns: 1fr;
+    }
+
+    .tvcol {
+
+        min-height: 260px;
+    }
+
+    .order-list {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .display-toolbar {
+
+        justify-content: center;
+    }
+
+    .connection-info {
+
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .toolbar-buttons {
+
+        justify-content: center;
+    }
+
+    .pickup-guide {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 18px 8px;
+
+        padding: 14px;
+    }
+
+    .ready-announcement {
+
+        flex-direction: column;
+    }
+
+    footer {
+
+        justify-content: center;
+
+        text-align: center;
+    }
+
+    .footer-message {
+
+        text-align: center;
+    }
+}
+
+/* =========================================
+   COMPACT FULLSCREEN DISPLAY
+========================================= */
+
+@media (min-width: 900px)
+and (max-height: 850px) {
+
+    .site-header {
+
+        padding-top: 16px;
+
+        padding-bottom: 16px;
+    }
+
+    .welcome-section {
+
+        padding: 16px 10px;
+    }
+
+    .welcome-section h1 {
+
+        font-size: clamp(28px, 3vw, 42px);
+    }
+
+    .tvcol {
+
+        min-height: 320px;
+    }
+
+    .column-header {
+
+        padding: 14px 10px;
+    }
+
+    .column-icon {
+
+        width: 44px;
+
+        height: 44px;
+
+        font-size: 23px;
+
+        margin-bottom: 7px;
+    }
+
+    .pickup-guide {
+
+        padding: 14px;
+
+        margin-top: 16px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}
