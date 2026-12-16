@@ -25,6 +25,7 @@ test('mock API: complete lifecycle, validation, authorization, duplicate protect
         PORT: String(port),
         HOST: '127.0.0.1',
         MODE: 'mock',
+        INVENTORY_ENABLED: 'true',
         DATA_DIR: dir,
         CASHIER_KEY: 'test-cashier-1234',
         KITCHEN_KEY: 'test-kitchen-1234'
@@ -133,6 +134,15 @@ test('mock API: complete lifecycle, validation, authorization, duplicate protect
         const menu = await get('/menu');
 
         assert.equal(menu.data.length, 20);
+        assert.equal(menu.inventory_enabled, true);
+        await get('/inventory', null, 401);
+        await get('/inventory', k, 403);
+        const stock = async code => (await get('/inventory', c)).data.find(i=>i.item_code===code);
+        const counts = async (code, physical, reserved, available) => {
+            const row=await stock(code);
+            assert.deepEqual([row.physical_qty,row.reserved_qty,row.available_qty],[physical,reserved,available]);
+        };
+        await counts('M001-SP',20,0,20);
 
         await request(
             'POST',
@@ -188,6 +198,11 @@ test('mock API: complete lifecycle, validation, authorization, duplicate protect
         );
 
         assert.equal(order.total, 689);
+        await counts('M001-SP',20,1,19);
+        await counts('D001-M',30,2,28);
+        const publicRow=(await get('/menu')).data.find(i=>i.item_code==='M001-SP');
+        assert.equal(publicRow.available_qty,19);
+        assert.equal(publicRow.reserved_qty,undefined);
 
         const no = order.order_no;
         const route = '/orders/' + no;
@@ -275,6 +290,8 @@ test('mock API: complete lifecycle, validation, authorization, duplicate protect
         ).data;
 
         assert.equal(paid.change_amount, 11);
+        assert.equal(paid.inventory_status,'RESERVED');
+        await counts('M001-SP',20,1,19);
 
         assert.equal(
             paid.payment_status,
@@ -325,6 +342,13 @@ test('mock API: complete lifecycle, validation, authorization, duplicate protect
             {},
             k
         );
+        await counts('M001-SP',19,0,19);
+        await counts('D001-M',28,0,28);
+        const issued=(await get(route,c)).data;
+        assert.equal(issued.inventory_status,'DEDUCTED');
+        assert.equal(issued.stock_entry_reference,'MOCK-STOCK-'+no);
+        await patch(route+'/preparing',{},k);
+        await counts('M001-SP',19,0,19);
 
         await patch(
             route + '/ready',
@@ -389,12 +413,14 @@ test('mock API: complete lifecycle, validation, authorization, duplicate protect
         );
 
         assert.equal(second.total, 159);
+        await counts('DS003-CB-F',15,1,14);
 
         await patch(
             '/orders/' + second.order_no + '/cancel',
             {},
             c
         );
+        await counts('DS003-CB-F',15,0,15);
 
         assert.deepEqual(
             (await get('/display/orders')).data,
@@ -696,6 +722,7 @@ test('mock API: complete lifecycle, validation, authorization, duplicate protect
         );
 
         assert.equal(p.total, 463.20);
+        await counts('M001-ORG',19,1,18);
 
         const pr = '/orders/' + p.order_no;
 
@@ -783,6 +810,8 @@ test('mock API: complete lifecycle, validation, authorization, duplicate protect
             )
         ).data;
 
+        assert.equal(rf.inventory_status,'RELEASED');
+        await counts('M001-ORG',19,0,19);
         assert.equal(
             rf.refund_amount,
             463.20
@@ -959,6 +988,32 @@ test('mock API: complete lifecycle, validation, authorization, duplicate protect
             second.order_no
         );
 
+
+        // TEST 15 - concurrency, sold out, persistence and no double issue
+        await counts('M001-SP',19,0,19);
+        await counts('D001-M',27,0,27);
+        const soda = id => ({request_id:id,items:[{item_code:'D002',qty:40}]});
+        const two = await Promise.all(['stock-race-one','stock-race-two'].map(id=>fetch(base+'/orders',{
+            method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(soda(id))
+        }).then(async r=>({status:r.status,data:await r.json()}))));
+        assert.deepEqual(two.map(x=>x.status).sort(),[201,409]);
+        const winner=two.find(x=>x.status===201).data;
+        const wr='/orders/'+winner.order_no;
+        await counts('D002',40,40,0);
+        assert.equal((await stock('D002')).in_stock,false);
+        await stop(); await start();
+        await counts('D002',40,40,0);
+        await patch(wr+'/payment',{amount_received:winner.total},c);
+        await patch(wr+'/preparing',{},k);
+        await counts('D002',0,0,0);
+        await stop(); await start();
+        await patch(wr+'/preparing',{},k);
+        await counts('D002',0,0,0);
+        await request('POST','/orders',{request_id:'sold-out-test',items:[{item_code:'D002',qty:1}]},null,409);
+        await patch(wr+'/ready',{},k);
+        await patch(wr+'/complete',{},c);
+        await counts('D002',0,0,0);
+
     } finally {
 
         await stop();
@@ -968,4 +1023,30 @@ test('mock API: complete lifecycle, validation, authorization, duplicate protect
             force: true
         });
     }
+});
+
+
+// Simulated ERP transport: a lost create/submit response must not create a second issue.
+test('inventory ERP adapter: recover lost responses and reject conflicting Stock Entry', async()=>{
+    const {issueERPStock}=await import('../backend/inventory.js');
+    let doc,creates=0,submits=0,checks=0;
+    const order={order_no:'A1234',request_id:'test-erp-reference',items:[{item_code:'M001-ORG',qty:2}]};
+    const list=async()=>doc?[{name:doc.name}]:[];
+    const erp=async(endpoint,method='GET',data)=>{
+        if(method==='GET') return {data:structuredClone(doc)};
+        if(endpoint==='/api/resource/Stock%20Entry'){
+            creates++; doc={...structuredClone(data),name:'MAT-STE-TEST',docstatus:0};
+            throw Error('simulated lost create response');
+        }
+        if(endpoint==='/api/method/frappe.client.submit'){
+            submits++; doc.docstatus=1; throw Error('simulated lost submit response');
+        }
+        throw Error('Unexpected endpoint');
+    };
+    const options={erp,list,order,company:'Tokyo Bytes',warehouse:'Food - TB',expenseAccount:'Stock Adjustment - TB',costCenter:'Main - TB',ensureAvailable:async()=>{checks++},fail:(status,message)=>{throw Object.assign(Error(message),{status})}};
+    assert.equal(await issueERPStock(options),'MAT-STE-TEST');
+    assert.equal(await issueERPStock({...options,ensureAvailable:async()=>{throw Error('Already issued: no stock left')}}),'MAT-STE-TEST');
+    assert.equal(creates,1); assert.equal(submits,1); assert.equal(checks,2);
+    doc.items[0].qty=3;
+    await assert.rejects(issueERPStock(options),/conflicts/);
 });

@@ -1,8 +1,9 @@
 
-// TOKYO BYTES - BACKEND VERSION 4
-// Orders, payments, cancellations, refunds,
-// transaction history and ERPNext integration
+// TOKYO BYTES 
+// Orders, payments, cancellations, refunds, inventory
 
+
+import { readPhysicalStock, openingMockStock, inventoryView, deductMockStock, issueERPStock } from './inventory.js';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,6 +20,12 @@ const root = path.dirname(
 
 const cfg = process.env;
 const mode = cfg.MODE || 'mock';
+const inventoryEnabled = (cfg.INVENTORY_ENABLED || 'true') === 'true';
+if (cfg.INVENTORY_ENABLED && !['true','false'].includes(cfg.INVENTORY_ENABLED)) throw Error('INVENTORY_ENABLED must be true or false');
+const warehouse = cfg.ERP_WAREHOUSE;
+const threshold = Number(cfg.LOW_STOCK_THRESHOLD || 5);
+if (!Number.isSafeInteger(threshold) || threshold < 0) throw Error('Invalid LOW_STOCK_THRESHOLD');
+if (inventoryEnabled && mode === 'erp' && (!warehouse || !cfg.ERP_COMPANY)) throw Error('Configure ERP_WAREHOUSE and ERP_COMPANY');
 
 if (!['mock', 'erp'].includes(mode)) {
     throw Error('MODE must be mock or erp');
@@ -111,6 +118,22 @@ function save(next) {
     );
 
     state = next;
+}
+
+// Do not retroactively deduct historical orders or switch off a live reservation.
+const isActive = o => !['COMPLETED','CANCELLED'].includes(o.fulfillment_status);
+if (state.orders.some(o => isActive(o) && (inventoryEnabled
+    ? !o.inventory_status || o.inventory_status === 'NOT_TRACKED'
+    : ['RESERVED','DEDUCTION_PENDING','DEDUCTED'].includes(o.inventory_status)))) {
+    throw Error('Finish/reconcile active orders in their original inventory configuration before switching modes of inventory tracking. Do not delete order data.');
+}
+if (inventoryEnabled && mode === 'mock' && !state.mock_stock) {
+    if (state.orders.some(o => o.inventory_status && o.inventory_status !== 'NOT_TRACKED')) throw Error('Mock stock state missing; restore backup');
+    save({...state, mock_stock:openingMockStock(sampleMenu)});
+}
+if (inventoryEnabled && mode === 'erp') {
+    if (state.inventory_warehouse && state.inventory_warehouse !== warehouse) throw Error('Inventory warehouse changed; reconcile the existing database first');
+    if (!state.inventory_warehouse) save({...state, inventory_warehouse:warehouse});
 }
 
 /* PREVENT SIMULTANEOUS ORDER MODIFICATIONS */
@@ -503,19 +526,55 @@ async function menu() {
                 byCode.get(i.item_code)
         }));
 }
+// All availability reads and writes use the same lock, so the local snapshot
+// cannot be interleaved with a stock movement. Pending issues reserve stock
+// conservatively until both ERP documents have been reconciled.
+async function stockRows(products, excludeOrder) {
+ const physical = mode === 'mock'
+  ? new Map(Object.entries(state.mock_stock))
+  : await readPhysicalStock({list, warehouse, products});
+ return inventoryView({products, physical, orders:state.orders, excludeOrder, lowStockThreshold:threshold});
+}
+async function availableMenu() {
+ const products = await menu();
+ return inventoryEnabled ? stockRows(products) : products;
+}
+async function ensureOrderStock(o) {
+ const rows = new Map((await stockRows(o.items, o.order_no)).map(i=>[i.item_code,i]));
+ for (const i of o.items) {
+  if ((rows.get(i.item_code)?.available_qty ?? 0) < i.qty) fail(409,'Insufficient stock: '+i.item_code+'; ask staff to replenish or reconcile');
+ }
+}
+function erpDateTime(iso) {
+ const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:cfg.ERP_TIME_ZONE || 'Asia/Manila', year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(iso)).map(p=>[p.type,p.value]));
+ return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
+}
+async function updateERPInventory(o) {
+ if (mode==='mock' || !inventoryEnabled) return;
+ const endpoint='/api/resource/'+enc('Tokyo Bytes Order Record')+'/'+enc(o.erp_record);
+ const before=(await erp(endpoint)).data;
+ if (before.order_no!==o.order_no || Number(before.total)!==o.total || before.items_json!==JSON.stringify(o.items)) fail(409,'ERP payment record conflicts with this order');
+ const fields={inventory_status:o.inventory_status};
+ if (o.inventory_status==='DEDUCTED') {
+  fields.stock_entry_reference=o.stock_entry_reference;
+  fields.inventory_deducted_at=erpDateTime(o.inventory_deducted_at);
+ }
+ const after=(await erp(endpoint,'PUT',fields)).data;
+ if (after.inventory_status!==fields.inventory_status || (fields.stock_entry_reference && after.stock_entry_reference!==fields.stock_entry_reference)) fail(502,'ERP order inventory reference not confirmed; retry the same action');
+}
 const active=o=>!['COMPLETED','CANCELLED'].includes(o.fulfillment_status);
 const byNo=no=>{const o=state.orders.find(x=>x.order_no===no);if(!o)fail(404,'Order not found');return o;};
 function audit(o,action,actor){o.audit.push({action,actor,time:new Date().toISOString()});}
 function publicOrder(o){return {order_no:o.order_no,column:o.payment_status==='PENDING'?'PAYMENT':o.fulfillment_status==='READY'?'READY':'PREPARING'};}
-function kitchenOrder(o){return {order_no:o.order_no,created_at:o.created_at,fulfillment_status:o.fulfillment_status,items:o.items.map(({item_code,item_name,qty})=>({item_code,item_name,qty}))};}
+function kitchenOrder(o){return {order_no:o.order_no,created_at:o.created_at,fulfillment_status:o.fulfillment_status,inventory_status:o.inventory_status??'NOT_TRACKED',stock_entry_reference:o.stock_entry_reference??null,inventory_deducted_at:o.inventory_deducted_at??null,items:o.items.map(({item_code,item_name,qty})=>({item_code,item_name,qty}))};}
 // Approved educational mapping, not a posted general-ledger invoice. Only payment creates a record.
 async function recordPayment(o){
  if(mode==='mock')return 'MOCK-'+o.order_no;
  const resource='/api/resource/'+enc('Tokyo Bytes Order Record');
- const document={order_no:o.order_no,total:o.total,amount_received:o.amount_received,change_amount:o.change_amount,payment_status:'PAID',payment_method:'Cash',cashier:'cashier',items_json:JSON.stringify(o.items),paid_at:o.paid_at.replace('T',' ').slice(0,19)};
+ const document={order_no:o.order_no,total:o.total,amount_received:o.amount_received,change_amount:o.change_amount,payment_status:'PAID',payment_method:'Cash',cashier:'cashier',items_json:JSON.stringify(o.items),paid_at:o.paid_at.replace('T',' ').slice(0,19),...(inventoryEnabled?{inventory_status:'RESERVED'}:{})};
  // DocType naming uses order_no, which makes a network retry safe against duplicate records.
  async function readExisting(){try{return (await erp(resource+'/'+enc(o.order_no))).data;}catch(e){if(e.erpStatus===404)return null;throw e;}}
- function verify(d){if(d.order_no!==o.order_no||Number(d.total)!==o.total||Number(d.amount_received)!==o.amount_received||d.payment_status!=='PAID'||d.items_json!==document.items_json)fail(409,'ERP record conflicts with this order; do not collect payment again');return d.name;}
+ function verify(d){if(d.order_no!==o.order_no||Number(d.total)!==o.total||Number(d.amount_received)!==o.amount_received||d.payment_status!=='PAID'||d.items_json!==document.items_json||(inventoryEnabled&&d.inventory_status!=='RESERVED'))fail(409,'ERP record conflicts with this order; do not collect payment again');return d.name;}
  const found=await readExisting();if(found)return verify(found);
  try{return verify((await erp(resource,'POST',document)).data);}catch(e){const again=await readExisting();if(again)return verify(again);throw e;}
 }
@@ -668,11 +727,22 @@ async function handle(req,res){
 
  if(method==='GET'&&pathname==='/api/v1/menu'){
 
-  return output(res,200,{
-   data:await menu(),
+  return locked(async()=>output(res,200,{
+   data:(await availableMenu()).map(({physical_qty,reserved_qty,physical_low_stock,...p})=>p),
    online_demo:mode==='mock',
-   discount_demo:mode==='mock'
-  });
+   discount_demo:mode==='mock',
+   inventory_enabled:inventoryEnabled
+  }));
+ }
+
+ // INVENTORY - staff-only physical and reserved stock
+ if(method==='GET'&&pathname==='/api/v1/inventory'){
+  requireRole(req,'cashier');
+  if(!inventoryEnabled) fail(409,'Inventory is disabled');
+  return locked(async()=>output(res,200,{
+   mode, warehouse:mode==='mock'?'MOCK':warehouse,
+   data:await availableMenu()
+  }));
  }
 
  // CREATE ORDER
@@ -755,7 +825,7 @@ async function handle(req,res){
    }
 
    const available=new Map(
-    (await menu()).map(i=>[i.item_code,i])
+    (await availableMenu()).map(i=>[i.item_code,i])
    );
 
    const items=[];
@@ -768,6 +838,8 @@ async function handle(req,res){
     if(!m){
      fail(400,'Unavailable item: '+code);
     }
+
+     if(inventoryEnabled && qty>m.available_qty) fail(409,'Insufficient stock: '+code+' (available '+m.available_qty+')');
 
     const unit=Math.round(m.price*100);
 
@@ -803,6 +875,9 @@ async function handle(req,res){
     total:(cents-discountCents)/100,
     payment_status:'PENDING',
     fulfillment_status:'RECEIVED',
+     inventory_status:inventoryEnabled?'RESERVED':'NOT_TRACKED',
+     stock_entry_reference:null,
+     inventory_deducted_at:null,
     audit:[]
    };
 
@@ -930,6 +1005,10 @@ async function handle(req,res){
      fail(409,'Refund pending; reconcile the refund before any other action');
     }
 
+    if(o.inventory_status==='DEDUCTION_PENDING' && action!=='preparing'){
+     fail(409,'Inventory deduction unresolved; retry Start Preparing with the same order');
+    }
+
     // PAYMENT
 
     if(action==='payment'){
@@ -1000,6 +1079,7 @@ async function handle(req,res){
 
      if(!current.payment_attempt){
 
+      if(inventoryEnabled) await ensureOrderStock(o);
       o.amount_received=b.amount_received;
 
       o.change_amount=(
@@ -1081,6 +1161,10 @@ async function handle(req,res){
      }
 
      o.refund_erp_record=await recordRefund(o);
+     if(inventoryEnabled){
+      o.inventory_status='RELEASED';
+      await updateERPInventory(o);
+     }
 
      o.refund_amount=o.total;
 
@@ -1112,6 +1196,7 @@ async function handle(req,res){
      o.payment_status='CANCELLED';
 
      o.fulfillment_status='CANCELLED';
+     if(inventoryEnabled) o.inventory_status='RELEASED';
 
     // KITCHEN AND RELEASE
 
@@ -1140,6 +1225,34 @@ async function handle(req,res){
       fail(409,'Invalid status transition');
      }
 
+     if(inventoryEnabled && action==='preparing'){
+      if(!['RESERVED','DEDUCTION_PENDING'].includes(o.inventory_status)) fail(409,'Order inventory is not reserved');
+      if(mode==='mock'){
+       await ensureOrderStock(o);
+       o.stock_entry_reference=deductMockStock(next,o);
+       o.inventory_deducted_at=new Date().toISOString();
+       o.inventory_status='DEDUCTED';
+      }else{
+       if(!cfg.ERP_STOCK_EXPENSE_ACCOUNT || !cfg.ERP_COST_CENTER) fail(503,'Configure ERP_STOCK_EXPENSE_ACCOUNT and ERP_COST_CENTER');
+       if(o.inventory_status==='RESERVED'){
+        await ensureOrderStock(o);
+        o.inventory_status='DEDUCTION_PENDING';
+        audit(o,'inventory_attempt',actor);
+        save(structuredClone(next));
+       }
+       // Retry checks existing Stock Entry first, even if stock is now zero.
+       const reference=await issueERPStock({erp,list,order:o,company:cfg.ERP_COMPANY,warehouse,
+        expenseAccount:cfg.ERP_STOCK_EXPENSE_ACCOUNT,costCenter:cfg.ERP_COST_CENTER,
+        stockUom:cfg.ERP_STOCK_UOM||'Nos',ensureAvailable:()=>ensureOrderStock(o),fail});
+       o.stock_entry_reference=reference;
+       o.inventory_deducted_at=o.inventory_deducted_at||new Date().toISOString();
+       // Save confirmed reference while leaving the state pending until ERP order update succeeds.
+       save(structuredClone(next));
+       o.inventory_status='DEDUCTED';
+       await updateERPInventory(o);
+      }
+     }
+     if(inventoryEnabled && action!=='preparing' && o.inventory_status!=='DEDUCTED') fail(409,'Inventory deduction has not been confirmed');
      o.fulfillment_status=to;
     }
 

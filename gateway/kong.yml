@@ -6,6 +6,9 @@ services:
     read_timeout: 60000
     retries: 0
     routes:
+      - name: inventory
+        paths: ["/api/v1/inventory"]
+        strip_path: false
       - name: menu
         paths: ["/api/v1/menu"]
         strip_path: false
