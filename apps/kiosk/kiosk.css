@@ -1269,3 +1269,1308 @@ footer span {
         animation: none !important;
     }
 }
+/* =========================================
+   TOKYO BYTES - PAYMENT SYSTEM
+   MATCHA AND SAKURA THEME
+========================================= */
+
+#review-dialog {
+    width: min(94vw, 720px);
+    max-height: 90dvh;
+}
+
+.checkout-section {
+    border-top: 1px solid #D7CDBD;
+    padding: 22px 0;
+}
+
+.checkout-section h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    color: #203524;
+    margin: 8px 0 20px;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 12px;
+}
+
+.checkout-section .payment-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 22px 12px;
+    background: #FFFAF3;
+    color: #203524;
+    border: 1px solid #D7CDBD;
+    border-radius: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.payment-choice input {
+    accent-color: #304C32;
+}
+
+.payment-choice:has(input:checked) {
+    background: #304C32;
+    color: #FFFFFF;
+    border-color: #304C32;
+}
+
+.payment-choice:has(input:disabled) {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.payment-choice:has(input:focus-visible) {
+    outline: 3px solid #934E5C;
+    outline-offset: 3px;
+}
+
+.payment-icon {
+    font-size: 36px;
+}
+
+.payment-choice strong {
+    font-size: 17px;
+}
+
+.payment-choice small {
+    font-size: 12px;
+}
+
+.checkout-panel {
+    background: #F5EFE6;
+    padding: 18px;
+    margin-top: 16px;
+    border: 1px solid #D7CDBD;
+    border-radius: 16px;
+}
+
+.checkout-panel label {
+    display: block;
+    font-weight: 650;
+    color: #304C32;
+    margin-bottom: 10px;
+}
+
+#payment-provider {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    background: #FFFAF3;
+    color: #203524;
+    border: 1px solid #C4C7AE;
+    border-radius: 10px;
+    font: 600 15px "Segoe UI", Arial, sans-serif;
+}
+
+.verification-note {
+    background: #E6D3D2;
+    color: #203524;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 16px;
+}
+
+.verification-note strong {
+    color: #934E5C;
+}
+
+.verification-note p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.checkout-error {
+    color: #84131C;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.checkout-error:empty {
+    display: none;
+}
+
+.checkout-confirmation {
+    background: #DCE5D3;
+    border: 1px solid #B4C4A7;
+    color: #203524;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 650;
+}
+
+.checkout-confirmation:empty {
+    display: none;
+}
+
+@media (max-width: 450px) {
+    .payment-choice {
+        padding: 15px 8px;
+    }
+
+    .payment-icon {
+        font-size: 28px;
+    }
+}
+
+/* =========================================
+   TOKYO BYTES - GROUPED PRODUCT MENU
+   MATCHA AND SAKURA THEME
+========================================= */
+
+/* LARGE GROUPED PRODUCT CARD */
+
+.product.variant-card {
+
+    grid-column: 1 / -1;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.2fr);
+
+    align-items: start;
+
+    gap: 22px;
+
+    padding: 20px;
+
+    background: #FFFAF3;
+
+    border: 1px solid #D7CDBD;
+
+    border-radius: 22px;
+
+    overflow: hidden;
+}
+
+/* PRODUCT PHOTOGRAPH */
+
+.variant-picture {
+
+    min-width: 0;
+
+    align-self: start;
+}
+
+.variant-picture img,
+.variant-picture .image-placeholder {
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    border-radius: 160px 160px 14px 14px;
+
+    background: #E4DFCB;
+}
+
+/* PRODUCT INFORMATION */
+
+.variant-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 6px 0;
+}
+
+/* GROUPED PRODUCT TITLE */
+
+.product .variant-title {
+
+    display: block;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(26px, 3vw, 38px);
+
+    font-weight: 500;
+
+    line-height: 1.15;
+
+    color: #203524;
+}
+
+/* PRODUCT DESCRIPTION */
+
+.variant-info .food-description {
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #596452;
+
+    margin: 0;
+}
+
+/* PRODUCT PRICE */
+
+.variant-info .food-price {
+
+    display: block;
+
+    font-family: Georgia, serif;
+
+    color: #934E5C;
+
+    font-size: 30px;
+
+    font-weight: 600;
+
+    margin: 0 0 6px;
+}
+
+/* =========================================
+   PRODUCT VARIATION OPTIONS
+========================================= */
+
+.variant-label {
+
+    margin: 8px 0 0;
+
+    color: #304C32;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+.variant-options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+/* UNSELECTED OPTION */
+
+.product .variant-option {
+
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 12px 10px;
+
+    background: #F5EFE6;
+
+    color: #203524;
+
+    border: 1px solid #D7CDBD;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    text-align: center;
+
+    transition:
+        background .2s,
+        border-color .2s,
+        color .2s,
+        transform .2s;
+}
+
+/* OPTION HOVER */
+
+.product .variant-option:hover:not(:disabled) {
+
+    background: #E6D3D2;
+
+    color: #203524;
+
+    border-color: #B76E79;
+}
+
+/* SELECTED OPTION */
+
+.product .variant-option[aria-pressed="true"] {
+
+    background: #304C32;
+
+    color: #FFFFFF;
+
+    border-color: #304C32;
+}
+
+/* SELECTED OPTION HOVER */
+
+.product .variant-option[aria-pressed="true"]:hover:not(:disabled) {
+
+    background: #203524;
+
+    color: #FFFFFF;
+}
+
+/* DISABLED OPTION */
+
+.product .variant-option:disabled {
+
+    opacity: .45;
+
+    cursor: not-allowed;
+}
+
+/* =========================================
+   SANDO FLAVORS AND PREPARATION
+========================================= */
+
+#dish-group-sando .variant-options {
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+}
+
+#dish-group-sando
+.preparation-options
+.variant-option[aria-pressed="true"] {
+
+    background: #E6D3D2;
+
+    color: #934E5C;
+
+    border-color: #934E5C;
+}
+
+/* MATCHA SIZES */
+
+#dish-group-matcha .variant-options {
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+}
+
+/* KATSU CURRY SAUCES */
+
+#dish-group-katsu .variant-options {
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+}
+
+/* =========================================
+   CURRENTLY SELECTED VARIATION
+========================================= */
+
+.variant-selection {
+
+    background: #E6D3D2;
+
+    border: 1px solid #CDAEB1;
+
+    border-radius: 12px;
+
+    color: #203524;
+
+    padding: 13px;
+
+    font-size: 14px;
+
+    font-weight: 650;
+
+    margin: 6px 0 0;
+}
+
+.variant-selection::before {
+
+    content: "YOUR SELECTION";
+
+    display: block;
+
+    color: #934E5C;
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    letter-spacing: .15em;
+
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   ADD TO CART BUTTON
+========================================= */
+
+.variant-card > button {
+
+    grid-column: 1 / -1;
+
+    background: #304C32;
+
+    color: #FFFFFF;
+
+    border-radius: 30px;
+
+    min-height: 52px;
+
+    padding: 14px 20px;
+
+    font-size: 16px;
+
+    font-weight: 650;
+}
+
+.variant-card > button:hover:not(:disabled) {
+
+    background: #203524;
+}
+
+/* HOUSE FAVORITES NAVIGATION */
+
+.variant-card[id] {
+
+    scroll-margin-top: 100px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1150px) {
+
+    #dish-group-matcha .variant-options {
+
+        grid-template-columns: 1fr;
+    }
+
+    .product.variant-card {
+
+        gap: 16px;
+
+        padding: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .product.variant-card {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+    }
+
+    .variant-picture {
+
+        width: 100%;
+
+        max-width: 300px;
+
+        margin: auto;
+    }
+
+    .variant-info {
+
+        padding: 0;
+    }
+
+    #dish-group-matcha .variant-options {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .variant-info .food-price {
+
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    #dish-group-matcha .variant-options,
+    #dish-group-sando .variant-options {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .product .variant-option {
+
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   TOKYO BYTES
+   UNIFORM MENU CARDS
+========================================= */
+
+#menu .products {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 16px;
+}
+
+/* SAME SIZE FOR ALL PRODUCT CARDS */
+
+#menu .product {
+
+    display: flex;
+
+    flex-direction: column;
+
+    grid-column: auto;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    gap: 10px;
+
+    padding: 14px;
+
+    background: #FFFAF3;
+
+    border: 1px solid #D7CDBD;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+#menu .product:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(32, 53, 36, .08);
+}
+
+/* CONSISTENT FOOD PHOTO DIMENSIONS */
+
+#menu .product > img,
+#menu .product > .image-placeholder {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    border-radius:
+        150px 150px 10px 10px;
+
+    background: #E4DFCB;
+}
+
+/* PRODUCT TITLES */
+
+#menu .product > strong {
+
+    font-size: 17px;
+
+    line-height: 1.4;
+
+    color: #203524;
+
+    min-height: 2.8em;
+}
+
+/* PRODUCT DESCRIPTION */
+
+#menu .product > .food-description {
+
+    flex: 1;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    color: #596452;
+
+    margin: 0;
+
+    min-height: 3.2em;
+}
+
+/* PRODUCT PRICE */
+
+#menu .product > .food-price {
+
+    display: block;
+
+    font-family: Georgia, serif;
+
+    font-size: 20px;
+
+    font-weight: 650;
+
+    line-height: 1.4;
+
+    color: #934E5C;
+
+    margin: 6px 0;
+}
+
+/* PRODUCT CARD BUTTON */
+
+#menu .product > button {
+
+    width: 100%;
+
+    min-height: 46px;
+
+    margin-top: auto;
+
+    padding: 12px;
+
+    background: #304C32;
+
+    color: #FFFFFF;
+
+    border: none;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+#menu .product > button:hover:not(:disabled) {
+
+    background: #203524;
+}
+
+/* CUSTOMIZABLE PRODUCT BUTTON */
+
+#menu .grouped-product > button {
+
+    background: #E6D3D2;
+
+    color: #934E5C;
+
+    border: 1px solid #CDAEB1;
+}
+
+#menu .grouped-product > button:hover:not(:disabled) {
+
+    background: #934E5C;
+
+    color: #FFFFFF;
+}
+
+#menu .product > button:disabled {
+
+    opacity: .5;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   CUSTOMIZATION POP-UP
+========================================= */
+
+dialog.variant-dialog {
+
+    width: min(92vw, 780px);
+
+    max-width: 780px;
+
+    max-height: 90dvh;
+
+    margin: auto;
+
+    padding: 0;
+
+    background: #F5EFE6;
+
+    color: #203524;
+
+    border: 1px solid #D7CDBD;
+
+    border-radius: 26px;
+
+    box-sizing: border-box;
+
+    overflow: auto;
+
+    box-shadow:
+        0 25px 100px rgba(0, 0, 0, .25);
+}
+
+dialog.variant-dialog[open] {
+
+    animation:
+        customize-enter .25s ease-out;
+}
+
+/* DARKEN THE BACKGROUND */
+
+.variant-dialog::backdrop {
+
+    background:
+        rgba(20, 36, 24, .65);
+
+    backdrop-filter: blur(5px);
+}
+
+@keyframes customize-enter {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px) scale(.97);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   POP-UP HEADER
+========================================= */
+
+.customize-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 20px 24px;
+
+    border-bottom: 1px solid #D7CDBD;
+}
+
+.customize-eyebrow {
+
+    color: #934E5C;
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    letter-spacing: .18em;
+}
+
+.variant-dialog .customize-close {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 38px;
+
+    height: 38px;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+    border: 1px solid #CDAEB1;
+
+    background: #E6D3D2;
+
+    color: #934E5C;
+
+    font-size: 26px;
+
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   POP-UP CONTENT
+========================================= */
+
+.customize-body {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, .9fr)
+        minmax(0, 1.1fr);
+
+    align-items: start;
+
+    gap: 24px;
+
+    padding: 24px;
+}
+
+/* LARGE PRODUCT PHOTO */
+
+.customize-picture {
+
+    min-width: 0;
+}
+
+.customize-picture img,
+.customize-picture .image-placeholder {
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    border-radius:
+        160px 160px 16px 16px;
+
+    background: #E4DFCB;
+}
+
+/* PRODUCT INFORMATION */
+
+.customize-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.customize-title {
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(28px, 4vw, 38px);
+
+    font-weight: 500;
+
+    color: #203524;
+
+    line-height: 1.15;
+
+    margin: 0;
+}
+
+.customize-description {
+
+    font-size: 14px;
+
+    color: #596452;
+
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+.customize-price {
+
+    font-family: Georgia, serif;
+
+    font-size: 32px;
+
+    font-weight: 650;
+
+    color: #934E5C;
+
+    margin: 5px 0 10px;
+}
+
+
+/* =========================================
+   CUSTOMIZATION OPTION BUTTONS
+========================================= */
+
+.customize-label {
+
+    color: #304C32;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    margin: 8px 0 0;
+}
+
+.customize-options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+.variant-dialog .customize-option {
+
+    min-height: 48px;
+
+    width: 100%;
+
+    padding: 12px 8px;
+
+    background: #FFFAF3;
+
+    color: #203524;
+
+    border: 1px solid #D7CDBD;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition:
+        background .2s,
+        color .2s,
+        border-color .2s;
+}
+
+.variant-dialog
+.customize-option:hover:not(:disabled) {
+
+    background: #E6D3D2;
+
+    color: #203524;
+
+    border-color: #B76E79;
+}
+
+.variant-dialog
+.customize-option[aria-pressed="true"] {
+
+    background: #304C32;
+
+    color: #FFFFFF;
+
+    border-color: #304C32;
+}
+
+.variant-dialog
+.customize-option[aria-pressed="true"]:hover {
+
+    background: #203524;
+
+    color: #FFFFFF;
+}
+
+.variant-dialog
+.preparation-options
+.customize-option[aria-pressed="true"] {
+
+    background: #E6D3D2;
+
+    color: #934E5C;
+
+    border-color: #934E5C;
+}
+
+.variant-dialog
+.customize-option:disabled {
+
+    opacity: .4;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   CURRENT PRODUCT SELECTION
+========================================= */
+
+.customize-selection {
+
+    padding: 14px;
+
+    background: #E6D3D2;
+
+    border: 1px solid #CDAEB1;
+
+    border-radius: 12px;
+
+    color: #203524;
+
+    font-size: 14px;
+
+    font-weight: 650;
+
+    margin: 5px 0 0;
+}
+
+.customize-selection::before {
+
+    content: "YOUR SELECTION";
+
+    display: block;
+
+    color: #934E5C;
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    letter-spacing: .15em;
+
+    margin-bottom: 7px;
+}
+
+
+/* =========================================
+   QUANTITY AND ADD TO CART
+========================================= */
+
+.customize-footer {
+
+    padding: 20px 24px 24px;
+
+    border-top: 1px solid #D7CDBD;
+
+    background: #FFFAF3;
+}
+
+.customize-quantity-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 16px;
+}
+
+.customize-quantity-row > strong {
+
+    color: #203524;
+
+    font-size: 16px;
+}
+
+.customize-quantity {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+}
+
+.variant-dialog .customize-qty-button {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    padding: 0;
+
+    background: #E6D3D2;
+
+    color: #934E5C;
+
+    border: 1px solid #CDAEB1;
+
+    border-radius: 50%;
+
+    font-size: 23px;
+
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+.customize-quantity-number {
+
+    min-width: 22px;
+
+    text-align: center;
+
+    font-size: 20px;
+
+    color: #203524;
+}
+
+.variant-dialog .customize-add {
+
+    width: 100%;
+
+    min-height: 54px;
+
+    padding: 14px 18px;
+
+    background: #304C32;
+
+    color: #FFFFFF;
+
+    border: none;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.variant-dialog
+.customize-add:hover:not(:disabled) {
+
+    background: #203524;
+}
+
+.variant-dialog button:disabled {
+
+    opacity: .45;
+
+    cursor: not-allowed;
+}
+
+.variant-dialog button:focus-visible {
+
+    outline: 3px solid #B76E79;
+
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1050px) {
+
+    #menu .products {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+
+    .customize-body {
+
+        grid-template-columns: 1fr;
+
+        padding: 18px;
+    }
+
+    .customize-picture {
+
+        max-width: 260px;
+
+        width: 100%;
+
+        margin: auto;
+    }
+
+    .customize-title {
+
+        font-size: 28px;
+    }
+
+    .customize-price {
+
+        font-size: 26px;
+    }
+
+    .customize-header,
+    .customize-footer {
+
+        padding: 16px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    #menu .products {
+
+        grid-template-columns: 1fr;
+    }
+
+    .customize-options {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    dialog.variant-dialog[open] {
+
+        animation: none;
+    }
+
+    #menu .product {
+
+        transition: none;
+    }
+
+    #menu .product:hover {
+
+        transform: none;
+    }
+}

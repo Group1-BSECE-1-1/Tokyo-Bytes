@@ -327,6 +327,214 @@
 
         <div id="review-items" class="review-items"></div>
 
+
+<!-- TOKYO BYTES PAYMENT METHOD -->
+
+<section class="checkout-section">
+
+    <p class="eyebrow">PAYMENT METHOD</p>
+
+    <h2>How would you like to pay?</h2>
+
+    <div class="payment-options">
+
+        <label class="payment-choice">
+
+            <input type="radio"
+                   name="payment-method"
+                   value="cash"
+                   checked>
+
+            <span class="payment-icon">💵</span>
+
+            <strong>Cash</strong>
+
+            <small>Pay at the cashier</small>
+
+        </label>
+
+        <label class="payment-choice">
+
+            <input type="radio"
+                   name="payment-method"
+                   id="online-method"
+                   value="online"
+                   disabled>
+
+            <span class="payment-icon">📱</span>
+
+            <strong>Online payment</strong>
+
+            <small>E-wallet or bank</small>
+
+        </label>
+
+    </div>
+
+    <div id="online-options"
+         class="checkout-panel"
+         hidden>
+
+        <label for="payment-provider">
+            Choose your payment provider
+        </label>
+
+        <select id="payment-provider">
+
+            <option value="">Select provider</option>
+
+            <optgroup label="E-wallets">
+                <option>GCash</option>
+                <option>Maya</option>
+            </optgroup>
+
+            <optgroup label="Digital banks">
+                <option>GoTyme Bank</option>
+            </optgroup>
+
+            <optgroup label="Online banking">
+                <option>BDO</option>
+                <option>BPI</option>
+                <option>Metrobank</option>
+                <option>UnionBank</option>
+                <option>LANDBANK</option>
+            </optgroup>
+
+            <optgroup label="QR payments">
+                <option>QR Ph</option>
+            </optgroup>
+
+        </select>
+
+        <div class="verification-note">
+
+            <strong>DEMONSTRATION ONLY</strong>
+
+            <p>
+                Present your order number to the cashier
+                for simulated payment confirmation.
+                Do not transfer actual money.
+            </p>
+
+        </div>
+
+    </div>
+
+<!-- =================================
+     SENIOR CITIZEN AND PWD DISCOUNTS
+================================== -->
+
+<section class="discount-section">
+
+    <p class="eyebrow">SPECIAL DISCOUNTS</p>
+
+    <h3>Do you qualify for a discount?</h3>
+
+    <label for="discount-type">
+        Select discount type
+    </label>
+
+    <select id="discount-type" disabled>
+
+        <option value="none">
+            No discount
+        </option>
+
+        <option value="senior">
+            Senior Citizen — 20% Demo
+        </option>
+
+        <option value="pwd">
+            PWD — 20% Demo
+        </option>
+
+    </select>
+
+    <div id="discount-options" hidden>
+
+        <div class="discount-verification">
+
+            <strong>Identification required</strong>
+
+            <p>
+                Present your sample Senior Citizen
+                or PWD identification card to the cashier.
+            </p>
+
+            <label class="discount-check">
+
+                <input
+                    type="checkbox"
+                    id="discount-eligible">
+
+                <span>
+                    All items in this order are for
+                    the eligible customer.
+                </span>
+
+            </label>
+
+            <small>
+                Subject to cashier verification.
+                School demonstration only.
+            </small>
+
+        </div>
+
+    </div>
+
+    <div id="discount-breakdown" hidden>
+
+        <div class="discount-row">
+
+            <span>Subtotal</span>
+
+            <strong id="discount-subtotal">
+                ₱0.00
+            </strong>
+
+        </div>
+
+        <div class="discount-row discount-deduction">
+
+            <span>Estimated discount (20%)</span>
+
+            <strong id="discount-amount">
+                −₱0.00
+            </strong>
+
+        </div>
+
+        <div class="discount-row discount-final">
+
+            <span>Estimated total</span>
+
+            <strong id="discount-final-total">
+                ₱0.00
+            </strong>
+
+        </div>
+
+    </div>
+
+    <p id="discount-mode" class="muted">
+        Checking discount availability...
+    </p>
+
+</section>
+
+    <p id="checkout-mode" class="muted">
+        Checking payment availability...
+    </p>
+
+    <p id="checkout-error"
+       class="checkout-error"
+       role="alert">
+    </p>
+
+</section>
+
+
         <div class="dialog-total">
 
             Estimated total
@@ -390,6 +598,9 @@
             Please proceed to the cashier with your order
             number. This is not a payment receipt.
         </p>
+
+        <p id="success-checkout"
+   class="checkout-confirmation"></p>
 
         <button id="new-order" type="button">
             Start new order
