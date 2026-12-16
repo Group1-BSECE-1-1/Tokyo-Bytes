@@ -1,21 +1,29 @@
 
 
+
 /* =========================================
-   TOKYO BYTES - CUSTOMER DISPLAY V3
-   MATCHA AND SAKURA THEME
+   TOKYO BYTES - CUSTOMER DISPLAY V4
+   UNIFIED RESTAURANT DESIGN
+   MATCHING MEMBER 5 - KITCHEN INTERFACE
 ========================================= */
 
 :root {
-    --forest: #304C32;
-    --moss: #203524;
-    --olive: #929653;
-    --rose: #B76E79;
+
+    --forest: #304D33;
+    --moss: #1F3424;
+    --deep-green: #17291C;
+
+    --rose: #B1707B;
     --berry: #934E5C;
     --blush: #E6D3D2;
+    --pink: #E5B6BE;
+
     --cream: #F5EFE6;
-    --paper: #FFFAF3;
-    --line: #D7CDBD;
+    --paper: #FFF9F2;
+    --line: #D2CCC3;
+
     --text: #29392B;
+    --muted: #626A5D;
     --matcha: #DCE5D3;
 
     font-family:
@@ -24,30 +32,34 @@
         Arial,
         sans-serif;
 
-    color: var(--cream);
-    background: var(--moss);
+    color: var(--text);
+
+    background: var(--cream);
+
     line-height: 1.55;
 }
+
+/* =========================================
+   GENERAL WEBSITE DESIGN
+========================================= */
 
 * {
     box-sizing: border-box;
 }
 
 body {
+
     margin: 0;
+
     min-height: 100vh;
 
     display: flex;
+
     flex-direction: column;
 
-    background:
-        radial-gradient(
-            ellipse at top,
-            #304C32,
-            #203524 65%
-        );
+    background: var(--cream);
 
-    color: var(--cream);
+    color: var(--text);
 }
 
 [hidden] {
@@ -56,22 +68,33 @@ body {
 
 h1,
 h2 {
-    font-family: Georgia, "Times New Roman", serif;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
     font-weight: 500;
 }
 
 button {
+
     font-family: inherit;
+
     cursor: pointer;
 }
 
 button:focus-visible {
-    outline: 3px solid #E5B6BE;
+
+    outline: 3px solid var(--rose);
+
     outline-offset: 4px;
 }
 
 button:disabled {
-    opacity: .55;
+
+    opacity: .5;
+
     cursor: not-allowed;
 }
 
@@ -84,55 +107,63 @@ button:disabled {
     display: flex;
 
     justify-content: space-between;
+
     align-items: center;
+
     flex-wrap: wrap;
 
     gap: 20px;
 
-    padding: 22px 5%;
+    padding: 25px 4%;
 
     background: var(--moss);
 
+    color: var(--cream);
+
     border-bottom: 4px solid var(--rose);
 }
+
+/* RESTAURANT BRANDING */
 
 .brand-name {
 
     font-family: Georgia, serif;
 
-    font-size: clamp(28px, 4vw, 48px);
+    font-size: clamp(34px, 4.5vw, 64px);
+
+    font-weight: 500;
 
     color: var(--cream);
 
-    letter-spacing: 1px;
+    line-height: 1.2;
 }
 
 .brand-name span {
 
-    color: #E5B6BE;
-
     font-family: "Segoe UI", sans-serif;
 
     font-size: .55em;
+
+    color: var(--pink);
 
     margin-left: 6px;
 }
 
 .brand-tagline {
 
-    margin: 5px 0 0;
+    margin: 8px 0 0;
 
-    color: #E5B6BE;
+    color: var(--pink);
 
-    font-size: 11px;
+    font-size: 12px;
 
     font-weight: 650;
 
-    letter-spacing: .22em;
+    letter-spacing: .15em;
 }
 
 /* =========================================
-   LIVE CLOCK AND DATE
+   CLOCK AND DATE PANEL
 ========================================= */
 
 .display-clock {
@@ -141,16 +172,24 @@ button:disabled {
 
     flex-direction: column;
 
-    align-items: flex-end;
+    align-items: flex-start;
 
-    gap: 2px;
+    gap: 5px;
+
+    min-width: 210px;
+
+    padding: 16px 20px;
+
+    background: var(--deep-green);
+
+    border-radius: 16px;
 }
 
 #clock-time {
 
-    font-size: clamp(26px, 4vw, 48px);
+    font-size: clamp(24px, 3vw, 36px);
 
-    font-weight: 650;
+    font-weight: 700;
 
     line-height: 1.2;
 
@@ -161,13 +200,13 @@ button:disabled {
 
 #clock-date {
 
-    color: #E5B6BE;
+    color: var(--pink);
 
-    font-size: 14px;
+    font-size: 13px;
 }
 
 /* =========================================
-   MAIN WEBSITE
+   MAIN CONTENT
 ========================================= */
 
 main {
@@ -180,7 +219,7 @@ main {
 
     margin: auto;
 
-    padding: 0 4% 30px;
+    padding: 0 4% 28px;
 }
 
 /* WELCOME SECTION */
@@ -189,51 +228,49 @@ main {
 
     text-align: center;
 
-    padding: 28px 10px 24px;
+    padding: 24px 10px;
 }
 
 .eyebrow {
 
-    margin: 0 0 10px;
+    margin: 0 0 8px;
 
-    color: #E5B6BE;
+    color: var(--berry);
 
     font-size: 11px;
 
     font-weight: 700;
 
-    letter-spacing: .22em;
+    letter-spacing: .20em;
 }
 
 .welcome-section h1 {
 
     margin: 0;
 
-    font-size: clamp(30px, 4.5vw, 64px);
+    color: var(--moss);
 
-    line-height: 1.15;
+    font-size: clamp(30px, 4vw, 55px);
 
-    color: var(--cream);
+    line-height: 1.2;
 }
 
 .welcome-section h1 em {
 
-    color: #E5B6BE;
+    color: var(--berry);
 }
 
 .welcome-description {
 
-    color: var(--blush);
+    margin: 10px 0 0;
+
+    color: var(--muted);
 
     font-size: 15px;
-
-    letter-spacing: .06em;
-
-    margin: 12px 0 0;
 }
 
 /* =========================================
-   CONNECTION STATUS AND TOOLBAR
+   CONNECTION STATUS AND CONTROLS
 ========================================= */
 
 .display-toolbar {
@@ -246,17 +283,19 @@ main {
 
     flex-wrap: wrap;
 
-    gap: 14px;
+    gap: 15px;
+
+    margin-bottom: 22px;
 
     padding: 14px 18px;
 
-    margin-bottom: 20px;
+    background: var(--paper);
 
-    background: #304C32;
+    border: 1px solid var(--line);
 
-    border: 1px solid #929653;
+    border-left: 4px solid var(--forest);
 
-    border-radius: 16px;
+    border-radius: 10px;
 }
 
 .connection-info {
@@ -265,7 +304,7 @@ main {
 
     flex-direction: column;
 
-    gap: 5px;
+    gap: 4px;
 }
 
 .notice {
@@ -274,57 +313,72 @@ main {
 
     align-items: center;
 
-    gap: 10px;
+    gap: 9px;
 
-    color: #F5EFE6;
+    color: var(--moss);
 
-    font-size: 14px;
+    font-size: 15px;
 
-    font-weight: 650;
+    font-weight: 500;
 }
+
+/* CONNECTION STATUS DOT */
 
 .connection-dot {
 
     display: inline-block;
 
-    width: 11px;
+    width: 10px;
 
-    height: 11px;
+    height: 10px;
 
-    flex: 0 0 11px;
+    flex: 0 0 10px;
 
     border-radius: 50%;
 
-    background: #E8CA7C;
+    background: #C5A653;
 }
 
 .notice[data-state="live"]
 .connection-dot {
 
-    background: #A8D5A2;
+    background: var(--forest);
 
-    box-shadow: 0 0 10px #A8D5A266;
+    box-shadow: 0 0 0 4px #304D3318;
 }
 
 .notice[data-state="offline"] {
 
-    color: #FFD4DC;
+    color: var(--berry);
 }
 
 .notice[data-state="offline"]
 .connection-dot {
 
-    background: #F28B9A;
+    background: var(--berry);
+}
+
+/* OFFLINE CONNECTION PANEL */
+
+.display-toolbar:has(
+    .notice[data-state="offline"]
+) {
+
+    background: #F5E3E5;
+
+    border-left-color: var(--berry);
 }
 
 #last-updated {
 
-    color: #DCE5D3;
+    color: var(--muted);
 
     font-size: 12px;
 }
 
-/* TOOLBAR BUTTONS */
+/* =========================================
+   SOUND AND FULLSCREEN BUTTONS
+========================================= */
 
 .toolbar-buttons {
 
@@ -337,19 +391,19 @@ main {
 
 .toolbar-button {
 
-    background: var(--blush);
+    background: var(--forest);
 
-    color: var(--moss);
+    color: #FFFFFF;
 
     border: 1px solid transparent;
 
-    border-radius: 30px;
-
-    padding: 11px 18px;
+    border-radius: 9px;
 
     min-height: 44px;
 
-    font-size: 13px;
+    padding: 12px 18px;
+
+    font-size: 14px;
 
     font-weight: 700;
 
@@ -360,20 +414,22 @@ main {
 
 .toolbar-button:hover:not(:disabled) {
 
-    background: var(--cream);
+    background: var(--moss);
 
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 #sound-toggle[aria-pressed="true"] {
 
     background: var(--matcha);
 
+    color: var(--moss);
+
     border-color: #B4C4A7;
 }
 
 /* =========================================
-   ORDER STATUS COLUMNS
+   THREE ORDER STATUS COLUMNS
 ========================================= */
 
 .columns {
@@ -385,8 +441,10 @@ main {
 
     align-items: stretch;
 
-    gap: 20px;
+    gap: 18px;
 }
+
+/* MATCHING KITCHEN PANELS */
 
 .tvcol {
 
@@ -396,39 +454,43 @@ main {
 
     min-width: 0;
 
-    min-height: 420px;
+    min-height: 380px;
 
-    border: 1px solid var(--line);
-
-    border-radius: 22px;
-
-    overflow: hidden;
+    background: var(--paper);
 
     color: var(--moss);
 
+    border: 1px solid var(--line);
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
     box-shadow:
-        0 8px 22px #101C1540;
+        0 5px 15px #20352408;
 }
 
-/* PAYMENT - SAKURA PINK */
+/* COLUMN STATUS ACCENTS */
 
 .tvcol.payment {
 
-    background: var(--blush);
-}
+    background: var(--paper);
 
-/* PREPARING - WARM CREAM */
+    border-top: 5px solid var(--berry);
+}
 
 .tvcol.preparing {
 
-    background: var(--cream);
-}
+    background: var(--paper);
 
-/* READY - MATCHA GREEN */
+    border-top: 5px solid #929653;
+}
 
 .tvcol.ready {
 
-    background: var(--matcha);
+    background: var(--paper);
+
+    border-top: 5px solid var(--forest);
 }
 
 /* =========================================
@@ -437,11 +499,11 @@ main {
 
 .column-header {
 
-    padding: 24px 12px 18px;
+    padding: 22px 12px 18px;
 
     text-align: center;
 
-    border-bottom: 1px solid #20352422;
+    border-bottom: 1px solid var(--line);
 }
 
 .column-icon {
@@ -450,26 +512,45 @@ main {
 
     place-items: center;
 
-    width: 56px;
+    width: 54px;
 
-    height: 56px;
+    height: 54px;
 
     margin: 0 auto 12px;
 
-    background: #FFFFFF90;
+    background: var(--matcha);
 
     border-radius: 50%;
 
-    font-size: 28px;
+    font-size: 27px;
+}
+
+.payment .column-icon {
+
+    background: var(--blush);
+}
+
+.preparing .column-icon {
+
+    background: #E8E6D5;
+}
+
+.ready .column-icon {
+
+    background: var(--matcha);
 }
 
 .tvcol h2 {
 
-    font-size: clamp(22px, 3vw, 42px);
-
     margin: 0 0 8px;
 
-    letter-spacing: .03em;
+    font-family: Georgia, serif;
+
+    font-weight: 500;
+
+    font-size: clamp(22px, 3vw, 40px);
+
+    letter-spacing: .025em;
 }
 
 .payment h2 {
@@ -484,39 +565,57 @@ main {
 
 .ready h2 {
 
-    color: var(--moss);
+    color: var(--forest);
 }
 
 .column-header p {
 
     margin: 0 0 12px;
 
-    font-size: 13px;
+    color: var(--muted);
 
-    color: #465541;
+    font-size: 13px;
 }
+
+/* ORDER COUNT LABELS */
 
 .order-count {
 
     display: inline-block;
 
-    background: #FFFFFF88;
+    background: var(--cream);
 
-    border: 1px solid #20352418;
+    color: var(--forest);
 
-    border-radius: 30px;
+    border: 1px solid var(--line);
 
-    padding: 5px 15px;
+    border-radius: 20px;
+
+    padding: 5px 14px;
 
     font-size: 12px;
 
     font-weight: 650;
+}
 
-    color: var(--forest);
+.payment .order-count {
+
+    background: var(--blush);
+
+    color: var(--berry);
+
+    border-color: #CDAEB1;
+}
+
+.ready .order-count {
+
+    background: var(--matcha);
+
+    border-color: #B4C4A7;
 }
 
 /* =========================================
-   PUBLIC ORDER NUMBERS
+   CUSTOMER QUEUE NUMBERS
 ========================================= */
 
 .order-list {
@@ -535,7 +634,7 @@ main {
 
     gap: 12px;
 
-    padding: 18px;
+    padding: 16px;
 }
 
 .tvnum {
@@ -552,13 +651,13 @@ main {
 
     min-height: 86px;
 
-    padding: 18px 8px;
+    padding: 16px 8px;
 
-    border: 1px solid #D7CDBD;
+    border: 1px solid var(--line);
 
-    border-radius: 14px;
+    border-radius: 12px;
 
-    background: var(--paper);
+    background: var(--cream);
 
     color: var(--moss);
 
@@ -566,7 +665,7 @@ main {
 
     font-weight: 750;
 
-    line-height: 1.15;
+    line-height: 1.2;
 
     letter-spacing: 1px;
 
@@ -575,28 +674,31 @@ main {
     overflow-wrap: anywhere;
 
     font-variant-numeric: tabular-nums;
-
-    box-shadow:
-        0 4px 10px #2035240C;
 }
 
-/* PAYMENT ORDER NUMBER */
+/* PAYMENT QUEUE NUMBERS */
 
 #PAYMENT .tvnum {
+
+    background: var(--blush);
 
     color: var(--berry);
 
     border-color: #CDAEB1;
 }
 
-/* PREPARING ORDER NUMBER */
+/* PREPARING QUEUE NUMBERS */
 
 #PREPARING .tvnum {
 
+    background: var(--cream);
+
     color: var(--forest);
+
+    border-color: var(--line);
 }
 
-/* READY ORDER NUMBER */
+/* READY QUEUE NUMBERS */
 
 #READY .tvnum {
 
@@ -615,15 +717,15 @@ main {
 
     grid-column: 1 / -1;
 
-    margin: 25px 0;
+    margin: 24px 0;
 
-    color: #596452;
+    padding: 20px 8px;
+
+    color: var(--muted);
 
     font-size: 15px;
 
     text-align: center;
-
-    padding: 20px 8px;
 }
 
 /* =========================================
@@ -655,10 +757,10 @@ main {
 
         color: var(--moss);
 
-        transform: scale(1.04);
+        transform: scale(1.035);
 
         box-shadow:
-            0 0 18px #934E5C55;
+            0 0 18px #934E5C40;
     }
 }
 
@@ -670,23 +772,25 @@ main {
 
     display: flex;
 
-    justify-content: center;
-
     align-items: center;
+
+    justify-content: center;
 
     gap: 18px;
 
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 
     padding: 20px;
 
     background: var(--matcha);
 
-    border: 2px solid #929653;
-
-    border-radius: 20px;
-
     color: var(--moss);
+
+    border: 1px solid #B4C4A7;
+
+    border-left: 5px solid var(--forest);
+
+    border-radius: 16px;
 
     text-align: center;
 
@@ -700,17 +804,17 @@ main {
 
     place-items: center;
 
-    width: 64px;
+    width: 60px;
 
-    height: 64px;
+    height: 60px;
 
-    flex: 0 0 64px;
-
-    background: var(--paper);
+    flex: 0 0 60px;
 
     border-radius: 50%;
 
-    font-size: 32px;
+    background: var(--paper);
+
+    font-size: 30px;
 }
 
 .ready-announcement .eyebrow {
@@ -720,9 +824,11 @@ main {
 
 .ready-announcement h2 {
 
-    font-size: clamp(24px, 3vw, 42px);
+    margin: 0 0 6px;
 
-    margin: 0 0 8px;
+    color: var(--moss);
+
+    font-size: clamp(24px, 3vw, 40px);
 
     overflow-wrap: anywhere;
 }
@@ -740,7 +846,7 @@ main {
 
         opacity: 0;
 
-        transform: translateY(-10px);
+        transform: translateY(-8px);
     }
 
     to {
@@ -752,7 +858,7 @@ main {
 }
 
 /* =========================================
-   CUSTOMER PICKUP PROCESS
+   CUSTOMER PICKUP INSTRUCTIONS
 ========================================= */
 
 .pickup-guide {
@@ -762,17 +868,17 @@ main {
     grid-template-columns:
         repeat(4, minmax(0, 1fr));
 
-    gap: 14px;
+    gap: 18px;
 
-    margin-top: 24px;
+    margin-top: 22px;
 
-    padding: 18px;
+    padding: 20px;
 
-    background: #304C32;
+    background: var(--paper);
 
-    border: 1px solid #929653;
+    border: 1px solid var(--line);
 
-    border-radius: 18px;
+    border-radius: 16px;
 }
 
 .guide-step {
@@ -796,11 +902,13 @@ main {
 
     flex: 0 0 42px;
 
-    border-radius: 50%;
-
     background: var(--blush);
 
-    color: var(--moss);
+    color: var(--berry);
+
+    border-radius: 50%;
+
+    font-size: 14px;
 
     font-weight: 700;
 }
@@ -811,20 +919,22 @@ main {
 
     font-family: Georgia, serif;
 
-    font-size: 19px;
+    font-size: 20px;
 
     font-weight: 500;
+
+    color: var(--moss);
 }
 
 .guide-step small {
 
     display: block;
 
-    margin-top: 3px;
+    margin-top: 4px;
 
-    font-size: 11px;
+    color: var(--muted);
 
-    color: var(--matcha);
+    font-size: 12px;
 }
 
 /* =========================================
@@ -843,11 +953,13 @@ footer {
 
     gap: 16px;
 
-    padding: 20px 5%;
+    padding: 22px 4%;
 
     background: var(--moss);
 
-    border-top: 3px solid var(--rose);
+    color: var(--cream);
+
+    border-top: 4px solid var(--rose);
 }
 
 footer strong {
@@ -856,7 +968,7 @@ footer strong {
 
     font-family: Georgia, serif;
 
-    font-size: 22px;
+    font-size: 23px;
 
     font-weight: 500;
 
@@ -867,11 +979,11 @@ footer span {
 
     display: block;
 
-    color: #E5B6BE;
+    margin-top: 5px;
+
+    color: var(--pink);
 
     font-size: 12px;
-
-    margin-top: 5px;
 }
 
 .footer-message {
@@ -885,7 +997,7 @@ footer span {
 
 :fullscreen {
 
-    background: var(--moss);
+    background: var(--cream);
 }
 
 :fullscreen .tvcol {
@@ -894,7 +1006,7 @@ footer span {
 }
 
 /* =========================================
-   RESPONSIVE LAPTOP DESIGN
+   LAPTOP SCREEN RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 1100px) {
@@ -918,20 +1030,20 @@ footer span {
         padding: 14px 8px;
     }
 
+    .column-header {
+
+        padding: 18px 8px 14px;
+    }
+
     .pickup-guide {
 
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
     }
-
-    .column-header {
-
-        padding: 18px 8px 14px;
-    }
 }
 
 /* =========================================
-   TABLET AND MOBILE DESIGN
+   SMALLER SCREEN RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 700px) {
@@ -953,6 +1065,8 @@ footer span {
     .display-clock {
 
         align-items: center;
+
+        width: 100%;
     }
 
     .columns {
@@ -992,7 +1106,7 @@ footer span {
 
         grid-template-columns: 1fr 1fr;
 
-        gap: 20px 8px;
+        gap: 18px 8px;
 
         padding: 14px;
     }
@@ -1012,6 +1126,59 @@ footer span {
     .footer-message {
 
         text-align: center;
+    }
+}
+
+/* =========================================
+   COMPACT FULLSCREEN DISPLAY
+========================================= */
+
+@media (min-width: 900px)
+and (max-height: 850px) {
+
+    .site-header {
+
+        padding-top: 16px;
+
+        padding-bottom: 16px;
+    }
+
+    .welcome-section {
+
+        padding: 16px 10px;
+    }
+
+    .welcome-section h1 {
+
+        font-size: clamp(28px, 3vw, 42px);
+    }
+
+    .tvcol {
+
+        min-height: 320px;
+    }
+
+    .column-header {
+
+        padding: 14px 10px;
+    }
+
+    .column-icon {
+
+        width: 44px;
+
+        height: 44px;
+
+        font-size: 23px;
+
+        margin-bottom: 7px;
+    }
+
+    .pickup-guide {
+
+        padding: 14px;
+
+        margin-top: 16px;
     }
 }
 
