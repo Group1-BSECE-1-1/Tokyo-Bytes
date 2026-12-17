@@ -1,15 +1,32 @@
 
 
-import {
-    api
-} from '../shared/api.js';
+import { api } from '../shared/api.js';
 
-/* =========================================
-   TOKYO BYTES - CUSTOMER DISPLAY V3
-   SMART ORDER QUEUE SYSTEM
-========================================= */
+/* TOKYO BYTES - CUSTOMER DISPLAY V5 */
 
 const $ = id => document.getElementById(id);
+
+/* LIGHT / DARK MODE — preference is local to this browser */
+const THEME_KEY = 'tokyo-display-theme';
+const themeButton = $('theme-toggle');
+
+function setTheme(theme) {
+    const dark = theme === 'dark';
+    const selected = dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = selected;
+    themeButton.textContent = dark ? '☀ Light mode' : '☾ Dark mode';
+    themeButton.setAttribute('aria-pressed', String(dark));
+    themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#142219' : '#1F3424';
+    try { localStorage.setItem(THEME_KEY, selected); } catch {}
+}
+
+setTheme(document.documentElement.dataset.theme);
+themeButton.addEventListener('click', () => {
+    setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+
+
 
 /* =========================================
    DISPLAY CONFIGURATION
@@ -47,6 +64,7 @@ let soundEnabled = false;
 let audioContext = null;
 
 let announcementTimer = null;
+let announcedOrders = [];
 
 /* =========================================
    LIVE PHILIPPINE DATE AND TIME
@@ -424,6 +442,8 @@ document.addEventListener(
                 ? '⛶ Exit fullscreen'
 
                 : '⛶ Fullscreen';
+
+        fullscreenButton.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement)));
     }
 );
 
@@ -434,6 +454,8 @@ document.addEventListener(
 function announceReady(numbers) {
 
     if (!numbers.length) return;
+
+    announcedOrders = numbers.slice();
 
     const text =
 
@@ -459,7 +481,7 @@ function announceReady(numbers) {
 
         () => {
 
-            $('ready-announcement').hidden = true;
+            hideAnnouncement();
 
         },
 
@@ -470,6 +492,8 @@ function announceReady(numbers) {
 /* HIDE OUTDATED ANNOUNCEMENT */
 
 function hideAnnouncement() {
+
+    announcedOrders = [];
 
     clearTimeout(announcementTimer);
 
@@ -759,16 +783,15 @@ async function refresh() {
 
             announceReady(newlyReady);
 
-        } else if (
-
-            [...previousReady].some(
-
-                number => !currentReady.has(number)
-            )
-
-        ) {
-
-            hideAnnouncement();
+        } else if (announcedOrders.length) {
+            announcedOrders = announcedOrders.filter(no => currentReady.has(no));
+            if (!announcedOrders.length) {
+                hideAnnouncement();
+            } else {
+                $('announcement-text').textContent = announcedOrders.length === 1
+                    ? `Order ${announcedOrders[0]} is ready!`
+                    : `Orders ${announcedOrders.join(', ')} are ready!`;
+            }
         }
 
         /* SAVE CURRENT ORDER STATES */
