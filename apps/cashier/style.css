@@ -99,3 +99,252 @@
 
 /* Inventory status: text labels accompany color. */
 .stock-label{font-size:.83rem;font-weight:650;line-height:1.35;margin:.35rem 0;overflow-wrap:anywhere}.stock-ok{color:#35633d}.stock-low{color:#8a590f}.stock-out{color:#a42c36}button:disabled{cursor:not-allowed}
+/* Theme toggle button */
+#theme-toggle {
+    background: var(--forest);
+    color: #ffffff;
+    border: 1px solid #8ba88e;
+}
+
+#theme-toggle:hover:not(:disabled) {
+    background: #426b46;
+}
+
+html[data-theme="dark"] #theme-toggle {
+    background: #e6d3d2;
+    color: #203524;
+}
+
+html[data-theme="dark"] #theme-toggle:hover:not(:disabled) {
+    background: #d49aa5;
+}
+/* =========================================
+   TOKYO BYTES — DARK MODE
+========================================= */
+
+@media screen {
+
+    /* Dark theme variables */
+    html[data-theme="dark"] {
+        --forest: #304c32;
+        --moss: #18291c;
+        --olive: #a5b88c;
+        --berry: #d49aa5;
+        --blush: #33282d;
+        --cream: #121713;
+        --paper: #1e2721;
+        --line: #3b493e;
+        --text: #e8efe9;
+
+        color-scheme: dark;
+    }
+
+    /* Header */
+    html[data-theme="dark"] .hero {
+        color: #f5efe6;
+    }
+
+    /* Navigation */
+    html[data-theme="dark"] nav {
+        background: #263029;
+    }
+
+    html[data-theme="dark"] nav button {
+        color: #e8efe9;
+    }
+
+    html[data-theme="dark"] nav button.active {
+        background: #426b46;
+        color: white;
+    }
+
+    /* Secondary buttons */
+    html[data-theme="dark"] button.secondary {
+        background: #35433a;
+        color: #e8efe9;
+    }
+
+    /* Danger buttons */
+    html[data-theme="dark"] button.danger {
+        background: #934e5c;
+        color: white;
+    }
+
+    /* Input fields */
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] textarea {
+        background: #151d17;
+        color: #e8efe9;
+        border-color: #46594a;
+    }
+
+    /* Panels */
+    html[data-theme="dark"] .panel {
+        box-shadow: 0 6px 20px #00000030;
+    }
+
+    /* Dashboard metrics */
+    html[data-theme="dark"] .metric strong {
+        color: #c5dfc7;
+    }
+
+    html[data-theme="dark"] .metric:nth-child(2) {
+        background: #263b2b;
+    }
+
+    html[data-theme="dark"] .metric:nth-child(4) {
+        background: #392b31;
+    }
+
+    /* Sales charts */
+    html[data-theme="dark"] .track {
+        background: #354039;
+    }
+
+    html[data-theme="dark"] .bar {
+        background: #79a67d;
+    }
+
+    /* Order list */
+    html[data-theme="dark"] #orders button {
+        background: #263b2b;
+        color: #dcebdd;
+    }
+
+    html[data-theme="dark"] #orders button.pending {
+        background: #392b31;
+        color: #f0c3cb;
+    }
+
+    html[data-theme="dark"] #orders button:hover:not(:disabled) {
+        background: #426b46;
+        color: white;
+    }
+
+    /* Payment section */
+    html[data-theme="dark"] .payment {
+        background: #151d17;
+    }
+
+    html[data-theme="dark"] .keypad button {
+        background: #35433a;
+        color: #e8efe9;
+    }
+
+    html[data-theme="dark"] .change {
+        background: #263b2b;
+        color: #a5d6a7;
+    }
+
+    /* Product cards */
+    html[data-theme="dark"] .product {
+        background: #253029;
+        color: #e8efe9;
+    }
+
+    html[data-theme="dark"] .product img,
+    html[data-theme="dark"] .placeholder {
+        background: #35433a;
+    }
+
+    html[data-theme="dark"] .price {
+        color: #e4acb7;
+    }
+
+    /* Shopping cart */
+    html[data-theme="dark"] .cart-panel {
+        background: #292328;
+    }
+
+    html[data-theme="dark"] .cart-line {
+        border-color: #514149;
+    }
+
+    /* Secondary text */
+    html[data-theme="dark"] .muted {
+        color: #a7b5aa;
+    }
+
+    /* Success notifications */
+    html[data-theme="dark"] #notice {
+        background: #263b2b;
+        color: #b9e7c4;
+        border-left-color: #79a67d;
+    }
+
+    /* Error notifications */
+    html[data-theme="dark"] .error,
+    html[data-theme="dark"] #notice.error {
+        background: #40262d;
+        color: #ffb4c2;
+        border-color: #d97889;
+    }
+
+    /* Warning notifications */
+    html[data-theme="dark"] .warning {
+        background: #3d3420;
+        color: #f5d58b;
+    }
+
+    /* Discount and online payment sections */
+    html[data-theme="dark"] .cashier-discount-box,
+    html[data-theme="dark"] .cashier-online-payment {
+        background: #151d17;
+        color: #e8efe9;
+        border-color: #3b493e;
+    }
+
+    html[data-theme="dark"] .cashier-discount-box h3,
+    html[data-theme="dark"] .cashier-online-payment h3 {
+        color: #c5dfc7;
+    }
+
+    html[data-theme="dark"] .cashier-discount-verification {
+        background: #392b31;
+        color: #e8efe9;
+        border-color: #59434c;
+    }
+
+    html[data-theme="dark"] .cashier-discount-verification > strong {
+        color: #e4acb7;
+    }
+
+    html[data-theme="dark"] .cashier-discount-check {
+        background: #253029;
+        color: #e8efe9;
+    }
+
+    html[data-theme="dark"] .cashier-discount-check input[type="checkbox"] {
+        accent-color: #79a67d;
+    }
+
+    /* Inventory indicators */
+    html[data-theme="dark"] .stock-ok {
+        color: #91d9a1;
+    }
+
+    html[data-theme="dark"] .stock-low {
+        color: #ffd166;
+    }
+
+    html[data-theme="dark"] .stock-out {
+        color: #ff9090;
+    }
+
+    /* Footer */
+    html[data-theme="dark"] footer {
+        background: #18291c;
+        color: #e8efe9;
+    }
+
+    /* Theme toggle */
+    html[data-theme="dark"] #theme-toggle {
+        background: #e6d3d2;
+        color: #203524;
+    }
+
+    html[data-theme="dark"] #theme-toggle:hover:not(:disabled) {
+        background: #d49aa5;
+    }
+}
