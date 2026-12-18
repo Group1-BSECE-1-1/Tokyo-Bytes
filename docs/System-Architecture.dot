@@ -1,0 +1,44 @@
+digraph TokyoBytes {
+  graph [rankdir=TB, bgcolor="#fffaf3", fontname="DejaVu Sans", fontsize=21,
+         labelloc=t, label="TOKYO BYTES | Deployment architecture", pad=0.35,
+         nodesep=0.35, ranksep=0.65, splines=polyline];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=13,
+        color="#b0b6a5", fillcolor="#ffffff", fontcolor="#203524", margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=11, color="#536753", fontcolor="#304c32", arrowsize=.75];
+  subgraph cluster_clients {
+    fontsize=14; label="CLIENT COMPUTERS • local Node static server :5500 on each"; fontname="DejaVu Sans";
+    color="#c9bdad"; style="rounded,filled"; fillcolor="#f1e6df";
+    kiosk [label="M3 • Kiosk\nJamaillah\nBrowse and create order"];
+    cashier [label="M4 • Cashier\nKhenjay\nPay, history, inventory"];
+    kitchen [label="M5 • Kitchen\nLourdes\nPrepare and ready"];
+    display [label="M6 • Display\nJohnna\nPublic order status"];
+    {rank=same; kiosk cashier kitchen display}
+  }
+  subgraph cluster_api {
+    fontsize=13; labelloc=b; labeljust=r; label="M2 • API host | Alwin"; color="#8ba08b"; style="rounded,filled"; fillcolor="#e5ecde";
+    kong [label="KONG GATEWAY :8000\nDocker • routing / CORS / rate limit", fillcolor="#304c32", fontcolor="#ffffff", color="#304c32"];
+    api [label="Node.js order API :3000\nOrder lifecycle • payment • role keys\nAvailability & inventory integration", fillcolor="#ffffff"];
+    state [shape=cylinder, label="Local JSON persistence\nOrders, audit and mock stock\n(not a separate DB service)", fillcolor="#fffaf3"];
+    kong -> api [label=" HTTP • host.docker.internal:3000"];
+    api -> state [dir=both, label=" read / write"];
+    {rank=same; api state}
+  }
+  subgraph cluster_erp {
+    fontsize=13; labelloc=b; labeljust=r; label="M1 • ERP host | Alwin (same or separate physical host)"; color="#8ba08b";
+    style="rounded,filled"; fillcolor="#e5ecde";
+    erp [label="ERPNext + Frappe HRMS :8080\nDocker stack • DocTypes / stock / users", fillcolor="#304c32", color="#304c32", fontcolor="#ffffff"];
+    db [shape=cylinder, label="MariaDB\nItems, prices, warehouse / ledger,\ncustom order/refund records, employees", fillcolor="#fffaf3"];
+    worker [label="Redis • queue / cache\nScheduler and workers"];
+    erp -> db [dir=both,label=" database"];
+    erp -> worker [dir=both,label=" background jobs"];
+    {rank=same; db worker}
+  }
+  kiosk -> kong [label=" menu / orders"];
+  cashier -> kong [label=" staff key"];
+  kitchen -> kong [label=" staff key"];
+  display -> kong [label=" public status"];
+  api -> erp [dir=both,label=" REST API / token held only on M2"];
+  legend [shape=plaintext, style="", fontsize=11, fontcolor="#536753",
+  label="All client requests travel over the trusted LAN to M2. ERP mode uses M1; mock mode does not.\nFour user interfaces are not four independent microservices; the Node API is a single process.\nActual hostnames, IPs and separate-machine proof are supplied by the team."];
+  db -> legend [style=invis]; worker -> legend [style=invis];
+}
