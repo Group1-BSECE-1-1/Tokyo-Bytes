@@ -4,7 +4,7 @@ Restaurant ordering and fulfillment system. Six assigned components: ERPNext/HRM
 
 ## Submission status
 
-This package is based on the previously supplied inventory-integration source snapshot (commit 23d3efc, archived 18 December 2026). It is a sanitized, tested submission copy, not an independently fetched latest GitHub main branch. Compare it with the actual deployed revision before submission; this archive does not contain any later unprovided commits. The original snapshot has mock-only online payment/discount demonstrations and ERP-mode cash payments/refunds; it does not process real online transactions or automatically post Sales Invoices. Live LAN evidence must be supplied by the group; confirmed member assignments are included with first names.
+This package is based on the previously supplied inventory-integration source snapshot (commit 33e62a6, archived 18 December 2026). It is a sanitized, tested submission copy, not an independently fetched latest GitHub main branch. Compare it with the actual deployed revision before submission; this archive does not contain any later unprovided commits. The original snapshot has mock-only online payment/discount demonstrations and ERP-mode cash payments/refunds; it does not process real online transactions or automatically post Sales Invoices. Live LAN evidence must be supplied by the group; confirmed member assignments are included with first names.
 
 The package corrections are limited to replacing laptop-specific network and credential examples, generating test keys at runtime, correcting the optional fresh-site inventory menu seeder, and replacing outdated documentation. Existing application and backend logic is preserved.
 
@@ -17,11 +17,8 @@ The package corrections are limited to replacing laptop-specific network and cre
 | System architecture diagram | docs/System-Architecture.png, .pdf and .dot |
 | System manual | docs/System-Manual.md |
 | Database scripts and setup | database/README.md, database/schema.json, database/verify-schema.mjs, erpnext/seed-menu.mjs, erpnext/menu.csv and menu.json |
-| Deployment instructions | docs/Deployment-Instructions.md |
-| Separate-machine proof | deployment-proof/README.md, Capture-Deployment-Evidence.ps1, Acceptance-Results.md; group adds real logs/screenshots |
-| Members and responsibilities | docs/Members-and-Responsibilities.md |
+| Deployment instructions | docs/Deployment-Instructions.md 
 | Automated test evidence | deployment-proof/automated-test-results.txt (local tests, not live LAN proof) |
-| Final submission check | SUBMISSION-CHECKLIST.md |
 
 ## Quick start for local practice only
 
