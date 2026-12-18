@@ -20,6 +20,9 @@ const root = path.dirname(
 
 const cfg = process.env;
 const mode = cfg.MODE || 'mock';
+// Explicit opt-in for the classroom ERP demo site only.
+const demoCheckoutEnabled = mode === 'mock' ||
+    (mode === 'erp' && cfg.ERP_DEMO_CHECKOUT === 'true');
 const inventoryEnabled = (cfg.INVENTORY_ENABLED || 'true') === 'true';
 if (cfg.INVENTORY_ENABLED && !['true','false'].includes(cfg.INVENTORY_ENABLED)) throw Error('INVENTORY_ENABLED must be true or false');
 const warehouse = cfg.ERP_WAREHOUSE;
@@ -571,12 +574,54 @@ function kitchenOrder(o){return {order_no:o.order_no,created_at:o.created_at,ful
 async function recordPayment(o){
  if(mode==='mock')return 'MOCK-'+o.order_no;
  const resource='/api/resource/'+enc('Tokyo Bytes Order Record');
- const document={order_no:o.order_no,total:o.total,amount_received:o.amount_received,change_amount:o.change_amount,payment_status:'PAID',payment_method:'Cash',cashier:'cashier',items_json:JSON.stringify(o.items),paid_at:o.paid_at.replace('T',' ').slice(0,19),...(inventoryEnabled?{inventory_status:'RESERVED'}:{})};
- // DocType naming uses order_no, which makes a network retry safe against duplicate records.
- async function readExisting(){try{return (await erp(resource+'/'+enc(o.order_no))).data;}catch(e){if(e.erpStatus===404)return null;throw e;}}
- function verify(d){if(d.order_no!==o.order_no||Number(d.total)!==o.total||Number(d.amount_received)!==o.amount_received||d.payment_status!=='PAID'||d.items_json!==document.items_json||(inventoryEnabled&&d.inventory_status!=='RESERVED'))fail(409,'ERP record conflicts with this order; do not collect payment again');return d.name;}
+ const online=o.payment_method==='online_demo';
+ const discountType=o.discount_type||'none';
+ const demo=online||discountType!=='none';
+ const document={
+  order_no:o.order_no,
+  total:o.total,
+  amount_received:o.amount_received,
+  change_amount:o.change_amount,
+  payment_status:'PAID',
+  payment_method:online?'Online Demo':'Cash',
+  cashier:'cashier',
+  items_json:JSON.stringify(o.items),
+  paid_at:o.paid_at.replace('T',' ').slice(0,19),
+  ...(inventoryEnabled?{inventory_status:'RESERVED'}:{}),
+  ...(demo?{
+   demo_transaction:1,
+   payment_provider:online?o.payment_provider:'',
+   subtotal:o.subtotal,
+   discount_type:discountType,
+   discount_amount:o.discount_amount||0,
+   discount_verified:o.discount_verified?1:0
+  }:{})
+ };
+ // The order number remains the unique ERP record name on retries.
+ async function readExisting(){
+  try{return (await erp(resource+'/'+enc(o.order_no))).data;}
+  catch(e){if(e.erpStatus===404)return null;throw e;}
+ }
+ function verify(d){
+  if(!d||d.name!==o.order_no||d.order_no!==o.order_no||
+     Number(d.total)!==o.total||Number(d.amount_received)!==o.amount_received||
+     Number(d.change_amount)!==o.change_amount||
+     d.payment_status!=='PAID'||d.payment_method!==document.payment_method||
+     d.items_json!==document.items_json||
+     (inventoryEnabled&&d.inventory_status!=='RESERVED')||
+     Number(d.demo_transaction||0)!==(demo?1:0)||
+     (demo&&(
+       (d.payment_provider||'')!==document.payment_provider||
+       Number(d.subtotal)!==document.subtotal||
+       d.discount_type!==document.discount_type||
+       Number(d.discount_amount)!==document.discount_amount||
+       Number(d.discount_verified||0)!==document.discount_verified
+     ))) fail(409,'ERP record conflicts with this order; do not collect payment again');
+  return d.name;
+ }
  const found=await readExisting();if(found)return verify(found);
- try{return verify((await erp(resource,'POST',document)).data);}catch(e){const again=await readExisting();if(again)return verify(again);throw e;}
+ try{return verify((await erp(resource,'POST',document)).data);}
+ catch(e){const again=await readExisting();if(again)return verify(again);throw e;}
 }
 
 // One full refund record per order.
@@ -677,7 +722,7 @@ function checkoutOptions(b){
  if(
   payment_method==='online_demo'&&
   (
-   mode!=='mock'||
+   !demoCheckoutEnabled||
    !paymentProviders.has(payment_provider)
   )
  ){
@@ -695,8 +740,8 @@ function checkoutOptions(b){
 
  if(discount_type!=='none'){
 
-  if(mode!=='mock'){
-   fail(400,'Discount demonstration is unavailable in ERP mode');
+  if(!demoCheckoutEnabled){
+   fail(400,'Discount demonstration is disabled');
   }
 
   if(checkout.discount_eligible!==true){
@@ -729,8 +774,8 @@ async function handle(req,res){
 
   return locked(async()=>output(res,200,{
    data:(await availableMenu()).map(({physical_qty,reserved_qty,physical_low_stock,...p})=>p),
-   online_demo:mode==='mock',
-   discount_demo:mode==='mock',
+   online_demo:demoCheckoutEnabled,
+   discount_demo:demoCheckoutEnabled,
    inventory_enabled:inventoryEnabled
   }));
  }
@@ -1029,7 +1074,7 @@ async function handle(req,res){
      if(
       online&&
       (
-       mode!=='mock'||
+       !demoCheckoutEnabled||
        b.demo_online_confirmed!==true||
        b.amount_received!==o.total
       )
@@ -1046,7 +1091,7 @@ async function handle(req,res){
      if(o.discount_type&&o.discount_type!=='none'){
 
       if(
-       mode!=='mock'||
+       !demoCheckoutEnabled||
        b.discount_verified!==true
       ){
        fail(409,'Cashier must verify discount eligibility before payment');
