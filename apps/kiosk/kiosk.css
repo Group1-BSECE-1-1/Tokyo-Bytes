@@ -2577,3 +2577,373 @@ dialog.variant-dialog[open] {
 
 /* Inventory status: text labels accompany color. */
 .stock-label{font-size:.83rem;font-weight:650;line-height:1.35;margin:.35rem 0;overflow-wrap:anywhere}.stock-ok{color:#35633d}.stock-low{color:#8a590f}.stock-out{color:#a42c36}button:disabled{cursor:not-allowed}
+
+/* =========================================
+   KIOSK MENU SEARCH DESIGN
+========================================= */
+
+#kiosk-menu-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 20px;
+}
+
+#kiosk-search-input {
+    flex: 1 1 180px;
+    min-width: 0;
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--paper);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+}
+
+#kiosk-menu-search button {
+    background: var(--forest);
+    color: #ffffff;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+#kiosk-menu-search #kiosk-search-clear {
+    background: var(--blush);
+    color: var(--moss);
+}
+
+#kiosk-menu-search button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#kiosk-search-message {
+    flex-basis: 100%;
+    color: var(--berry);
+    margin: 4px 0 0;
+}
+
+#menu .menu-group[hidden],
+#menu .product[hidden],
+#kiosk-search-message[hidden] {
+    display: none !important;
+}   
+/* =========================================
+   HEADER SEARCH & THEME CONTROL
+   Only new controls and header spacing change in light mode.
+========================================= */
+.site-header #kiosk-menu-search {
+    flex: 1 1 310px;
+    max-width: 480px;
+    min-width: 0;
+    margin: 0;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+.site-header #kiosk-search-input {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
+    padding: 10px 13px;
+    border-radius: 25px;
+    background: #FFFAF3;
+    color: #203524;
+    font-size: 14px;
+}
+.site-header #kiosk-menu-search button,
+#kiosk-theme-toggle {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    border-radius: 25px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 650;
+}
+.site-header #kiosk-search-submit {
+    background: #934E5C;
+    color: #FFFFFF;
+}
+.site-header #kiosk-search-clear,
+#kiosk-theme-toggle {
+    background: #E6D3D2;
+    color: #203524;
+}
+.site-header #kiosk-search-submit:hover:not(:disabled) {
+    background: #B76E79;
+    color: #FFFFFF;
+}
+.site-header #kiosk-search-clear:hover:not(:disabled),
+#kiosk-theme-toggle:hover:not(:disabled) {
+    background: #FFFAF3;
+    color: #203524;
+}
+.site-header #kiosk-search-input:focus-visible,
+.site-header button:focus-visible {
+    outline: 3px solid #E5B6BE;
+    outline-offset: 2px;
+}
+#kiosk-search-message {
+    padding: 12px;
+    border-radius: 10px;
+    background: #F5E9E8;
+    color: #934E5C;
+}
+section[id], aside[id], .product[id] {
+    scroll-margin-top: calc(var(--kiosk-header-height, 88px) + 12px);
+}
+@media (min-width: 951px) {
+    #cart-panel {
+        top: calc(var(--kiosk-header-height, 76px) + 12px);
+        max-height: calc(100vh - var(--kiosk-header-height, 76px) - 34px);
+    }
+}
+@media (max-width: 1100px) {
+    .site-header #kiosk-menu-search {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: none;
+    }
+}
+@media (max-width: 600px) {
+    section[id], aside[id], .product[id] { scroll-margin-top: 14px; }
+    .site-header #kiosk-menu-search button { padding: 10px; }
+}
+
+/* =========================================
+   DARK MODE — original layout and photos retained
+========================================= */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --cream: #17221B;
+    --paper: #25352B;
+    --line: #465A4A;
+    --text: #F3F0E8;
+    --berry: #F1BBC7;
+    --blush: #3D3037;
+    --kiosk-muted: #C1CDBE;
+    --kiosk-green: #3D6044;
+    --kiosk-rose-line: #72545E;
+    background: var(--cream);
+    color: var(--text);
+}
+html[data-theme="dark"] body {
+    background: var(--cream);
+    color: var(--text);
+}
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] footer {
+    background: #14251C;
+}
+html[data-theme="dark"] #kiosk-theme-toggle {
+    background: #E6D3D2;
+    color: #203524;
+}
+html[data-theme="dark"] .site-header #kiosk-search-input {
+    background: #25352B;
+    color: var(--text);
+    border-color: #647C67;
+}
+html[data-theme="dark"] #kiosk-search-input::placeholder { color: var(--kiosk-muted); }
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .favorites h2 em,
+html[data-theme="dark"] .featured-card span,
+html[data-theme="dark"] .product .food-price,
+html[data-theme="dark"] #menu .product > .food-price,
+html[data-theme="dark"] .cart-info .line-price,
+html[data-theme="dark"] .dialog-total strong,
+html[data-theme="dark"] .customize-eyebrow,
+html[data-theme="dark"] .customize-price,
+html[data-theme="dark"] .variant-selection::before,
+html[data-theme="dark"] .customize-selection::before,
+html[data-theme="dark"] .verification-note strong {
+    color: var(--berry);
+}
+html[data-theme="dark"] .order-process h2,
+html[data-theme="dark"] .process-steps strong,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .panel h2,
+html[data-theme="dark"] .product strong,
+html[data-theme="dark"] #menu .product > strong,
+html[data-theme="dark"] .cart-info strong,
+html[data-theme="dark"] #cart-summary,
+html[data-theme="dark"] #total,
+html[data-theme="dark"] .checkout-section h2,
+html[data-theme="dark"] .checkout-panel label,
+html[data-theme="dark"] .variant-label,
+html[data-theme="dark"] .product .variant-title,
+html[data-theme="dark"] .customize-title,
+html[data-theme="dark"] .customize-label,
+html[data-theme="dark"] .customize-quantity-row > strong,
+html[data-theme="dark"] .customize-quantity-number {
+    color: var(--text);
+}
+html[data-theme="dark"] small,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .category-strip small,
+html[data-theme="dark"] .process-steps small,
+html[data-theme="dark"] .image-placeholder,
+html[data-theme="dark"] .product .food-description,
+html[data-theme="dark"] #menu .product > .food-description,
+html[data-theme="dark"] .variant-info .food-description,
+html[data-theme="dark"] .customize-description {
+    color: var(--kiosk-muted);
+}
+html[data-theme="dark"] .category-strip,
+html[data-theme="dark"] .category-strip a,
+html[data-theme="dark"] .order-process,
+html[data-theme="dark"] .favorites,
+html[data-theme="dark"] .review-row,
+html[data-theme="dark"] .checkout-section,
+html[data-theme="dark"] .customize-header,
+html[data-theme="dark"] .customize-footer {
+    border-color: var(--line);
+}
+html[data-theme="dark"] .category-strip a:hover,
+html[data-theme="dark"] .process-steps li > span {
+    background: #324A37;
+}
+html[data-theme="dark"] .process-steps li:nth-child(even) > span { background: #583D49; }
+html[data-theme="dark"] .featured-card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .product,
+html[data-theme="dark"] .product.variant-card,
+html[data-theme="dark"] #menu .product,
+html[data-theme="dark"] dialog,
+html[data-theme="dark"] .customize-footer {
+    background: var(--paper);
+    border-color: var(--line);
+    color: var(--text);
+    box-shadow: 0 6px 18px #00000024;
+}
+html[data-theme="dark"] .image-placeholder,
+html[data-theme="dark"] #menu .product > .image-placeholder {
+    background: #34453A;
+}
+html[data-theme="dark"] .notice,
+html[data-theme="dark"] .checkout-confirmation {
+    background: #2D4936;
+    color: #ECF6E8;
+    border-color: #6B956D;
+}
+html[data-theme="dark"] .notice.error {
+    background: #512D35;
+    color: #FFD6DC;
+    border-color: #E696A5;
+}
+html[data-theme="dark"] .checkout-error { color: #FFBFC9; }
+html[data-theme="dark"] #menu h3 { background: #34553C; color: #F3F0E8; }
+html[data-theme="dark"] #cart-panel {
+    background: #3D3037;
+    border-color: var(--kiosk-rose-line);
+}
+html[data-theme="dark"] #cart .cart-line { border-color: var(--kiosk-rose-line); }
+html[data-theme="dark"] .text-button,
+html[data-theme="dark"] .quantity-controls .remove-button {
+    color: #F1BBC7;
+    background: transparent;
+}
+html[data-theme="dark"] .text-button:hover:not(:disabled),
+html[data-theme="dark"] .quantity-controls .remove-button:hover:not(:disabled) {
+    background: #684C59;
+    color: #FFFFFF;
+}
+html[data-theme="dark"] #menu .product > button,
+html[data-theme="dark"] .quantity-controls .qty-button,
+html[data-theme="dark"] #submit,
+html[data-theme="dark"] #confirm-order,
+html[data-theme="dark"] #new-order,
+html[data-theme="dark"] .variant-dialog .customize-add {
+    background: var(--kiosk-green);
+    color: #FFFFFF;
+}
+html[data-theme="dark"] #menu .product > button:hover:not(:disabled),
+html[data-theme="dark"] #submit:hover:not(:disabled),
+html[data-theme="dark"] #confirm-order:hover:not(:disabled),
+html[data-theme="dark"] #new-order:hover:not(:disabled),
+html[data-theme="dark"] .variant-dialog .customize-add:hover:not(:disabled) {
+    background: #527B59;
+}
+html[data-theme="dark"] #submit:disabled { background: #535E54; }
+html[data-theme="dark"] #menu .grouped-product > button,
+html[data-theme="dark"] .secondary-button,
+html[data-theme="dark"] .variant-dialog .customize-close,
+html[data-theme="dark"] .variant-dialog .customize-qty-button {
+    background: #563E4B;
+    color: #FAD7DF;
+    border-color: var(--kiosk-rose-line);
+}
+html[data-theme="dark"] #menu .grouped-product > button:hover:not(:disabled),
+html[data-theme="dark"] .secondary-button:hover:not(:disabled) {
+    background: #775363;
+    color: #FFFFFF;
+}
+html[data-theme="dark"] #reload-menu { background: #934E5C; color: #FFFFFF; }
+html[data-theme="dark"] .loading-state { color: var(--kiosk-muted); }
+html[data-theme="dark"] .spinner {
+    border-color: #4A6550;
+    border-top-color: #B4D6AD;
+}
+html[data-theme="dark"] .skeleton {
+    background-image: linear-gradient(100deg, #283B2E 20%, #3C5341 50%, #283B2E 80%);
+}
+html[data-theme="dark"] dialog.variant-dialog {
+    background: #1C2B21;
+    color: var(--text);
+    border-color: var(--line);
+}
+html[data-theme="dark"] .payment-note,
+html[data-theme="dark"] .verification-note,
+html[data-theme="dark"] .variant-selection,
+html[data-theme="dark"] .customize-selection,
+html[data-theme="dark"] .discount-verification,
+html[data-theme="dark"] #discount-breakdown,
+html[data-theme="dark"] #kiosk-search-message {
+    background: #49333F;
+    color: #F5DBE2;
+    border-color: var(--kiosk-rose-line);
+}
+html[data-theme="dark"] .checkout-panel,
+html[data-theme="dark"] .checkout-section .payment-choice,
+html[data-theme="dark"] .product .variant-option,
+html[data-theme="dark"] .variant-dialog .customize-option,
+html[data-theme="dark"] #payment-provider,
+html[data-theme="dark"] #discount-type {
+    background: #25352B;
+    color: var(--text);
+    border-color: var(--line);
+}
+html[data-theme="dark"] .product .variant-option:hover:not(:disabled),
+html[data-theme="dark"] .variant-dialog .customize-option:hover:not(:disabled) {
+    background: #49333F;
+    color: var(--text);
+    border-color: #BA8D9B;
+}
+html[data-theme="dark"] .checkout-section .payment-choice:has(input:checked),
+html[data-theme="dark"] .product .variant-option[aria-pressed="true"],
+html[data-theme="dark"] .variant-dialog .customize-option[aria-pressed="true"] {
+    background: var(--kiosk-green);
+    color: #FFFFFF;
+    border-color: #91B18C;
+}
+html[data-theme="dark"] .payment-choice:has(input:checked) small { color: #F1F6EF; }
+html[data-theme="dark"] #dish-group-sando .preparation-options .variant-option[aria-pressed="true"],
+html[data-theme="dark"] .variant-dialog .preparation-options .customize-option[aria-pressed="true"] {
+    background: #664455;
+    color: #FFFFFF;
+    border-color: #D69BAC;
+}
+html[data-theme="dark"] input[type="radio"],
+html[data-theme="dark"] input[type="checkbox"] { accent-color: #91B18C; }
+html[data-theme="dark"] .success-mark { background: #385440; color: #D5EFD0; }
+html[data-theme="dark"] .stock-ok { color: #B4E0B0; }
+html[data-theme="dark"] .stock-low { color: #FFD98F; }
+html[data-theme="dark"] .stock-out { color: #FFB1BE; }
+html[data-theme="dark"] :is(button, a, input, select):focus-visible {
+    outline-color: #E5B6BE;
+}

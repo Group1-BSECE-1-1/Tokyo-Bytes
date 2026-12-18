@@ -2184,3 +2184,84 @@ setInterval(async()=>{
  } catch(e){if(!locked()){menuFresh=false;renderCart();updateControls();notice('Menu refresh failed. Reload menu before ordering.',true);}}
  finally {stockPolling=false;}
 },15000);
+/* =========================================
+   MENU SEARCH — PRESENTATION ONLY
+========================================= */
+(() => {
+    const form = $('kiosk-menu-search');
+    const input = $('kiosk-search-input');
+    const submit = $('kiosk-search-submit');
+    const clear = $('kiosk-search-clear');
+    const message = $('kiosk-search-message');
+    if (!form || !input || !submit || !clear || !message || !menu) return;
+
+    const normalize = value => norm(value).replace(/-/g, ' ');
+
+    function filterMenu() {
+        const query = normalize(input.value).trim();
+        const words = query.split(/\s+/).filter(Boolean);
+        const sections = menu.querySelectorAll('.menu-group');
+        let found = 0;
+
+        for (const section of sections) {
+            let visible = 0;
+            for (const card of section.querySelectorAll('.product')) {
+                const title = card.querySelector('strong')?.textContent || '';
+                const control = card.querySelector('[data-codes], [data-add-code]');
+                const codes = (control?.dataset.codes ||
+                               control?.dataset.addCode || '').split(',');
+                const names = products
+                    .filter(p => codes.includes(p.item_code))
+                    .map(p => title + ' ' + p.item_name + ' ' +
+                              p.item_group + ' ' + p.item_code);
+                const matches = !words.length ||
+                    [title, ...names].some(name =>
+                        words.every(word => normalize(name).includes(word))
+                    );
+                card.hidden = !matches;
+                if (matches) visible++;
+            }
+            section.hidden = !!query && visible === 0;
+            found += visible;
+        }
+
+        message.hidden = !query || !sections.length || found > 0;
+        message.textContent = message.hidden ? '' : 'No matching menu items.';
+        clear.disabled = !input.value;
+    }
+
+    function resetSearch() {
+        input.value = '';
+        filterMenu();
+    }
+
+    input.addEventListener('input', filterMenu);
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        filterMenu();
+        $('menu-section')?.scrollIntoView({ block: 'start' });
+    });
+
+    clear.addEventListener('click', () => {
+        resetSearch();
+        input.focus({ preventScroll: true });
+    });
+
+    // Reapply the filter after the existing menu reload or stock refresh.
+    new MutationObserver(filterMenu).observe(menu, { childList: true });
+
+    $('new-order')?.addEventListener('click', resetSearch);
+    document.addEventListener('click', event => {
+        const link = event.target.closest?.('a[href^="#"]');
+        if (!link) return;
+        const target = link.getAttribute('href');
+        if (link.closest('#featured-items') ||
+            ['#menu-section', '#main-dishes', '#drinks', '#desserts'].includes(target)) {
+            resetSearch();
+        }
+    }, true);
+
+    input.disabled = false;
+    submit.disabled = false;
+    filterMenu();
+})();
