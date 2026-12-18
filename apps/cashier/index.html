@@ -6,6 +6,87 @@
 <title>Tokyo Bytes</title>
 <link rel="stylesheet" href="style.css">
 </head>
+<!-- TOKYO BYTES THEME SWITCHER -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const root = document.documentElement;
+
+    // Find the existing navigation bar
+    const nav = document.querySelector("nav");
+
+    if (!nav) return;
+
+    // Prevent duplicate theme buttons
+    if (document.getElementById("theme-toggle")) return;
+
+    // Create theme button
+    const themeButton = document.createElement("button");
+
+    themeButton.id = "theme-toggle";
+    themeButton.type = "button";
+
+    // Find the existing Refresh button
+    const refreshButton = Array.from(
+        nav.querySelectorAll("button")
+    ).find(button => button.textContent.trim() === "Refresh");
+
+    // Insert theme button before Refresh
+    if (refreshButton) {
+        nav.insertBefore(themeButton, refreshButton);
+    } else {
+        nav.appendChild(themeButton);
+    }
+
+    // Apply selected theme
+    function applyTheme(theme) {
+
+        root.setAttribute("data-theme", theme);
+
+        themeButton.textContent = theme === "dark"
+            ? "☀️ Light mode"
+            : "🌙 Dark mode";
+
+        themeButton.setAttribute(
+            "aria-pressed",
+            String(theme === "dark")
+        );
+
+        try {
+            localStorage.setItem("tokyo-cashier-theme", theme);
+        } catch (error) {
+            console.warn("Unable to save theme.");
+        }
+    }
+
+    // Load saved theme
+    let savedTheme = "light";
+
+    try {
+        if (localStorage.getItem("tokyo-cashier-theme") === "dark") {
+            savedTheme = "dark";
+        }
+    } catch (error) {
+        console.warn("Unable to load theme.");
+    }
+
+    applyTheme(savedTheme);
+
+    // Switch between light and dark
+    themeButton.addEventListener("click", function (event) {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const currentTheme = root.getAttribute("data-theme");
+
+        applyTheme(
+            currentTheme === "dark" ? "light" : "dark"
+        );
+    });
+
+});
+</script>
 <body>
 <header class="hero"><div><p class="eyebrow">JAPANESE KITCHEN & CAFÉ</p><h1>Tokyo Bytes <span>東京</span></h1><p>Staff point of sale · Version 5</p></div><div class="connection"><strong id="clock"></strong><span id="health">Checking API…</span><span id="mode"></span></div></header>
 <main>
