@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tokyo Bytes | Customer Kiosk</title>
     <link rel="stylesheet" href="../shared/style.css">
-    <link rel="stylesheet" href="kiosk.css?v=3-fixed">
+    <script src="kiosk-theme.js?v=4"></script>
+    <link rel="stylesheet" href="kiosk.css?v=4-search-theme">
 </head>
 <body>
 
@@ -19,10 +20,21 @@
             Tokyo Bytes <span>東京</span>
         </a>
 
+        <form id="kiosk-menu-search" role="search">
+            <input id="kiosk-search-input" type="search"
+                   placeholder="Search food or drinks…"
+                   aria-label="Search menu" autocomplete="off"
+                   aria-controls="menu" disabled>
+            <button type="submit" id="kiosk-search-submit" disabled>Search</button>
+            <button type="button" id="kiosk-search-clear" disabled>Clear</button>
+        </form>
+
         <nav aria-label="Main navigation">
             <a href="#home">Home</a>
             <a href="#favorites">Favorites</a>
             <a href="#menu-section">Menu</a>
+            <button id="kiosk-theme-toggle" type="button"
+                    aria-label="Switch to dark mode">Dark mode</button>
             <a href="#cart-panel" class="nav-cart">
                 Your cart <span id="cart-count">0</span>
             </a>
@@ -197,6 +209,8 @@
                         </button>
                     </div>
 
+                    <p id="kiosk-search-message" role="status"
+                       aria-live="polite" hidden></p>
                     <div id="menu"></div>
 
                 </section>
@@ -615,7 +629,7 @@
     <!-- API CONNECTION -->
 
     <script src="../config.js"></script>
-    <script type="module" src="app.js?v=3-fixed"></script>
+    <script type="module" src="app.js?v=4-search-theme"></script>
 
 </body>
 </html>
