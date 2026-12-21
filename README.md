@@ -44,12 +44,12 @@ This README describes the uploaded Tokyo-Bytes-main source, including the option
 
 | Member | Name | Assigned component |
 |---|---|---|
-| 1 | Alwin | ERPNext and HRMS: master data, stock, users, permissions and ERP records |
-| 2 | Alwin | Kong CE and Node.js backend: API gateway, business rules, integration and tests |
-| 3 | Jamaillah | Customer kiosk: menu, search, cart, checkout and order confirmation |
-| 4 | Khenjay | Cashier POS: payment, assisted orders, receipts, refunds, inventory and reports |
-| 5 | Lourdes | Kitchen Display System: paid queue, preparation, inventory issue and readiness |
-| 6 | Johnna | Public display: order status, readability, privacy and automatic updates |
+| 1 | Alwin Ramirez | ERPNext and HRMS: master data, stock, users, permissions and ERP records |
+| 2 | Alwin Ramirez | Kong CE and Node.js backend: API gateway, business rules, integration and tests |
+| 3 | Jamaillah Dela Cruz| Customer kiosk: menu, search, cart, checkout and order confirmation |
+| 4 | Khenjay Militante | Cashier POS: payment, assisted orders, receipts, refunds, inventory and reports |
+| 5 | Lourdes Cabatian | Kitchen Display System: paid queue, preparation, inventory issue and readiness |
+| 6 | Johnna Bernal | Public display: order status, readability, privacy and automatic updates |
 
 All members share responsibility for Git collaboration, debugging, LAN integration, evidence collection and documentation. Alwin handles two assigned roles; the physical host arrangement may be combined if necessary.
 
