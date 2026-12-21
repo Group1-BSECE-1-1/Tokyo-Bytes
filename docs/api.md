@@ -2,7 +2,7 @@
 
 ### Menu capabilities
 
-GET `/api/v1/menu` returns `online_demo` and `discount_demo`. Both are enabled only in mock mode.
+GET `/api/v1/menu` returns `online_demo` and `discount_demo`. Both are enabled in mock mode, and in ERP mode only when ERP_DEMO_CHECKOUT=true.
 
 ### Payment methods
 
@@ -58,6 +58,6 @@ In ERP mode, the backend creates a Tokyo Bytes Refund Record with the order numb
 
 ### Operating mode restrictions
 
-Online payment and discount demonstrations are available in mock mode only. ERP mode supports regular cash payment and cash refunds.
+Online payment and discount demonstrations are available in mock mode and optionally in ERP mode with ERP_DEMO_CHECKOUT=true. Prepare and verify the ERP schema in ../database/README.md, including the demo fields and Online Demo payment_method option; then restart the backend and test actual persistence. Default ERP mode supports regular cash payments and eligible cash refunds.
 
 The system does not process real online payments or automatically post accounting reversals.

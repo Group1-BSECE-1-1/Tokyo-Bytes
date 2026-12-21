@@ -1,7 +1,9 @@
-# Packaging verification
+# Packaging verification — database and documentation update
 
-- Source: supplied inventory-integration ZIP snapshot; project source and menu assets preserved except the safe configuration/test/seeder changes documented in README.
-- Automated test command: npm --prefix backend test. Both tests passed (mock lifecycle and ERP inventory adapter recovery/conflict simulation).
-- JavaScript syntax checks and menu manifest validation performed.
-- Credential-pattern and forbidden-file-name checks found no matching real-key patterns or private .env/database backup files. Example variables use placeholders. This is not a guarantee that later files added by the group contain no secrets.
-- Actual Docker/ERPNext host, schema creation, cross-machine deployment, employee user logins, real stock deductions, and final source revision must be verified on the group's deployment. Evidence templates do not represent completed tests.
+- Source: supplied Tokyo-Bytes-main.zip. Application runtime files (apps/, backend/server.js, backend/inventory.js, gateway/) are unchanged.
+- Added database/schema.json, setup-schema.mjs, verify-schema.mjs, REST/schema helpers, setup test and database guide. The existing menu seeder now plans missing records read-only and creates stock-enabled records only with explicit --apply. It never posts opening quantities.
+- Updated the README, API notes/dictionary, system manual and deployment instructions for the existing optional ERP demonstration checkout flag and required custom ERP fields. The private environment template has blank credential fields and defaults to ERP_DEMO_CHECKOUT=false. Tests generate temporary staff credentials at runtime instead of storing test strings.
+- Offline verification on Node.js 24: existing backend tests **2 passed / 0 failed**; added schema/menu setup unit tests **5 passed / 0 failed**. These use mock/in-memory data, not a live ERPNext installation.
+- Archive scan: no actual .env, live database dump, private key files or obvious credential patterns. This does not prove the Git repository's history or later additions are free of credentials.
+- The group must verify the real ERP schema, integration permissions, opening stock, demo payment settings if used, stock deduction, network, employee logins and actual deployment acceptance before claiming those requirements passed. Existing incomplete or conflicting schema is escalated for manual review; setup does not overwrite existing schema or change permissions on existing records.
+- Retain private backups and the working local .env; do not overwrite them with this source ZIP. Fill in docs/network-and-tests.md and add real deployment screenshots/logs separately.

@@ -38,7 +38,7 @@ The system uses browser-based applications, a Node.js order API, Kong CE, and ER
 
 Cash is the standard supported payment flow. Demonstration online providers and discounts are available according to the backend's capability settings. There is no actual GCash, bank, card, or QR payment settlement.
 
-The baseline documented here is the supplied inventory-integration source snapshot (commit `23d3efc`). Later GitHub commits or changes to the group's live deployment must be checked against the actual code before claiming that additional features are enabled.
+This README describes the uploaded Tokyo-Bytes-main source, including the optional ERP demonstration checkout flag. Live ERP schema, settings and final deployment are verified separately; record the actual deployed Git revision.
 
 ## Team and responsibilities
 
@@ -141,13 +141,14 @@ Tokyo-Bytes/
 │   ├── apps.json                # ERPNext and HRMS build manifest
 │   ├── menu.csv                 # Menu data and prices
 │   ├── menu.json                # Mock menu and ERP item codes
-│   └── seed-menu.mjs            # Optional menu seeder; see ERP setup caution
+│   └── seed-menu.mjs            # Stock-enabled, additive menu setup
+├── database/                    # Custom schema, setup scripts and read-only verifier
 ├── tests/
 │   └── api.test.js              # Automated tests
 └── docs/                       # Existing API notes and test/evidence records
 ```
 
-The detailed submission folder may also contain the API Dictionary, architecture diagrams, System Manual, database schema manifest and deployment evidence. Older starter documentation does not supersede the current backend implementation.
+The source includes the API Dictionary, architecture diagrams, System Manual and [database setup scripts](database/README.md). Add actual deployment evidence and completed [network/test records](docs/network-and-tests.md) to the final submission.
 
 ## Prerequisites
 
@@ -212,16 +213,16 @@ PORT=3000
 HOST=127.0.0.1
 MODE=mock
 ERP_URL=http://localhost:8080
-ERP_KEY=replace_me
-ERP_SECRET=replace_me
+ERP_KEY=
+ERP_SECRET=
 ERP_PRICE_LIST=Tokyo Bytes Selling
-CASHIER_KEY=<generate-your-private-cashier-key>
-KITCHEN_KEY=<generate-your-private-kitchen-key>
+CASHIER_KEY=
+KITCHEN_KEY=
 INVENTORY_ENABLED=true
 LOW_STOCK_THRESHOLD=5
 ```
 
-The staff key lines are placeholders, not usable credentials. Preserve any ERP configuration already in your working .env.
+The credential fields are intentionally blank. Fill the required values privately in your local .env. Preserve any ERP configuration already in your working .env.
 
 ```powershell
 npm.cmd test
@@ -301,9 +302,9 @@ Prepare or verify these records in ERPNext:
 6. An authorized dedicated integration user with the necessary limited REST permissions.
 7. HRMS employees, departments and designations; create and link individual approved ERPNext users if required. These are separate from the web POS and kitchen staff-key logins.
 
-**Seeder caution:** The original repository's `erpnext/seed-menu.mjs` was written for non-stock items. Do not run it over the team's existing inventory setup. Verify or update the seeder for stock-enabled items before using it on a fresh site. It does not replenish stock.
+**Database setup:** See [database/README.md](database/README.md) for the stock-enabled menu seeder, schema plan and read-only verifier. Scripts are read-only by default and create missing records only with explicit --apply. They refuse conflicting existing data; no stock quantities are automatically posted. Skip seeding if the existing site is already configured.
 
-#### Custom ERP records for the baseline
+#### Custom ERP records
 
 Both custom DocTypes are non-submittable and must use the unique required `order_no` field as the document name (`field:order_no`). Use exact fieldnames, even if visible labels differ. Do not create duplicate fields or reset an existing valid site.
 
@@ -314,13 +315,17 @@ Both custom DocTypes are non-submittable and must use the unique required `order
 | order_no | Data, required, unique |
 | total, amount_received, change_amount | Currency |
 | payment_status | Select: PAID |
-| payment_method | Select: Cash |
+| payment_method | Select: Cash, Online Demo (one option per line) |
 | cashier | Data |
 | items_json | Long Text |
 | paid_at | Datetime |
 | inventory_status | Select: NOT_TRACKED, RESERVED, DEDUCTION_PENDING, DEDUCTED, RELEASED (one option per line) |
 | stock_entry_reference | Link: Stock Entry |
 | inventory_deducted_at | Datetime |
+| demo_transaction, discount_verified | Check, default 0 |
+| payment_provider | Data, optional |
+| subtotal, discount_amount | Currency, optional |
+| discount_type | Select: none, senior, pwd; default none |
 
 **Tokyo Bytes Refund Record**
 
@@ -348,12 +353,13 @@ Stop any private mock backend or practice proxy that is no longer needed. On Mem
 PORT=3000
 HOST=0.0.0.0
 MODE=erp
+ERP_DEMO_CHECKOUT=false
 ERP_URL=http://<M1-IP>:8080
-ERP_KEY=<integration-api-key>
-ERP_SECRET=<integration-api-secret>
+ERP_KEY=
+ERP_SECRET=
 ERP_PRICE_LIST=Tokyo Bytes Selling
-CASHIER_KEY=<private-cashier-key>
-KITCHEN_KEY=<different-private-kitchen-key>
+CASHIER_KEY=
+KITCHEN_KEY=
 INVENTORY_ENABLED=true
 ERP_COMPANY=Tokyo Bytes
 ERP_WAREHOUSE=Tokyo Bytes Food Warehouse - TB
@@ -389,9 +395,9 @@ Expected integration health: `ok: true`, `mode: erp`. Verify the 20 configured m
 
 #### Payment and discount demonstration settings
 
-In the baseline, `online_demo` and `discount_demo` are true in mock mode and false in ERP mode. The frontend follows the values returned by GET /menu. This does not indicate a broken payment form.
+The included backend returns `online_demo` and `discount_demo` as true in mock mode. In ERP mode both default to false; both become true only when `ERP_DEMO_CHECKOUT=true` is explicitly set.
 
-A separately prepared backend upgrade can enable ERP demonstration checkout using `ERP_DEMO_CHECKOUT=true`, **only if that updated code is installed**, the corresponding ERP custom fields have been configured, and the group has tested the flow. The flag alone does not enable features on the baseline server. Verify the menu response and ERP payment record before demonstrating this extension.
+Before enabling the ERP demo option, prepare and verify the fields in [database/schema.json](database/schema.json) using the [database setup guide](database/README.md). In your private backend environment set `ERP_DEMO_CHECKOUT=true`, restart the Node API, then verify both menu flags and a matching test payment record in ERPNext. Leave the flag false for ordinary cash-only ERP checkout.
 
 All e-wallet/bank choices and discount amounts are educational simulations, even when enabled in ERP mode. Do not use real money or represent the demo as a real payment service.
 
@@ -513,9 +519,9 @@ cd backend
 npm.cmd test
 ```
 
-The sanitized submission copy of the supplied source snapshot was tested successfully: two passing automated tests covering mock lifecycle, validation, authorization, duplicate protection and persistence, plus simulated ERP inventory adapter recovery and conflicting Stock Entry rejection. This is not proof of successful real ERP or remote-machine deployment. Re-run tests on the revision actually deployed.
+The uploaded source was tested offline: two passing automated tests covering mock lifecycle, validation, authorization, duplicate protection and persistence, plus simulated ERP inventory adapter recovery and conflicting Stock Entry rejection. This is not proof of successful real ERP or remote-machine deployment. Re-run tests on the revision actually deployed.
 
-Also test empty cart, insufficient tender, unavailable stock, wrong role/key, invalid order transitions, duplicate submission and an interrupted API response. Record actual results instead of assuming they pass.
+Run the setup script tests from the repository root with `node --test database/setup.test.mjs`. Also test empty cart, insufficient tender, unavailable stock, wrong role/key, invalid order transitions, duplicate submission and an interrupted API response. Record actual results instead of assuming they pass.
 
 ### Separate-machine deployment evidence
 
@@ -572,7 +578,7 @@ git commit -m "Update Tokyo Bytes project README"
 
 - The custom ERP order/refund DocTypes are educational transaction records, not automatically submitted Sales Invoices, Payment Entries, or official tax receipts. Stock-enabled Material Issues are separate ERP stock transactions.
 - Online payments and discounts are simulations, not real provider settlement or legal/tax compliance.
-- Refunds are restricted to eligible full cash refunds before food preparation in the baseline.
+- Refunds are restricted to eligible full cash refunds before food preparation in this implementation.
 - Inventory is tracked per sellable item; ingredient recipes, complete accounting automation, multi-branch stock and replenishment planning are outside the current scope.
 - Web staff authentication uses shared role-specific classroom keys, not individual ERPNext user sessions.
 - Node order state uses local JSON in one backend process; production scalability would require durable transactional storage and stronger recovery/security.

@@ -10,6 +10,7 @@ const os = require('node:os');
 const path = require('node:path');
 const {spawn} = require('node:child_process');
 const {once} = require('node:events');
+const {randomBytes} = require('node:crypto');
 
 test('mock API: complete lifecycle, validation, authorization, duplicate protection, persistence', async () => {
 
@@ -27,8 +28,8 @@ test('mock API: complete lifecycle, validation, authorization, duplicate protect
         MODE: 'mock',
         INVENTORY_ENABLED: 'true',
         DATA_DIR: dir,
-        CASHIER_KEY: 'test-cashier-1234',
-        KITCHEN_KEY: 'test-kitchen-1234'
+        CASHIER_KEY: randomBytes(24).toString('hex'),
+        KITCHEN_KEY: randomBytes(24).toString('hex')
     };
 
     let proc;

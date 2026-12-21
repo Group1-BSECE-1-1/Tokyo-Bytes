@@ -31,7 +31,7 @@ Copy-Item C:\Tokyo-Bytes\erpnext\apps.json .\apps.json
 docker build --build-arg FRAPPE_BRANCH=version-16 --secret id=apps_json,src=apps.json --tag tokyo-erp:16 --file images/layered/Containerfile .
 ```
 
-Use the official Compose documentation and demo site creation procedure with this image for the Frappe services; configure database/site administrator secrets privately, make frontend port 8080 reachable on the trusted network, create a site, and install both apps (bench --site YOUR_SITE install-app erpnext / hrms separately if not already installed). Install HRMS only after ERPNext. The upstream setup is an external dependency and has not been rebuilt against a fresh installation here. Never copy the live site's .env or site_config.json into this submission. Do not reset working databases. Configure the custom schema, inventory and dedicated integration user using database/README.md.
+Use the official Compose documentation and demo site creation procedure with this image for the Frappe services; configure database/site administrator secrets privately, make frontend port 8080 reachable on the trusted network, create a site, and install both apps (bench --site YOUR_SITE install-app erpnext / hrms separately if not already installed). Install HRMS only after ERPNext. The upstream setup is an external dependency and has not been rebuilt against a fresh installation here. Never copy the live site's .env or site_config.json into this submission. Do not reset working databases. Configure the custom schema, inventory and dedicated integration user using [the database setup guide](../database/README.md). Use its read-only plans before any additive setup.
 
 ## 3. Member 2 — Node API and Kong
 
@@ -76,7 +76,7 @@ $m.data.Count
 $m | Select-Object online_demo,discount_demo,inventory_enabled
 ```
 
-   Expect 20 items and inventory enabled when ERP is correctly configured. The included snapshot intentionally returns online_demo:false and discount_demo:false in ERP mode. Demo features work in mock mode; real online payments are not implemented. Health verifies the API only; menu verifies actual ERP reads. If the menu fails, check the ERP network and integration user's permission/warehouse/price list. Do not switch to mock and claim ERP works.
+   Expect 20 items and inventory enabled when ERP is correctly configured. ERP mode returns online_demo:false and discount_demo:false by default. The included backend supports enabling both with ERP_DEMO_CHECKOUT=true after the demo fields in the database schema are verified; restart and retest. Mock mode always enables both. Real online payments are not implemented. Health verifies the API only; menu verifies actual ERP reads. If the menu fails, check the ERP network and integration user's permission/warehouse/price list. Do not switch to mock and claim ERP works.
 
 5. Verify another machine reaches the gateway:
 
@@ -118,7 +118,7 @@ Cashier and kitchen authenticate with distinct staff keys entered privately; ERP
 
 ## 5. Acceptance test and proof
 
-Follow docs/System-Manual.md from menu to order, payment, preparation, stock deduction, ready and pickup. Capture actual test evidence using deployment-proof/README.md and its script. Use an actual separate machine, not a second tab on the server. Compare hostnames, IPv4 addresses and running containers/processes. Demonstrate API calls and match one order ID across UI, API and submitted ERP stock entry. If testing discount/online functionality, label it simulated and use the supported mode. Do not represent mock results as actual ERP transactions.
+Follow docs/System-Manual.md from menu to order, payment, preparation, stock deduction, ready and pickup. Capture actual test evidence in [network-and-tests.md](network-and-tests.md) and a deployment-evidence folder you create for the real screenshots/logs. Use an actual separate machine, not a second tab on the server. Compare hostnames, IPv4 addresses and running containers/processes. Demonstrate API calls and match one order ID across UI, API and submitted ERP stock entry. If testing discount/online functionality, label it simulated and use the supported mode. Do not represent mock results as actual ERP transactions.
 
 ## 6. Shut down and troubleshoot
 

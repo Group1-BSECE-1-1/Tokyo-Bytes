@@ -29,6 +29,8 @@ Redraw the diagram in README with actual IPs. Capture `Test-NetConnection` and g
 | T09 | Cashier completes | absent from active TV/KDS | | |
 | T10 | ERP mapping | same order no and correct totals | | |
 | T11 | Kong logs | requests through port 8000 | | |
+| T12 (optional) | ERP demo checkout flag enabled, schema verified | Both capability flags true; simulated record accurately reflects provider/subtotal/discount if used | | |
+| T13 | Confirm ERP inventory | Stock Balance / Ledger shows the physical deduction at Start Preparing; submitted Material Issue has matching order reference | | |
 | N01 | Empty cart/invalid item | rejected | | |
 | N02 | Wrong staff key | 401 | | |
 | N03 | Kitchen pays / cashier marks ready | 403 | | |

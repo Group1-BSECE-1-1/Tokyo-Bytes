@@ -1,0 +1,182 @@
+{
+  "description": "Expected custom ERPNext schema for the uploaded Tokyo Bytes main backend, including optional ERP demonstration checkout. Not a live database export.",
+  "doctypes": [
+    {
+      "name": "Tokyo Bytes Order Record",
+      "module": "Custom",
+      "custom": 1,
+      "is_submittable": 0,
+      "autoname": "field:order_no",
+      "fields": [
+        {
+          "fieldname": "order_no",
+          "label": "Order No",
+          "fieldtype": "Data",
+          "reqd": 1,
+          "unique": 1
+        },
+        {
+          "fieldname": "total",
+          "label": "Total",
+          "fieldtype": "Currency",
+          "reqd": 1
+        },
+        {
+          "fieldname": "amount_received",
+          "label": "Amount Received",
+          "fieldtype": "Currency",
+          "reqd": 1
+        },
+        {
+          "fieldname": "change_amount",
+          "label": "Change Amount",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "payment_status",
+          "label": "Payment Status",
+          "fieldtype": "Select",
+          "options": "PAID",
+          "reqd": 1
+        },
+        {
+          "fieldname": "payment_method",
+          "label": "Payment Method",
+          "fieldtype": "Select",
+          "options": "Cash\nOnline Demo",
+          "reqd": 1
+        },
+        {
+          "fieldname": "cashier",
+          "label": "Cashier",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "items_json",
+          "label": "Items Json",
+          "fieldtype": "Long Text",
+          "reqd": 1
+        },
+        {
+          "fieldname": "paid_at",
+          "label": "Paid At",
+          "fieldtype": "Datetime"
+        },
+        {
+          "fieldname": "inventory_status",
+          "label": "Inventory Status",
+          "fieldtype": "Select",
+          "options": "NOT_TRACKED\nRESERVED\nDEDUCTION_PENDING\nDEDUCTED\nRELEASED",
+          "default": "NOT_TRACKED"
+        },
+        {
+          "fieldname": "stock_entry_reference",
+          "label": "Stock Entry Reference",
+          "fieldtype": "Link",
+          "options": "Stock Entry"
+        },
+        {
+          "fieldname": "inventory_deducted_at",
+          "label": "Inventory Deducted At",
+          "fieldtype": "Datetime"
+        },
+        {
+          "fieldname": "demo_transaction",
+          "label": "Demo Transaction",
+          "fieldtype": "Check",
+          "default": "0"
+        },
+        {
+          "fieldname": "payment_provider",
+          "label": "Payment Provider",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "subtotal",
+          "label": "Subtotal",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "discount_type",
+          "label": "Discount Type",
+          "fieldtype": "Select",
+          "options": "none\nsenior\npwd",
+          "default": "none"
+        },
+        {
+          "fieldname": "discount_amount",
+          "label": "Discount Amount",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "discount_verified",
+          "label": "Discount Verified",
+          "fieldtype": "Check",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "name": "Tokyo Bytes Refund Record",
+      "module": "Custom",
+      "custom": 1,
+      "is_submittable": 0,
+      "autoname": "field:order_no",
+      "fields": [
+        {
+          "fieldname": "order_no",
+          "label": "Order No",
+          "fieldtype": "Data",
+          "reqd": 1,
+          "unique": 1
+        },
+        {
+          "fieldname": "refund_amount",
+          "label": "Refund Amount",
+          "fieldtype": "Currency",
+          "reqd": 1
+        },
+        {
+          "fieldname": "refund_reason",
+          "label": "Refund Reason",
+          "fieldtype": "Small Text",
+          "reqd": 1
+        },
+        {
+          "fieldname": "refund_status",
+          "label": "Refund Status",
+          "fieldtype": "Select",
+          "options": "REFUNDED",
+          "reqd": 1
+        },
+        {
+          "fieldname": "refunded_at",
+          "label": "Refunded At",
+          "fieldtype": "Datetime"
+        },
+        {
+          "fieldname": "cashier",
+          "label": "Cashier",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "original_erp_record",
+          "label": "Original Erp Record",
+          "fieldtype": "Link",
+          "options": "Tokyo Bytes Order Record"
+        }
+      ]
+    }
+  ],
+  "custom_fields": [
+    {
+      "dt": "Stock Entry",
+      "fieldname": "custom_tokyo_bytes_order_no",
+      "label": "Tokyo Bytes Order No",
+      "fieldtype": "Data",
+      "unique": 1,
+      "reqd": 0,
+      "insert_after": "purpose"
+    }
+  ]
+}
